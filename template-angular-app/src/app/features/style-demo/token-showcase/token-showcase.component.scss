@@ -144,10 +144,6 @@ app-card {
   color: var(--color-danger);
 }
 
-.success {
-  color: var(--color-success);
-}
-
 .actions {
   display: flex;
   flex-direction: column;
@@ -157,4 +153,8 @@ app-card {
 .focused {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.dialog-body {
+  margin: 0;
 }

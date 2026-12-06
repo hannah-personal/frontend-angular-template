@@ -1,15 +1,31 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  input,
+  TemplateRef,
+  viewChild,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { ConfirmService } from '../../../core/confirm/confirm.service';
 import { NotificationService } from '../../../core/notifications/notification.service';
 import { ButtonComponent } from '../../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../../shared/button-group/button-group.component';
 import { CardComponent } from '../../../shared/card/card.component';
+import { DialogService, DialogSize } from '../../../shared/dialog/dialog.service';
+import { DialogActionsComponent } from '../../../shared/dialog/dialog-actions.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-token-showcase',
-  imports: [ButtonComponent, CardComponent, ButtonGroupComponent, TranslatePipe],
+  imports: [
+    ButtonComponent,
+    CardComponent,
+    ButtonGroupComponent,
+    DialogActionsComponent,
+    TranslatePipe,
+  ],
   styleUrl: 'token-showcase.component.scss',
   templateUrl: 'token-showcase.component.html',
   host: { '[style.color-scheme]': 'scheme()' },
@@ -18,6 +34,9 @@ export class TokenShowcaseComponent {
   readonly scheme = input<'light' | 'dark'>();
 
   protected readonly notifications = inject(NotificationService);
+  private readonly dialogs = inject(DialogService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly sampleDialog = viewChild.required<TemplateRef<unknown>>('sampleDialog');
 
   protected readonly colors = [
     '--color-bg',
@@ -55,6 +74,21 @@ export class TokenShowcaseComponent {
   protected readonly displaySample = 'Aa';
   protected readonly radiusToken = '--radius';
   protected readonly shadowToken = '--shadow';
+  protected readonly dialogSizes: DialogSize[] = ['sm', 'md', 'lg', 'xl'];
+  protected readonly dialogSizeLabels: Record<DialogSize, string> = {
+    sm: 'pages.styleDemo.dialogs.sizes.sm',
+    md: 'pages.styleDemo.dialogs.sizes.md',
+    lg: 'pages.styleDemo.dialogs.sizes.lg',
+    xl: 'pages.styleDemo.dialogs.sizes.xl',
+  };
+
+  protected openDialog(size: DialogSize): void {
+    this.dialogs.open(this.sampleDialog(), { titleKey: 'pages.styleDemo.dialogs.title', size });
+  }
+
+  protected async confirmDelete(): Promise<void> {
+    if (await this.confirm.ask()) this.notifications.success('deleted', 'item');
+  }
 
   protected cssVar(token: string): string {
     return `var(${token})`;

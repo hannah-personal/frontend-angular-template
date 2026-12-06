@@ -127,6 +127,10 @@ Pages inside the shell should use `:host { display: block; min-height: 100%; }` 
 
 Toasts are shown through a shared notification service used throughout the project. See the [notifications guide](template-angular-app/src/app/core/notifications/README.md).
 
+### Dialogs
+
+Dialogs and confirms are opened through a shared dialog service. See the [dialogs guide](template-angular-app/src/app/shared/dialog/README.md).
+
 ### Adding an icon
 
 Icons come from [Lucide](https://lucide.dev/icons). Only registered icons are bundled.

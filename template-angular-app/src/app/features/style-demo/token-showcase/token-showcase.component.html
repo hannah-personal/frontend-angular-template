@@ -23,9 +23,15 @@
         }
       </ul>
     </section>
-  </div>
 
-  <div class="column">
+    <section>
+      <h2>{{ 'pages.styleDemo.sections.shape' | translate }}</h2>
+      <div class="row">
+        <span class="box radius"></span><code>{{ radiusToken }}</code>
+        <span class="box shadow"></span><code>{{ shadowToken }}</code>
+      </div>
+    </section>
+
     <section>
       <h2>{{ 'pages.styleDemo.sections.typography' | translate }}</h2>
       <ul>
@@ -42,22 +48,15 @@
         }
       </ul>
     </section>
+  </div>
 
-    <section>
-      <h2>{{ 'pages.styleDemo.sections.shape' | translate }}</h2>
-      <div class="row">
-        <span class="box radius"></span><code>{{ radiusToken }}</code>
-        <span class="box shadow"></span><code>{{ shadowToken }}</code>
-      </div>
-    </section>
-
+  <div class="column">
     <section>
       <h2>{{ 'pages.styleDemo.sections.samples' | translate }}</h2>
       <app-card>
         <p>{{ 'pages.styleDemo.samples.body' | translate }}</p>
         <p class="muted">{{ 'pages.styleDemo.samples.muted' | translate }}</p>
         <p class="danger">{{ 'pages.styleDemo.samples.danger' | translate }}</p>
-        <p class="success">{{ 'pages.styleDemo.samples.success' | translate }}</p>
         <div class="actions">
           <app-button-group>
             <button appButton type="button">
@@ -131,5 +130,31 @@
         </button>
       </app-button-group>
     </section>
+
+    <section>
+      <h2>{{ 'pages.styleDemo.sections.dialogs' | translate }}</h2>
+      <app-button-group>
+        @for (size of dialogSizes; track size) {
+          <button appButton type="button" (click)="openDialog(size)">
+            {{ dialogSizeLabels[size] | translate }}
+          </button>
+        }
+        <button appButton variant="danger" type="button" (click)="confirmDelete()">
+          {{ 'pages.styleDemo.dialogs.confirm' | translate }}
+        </button>
+      </app-button-group>
+    </section>
   </div>
 </div>
+
+<ng-template #sampleDialog let-ref>
+  <p class="dialog-body">{{ 'pages.styleDemo.dialogs.body' | translate }}</p>
+  <app-dialog-actions>
+    <button appButton variant="secondary" type="button" (click)="ref.close()">
+      {{ 'pages.styleDemo.dialogs.cancel' | translate }}
+    </button>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'pages.styleDemo.dialogs.save' | translate }}
+    </button>
+  </app-dialog-actions>
+</ng-template>

@@ -3,7 +3,16 @@
     "item": "Item"
   },
   "layout": {
+    "confirm": {
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "message": "This action can't be undone. Please confirm you want to proceed.",
+      "title": "Are you sure?"
+    },
     "darkMode": "Dark mode",
+    "dialog": {
+      "close": "Close dialog"
+    },
     "footer": "Footer Text",
     "header": "Header Text",
     "language": "Language",
@@ -47,6 +56,19 @@
         "success": "Success",
         "warning": "Warning"
       },
+      "dialogs": {
+        "body": "Any component or template can go here.",
+        "cancel": "Cancel",
+        "confirm": "Confirm dialog",
+        "save": "Save",
+        "sizes": {
+          "lg": "Large dialog",
+          "md": "Medium dialog",
+          "sm": "Small dialog",
+          "xl": "Extra large dialog"
+        },
+        "title": "Sample dialog"
+      },
       "mode": "Mode",
       "modes": {
         "dark": "Dark",
@@ -57,11 +79,11 @@
       "samples": {
         "body": "Body text on surface.",
         "danger": "Danger message.",
-        "muted": "Muted text on surface.",
-        "success": "Success message."
+        "muted": "Muted text on surface."
       },
       "sections": {
         "colour": "Colour",
+        "dialogs": "Dialogs",
         "samples": "Samples",
         "shape": "Shape",
         "spacing": "Spacing",

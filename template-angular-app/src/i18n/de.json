@@ -3,7 +3,16 @@
     "item": "Eintrag"
   },
   "layout": {
+    "confirm": {
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen",
+      "message": "Diese Aktion kann nicht rückgängig gemacht werden. Bitte bestätigen Sie, dass Sie fortfahren möchten.",
+      "title": "Sind Sie sicher?"
+    },
     "darkMode": "Dunkelmodus",
+    "dialog": {
+      "close": "Dialog schließen"
+    },
     "footer": "Fußzeilentext",
     "header": "Kopfzeilentext",
     "language": "Sprache",
@@ -47,6 +56,19 @@
         "success": "Erfolg",
         "warning": "Warnung"
       },
+      "dialogs": {
+        "body": "Hier kann jede Komponente oder Vorlage stehen.",
+        "cancel": "Abbrechen",
+        "confirm": "Bestätigungsdialog",
+        "save": "Speichern",
+        "sizes": {
+          "lg": "Großer Dialog",
+          "md": "Mittlerer Dialog",
+          "sm": "Kleiner Dialog",
+          "xl": "Sehr großer Dialog"
+        },
+        "title": "Beispieldialog"
+      },
       "mode": "Modus",
       "modes": {
         "dark": "Dunkel",
@@ -57,11 +79,11 @@
       "samples": {
         "body": "Fließtext auf Oberfläche.",
         "danger": "Fehlermeldung.",
-        "muted": "Gedämpfter Text auf Oberfläche.",
-        "success": "Erfolgsmeldung."
+        "muted": "Gedämpfter Text auf Oberfläche."
       },
       "sections": {
         "colour": "Farbe",
+        "dialogs": "Dialoge",
         "samples": "Beispiele",
         "shape": "Form",
         "spacing": "Abstände",
