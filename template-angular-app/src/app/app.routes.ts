@@ -11,10 +11,10 @@ export const routes: Routes = [
     component: ShellComponent,
     children: [
       { path: '', redirectTo: 'base', pathMatch: 'full' },
-      { path: 'base', component: BaseComponent, title: 'Base' },
-      { path: 'styledemo', component: StyleDemoComponent, title: 'Styles' },
+      { path: 'base', component: BaseComponent, title: 'pages.base.title' },
+      { path: 'styledemo', component: StyleDemoComponent, title: 'pages.styleDemo.title' },
     ],
   },
-  { path: '404', component: NotFoundComponent, title: 'Page not found' },
+  { path: '404', component: NotFoundComponent, title: 'pages.notFound.title' },
   { path: '**', redirectTo: '404' },
 ];

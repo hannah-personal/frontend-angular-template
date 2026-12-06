@@ -1,4 +1,4 @@
-name: CI
+name: frontend check - ci
 
 on:
   push:
@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  verify:
+    name: Lint, test and build
     runs-on: ubuntu-latest
     defaults:
       run:

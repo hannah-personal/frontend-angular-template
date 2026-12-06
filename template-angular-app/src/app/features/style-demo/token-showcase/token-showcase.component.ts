@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ButtonComponent } from '../../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../../shared/button-group/button-group.component';
@@ -7,7 +8,7 @@ import { CardComponent } from '../../../shared/card/card.component';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-token-showcase',
-  imports: [ButtonComponent, CardComponent, ButtonGroupComponent],
+  imports: [ButtonComponent, CardComponent, ButtonGroupComponent, TranslatePipe],
   styleUrl: 'token-showcase.component.scss',
   templateUrl: 'token-showcase.component.html',
   host: { '[style.color-scheme]': 'scheme()' },
@@ -38,12 +39,15 @@ export class TokenShowcaseComponent {
     '--space-6',
   ];
   protected readonly fontSizes = [
-    { token: '--font-size-sm', sample: 'The quick brown fox' },
-    { token: '--font-size-md', sample: 'The quick brown fox' },
-    { token: '--font-size-lg', sample: 'The quick brown fox' },
-    { token: '--font-size-xl', sample: 'The quick brown fox' },
-    { token: '--font-size-display', sample: 'Aa' },
+    { token: '--font-size-sm', display: false },
+    { token: '--font-size-md', display: false },
+    { token: '--font-size-lg', display: false },
+    { token: '--font-size-xl', display: false },
+    { token: '--font-size-display', display: true },
   ];
+  protected readonly displaySample = 'Aa';
+  protected readonly radiusToken = '--radius';
+  protected readonly shadowToken = '--shadow';
 
   protected cssVar(token: string): string {
     return `var(${token})`;
