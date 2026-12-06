@@ -116,6 +116,11 @@ Routes are in `src/app/app.routes.ts`:
 - Pages **with** the header and sidebar go in the shell's `children`.
 - Pages **without** it (404, login, …) go at the top level, next to `404`.
 
+Pages are lazy-loaded (only the shell is eager) and preloaded in the background after the first render.
+
+- A single page uses `loadComponent: () => import('./features/<page>/<page>.component').then((m) => m.<Page>Component)`.
+- A feature with sub-routes uses `loadChildren` pointing at `features/<page>/<page>.routes.ts`.
+
 Pages inside the shell should use `:host { display: block; min-height: 100%; }` so they fill the content area; `<main>` is the scroll container.
 
 ### Adding an icon
@@ -133,10 +138,21 @@ Add a `:host([data-variant='x'])` block in `src/app/shared/button/button.compone
 ## Code style
 
 - **Prettier** formats everything.
-- **ESLint** sorts imports alphabetically and enforces Angular conventions, including `OnPush` change detection and template accessibility.
+- **ESLint** sorts imports alphabetically, enforces Angular conventions (including `OnPush` change detection and template accessibility) and flags hard-coded text in templates.
 - **Stylelint** sorts CSS properties alphabetically (custom properties first, in written order).
 - Comments only explain rules the code can't make obvious.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests: install, lint, format check, tests (skipped until a `*.spec.ts` exists) and build.
+Two workflows run on pull requests and on pushes to `main`:
+
+- **frontend check - ci** (`.github/workflows/ci.yml`): install, lint, format check, tests (skipped until a `*.spec.ts` exists) and build.
+- **frontend check - translations** (`.github/workflows/translations.yml`): checks translation keys with `npm run i18n:check`. It always starts, but skips the check when nothing in `src/`, `public/i18n/` or the check script changed, so it can be a required check.
+
+## Branching and merging
+
+These rules are enforced in the repository's GitHub settings, so they aren't visible in the code:
+
+- `main` is protected. Nobody pushes to it directly; every change goes through a pull request from a branch.
+- Both checks above must pass before a pull request can be merged.
+- Pull requests are squash merged, so each one lands on `main` as a single commit.

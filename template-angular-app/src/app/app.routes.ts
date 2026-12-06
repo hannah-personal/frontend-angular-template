@@ -1,9 +1,6 @@
 import { Routes } from '@angular/router';
 
 import { ShellComponent } from './core/layout/shell/shell.component';
-import { BaseComponent } from './features/base/base.component';
-import { NotFoundComponent } from './features/not-found/not-found.component';
-import { StyleDemoComponent } from './features/style-demo/style-demo.component';
 
 export const routes: Routes = [
   {
@@ -11,10 +8,24 @@ export const routes: Routes = [
     component: ShellComponent,
     children: [
       { path: '', redirectTo: 'base', pathMatch: 'full' },
-      { path: 'base', component: BaseComponent, title: 'pages.base.title' },
-      { path: 'styledemo', component: StyleDemoComponent, title: 'pages.styleDemo.title' },
+      {
+        path: 'base',
+        loadComponent: () => import('./features/base/base.component').then((m) => m.BaseComponent),
+        title: 'pages.base.title',
+      },
+      {
+        path: 'styledemo',
+        loadComponent: () =>
+          import('./features/style-demo/style-demo.component').then((m) => m.StyleDemoComponent),
+        title: 'pages.styleDemo.title',
+      },
     ],
   },
-  { path: '404', component: NotFoundComponent, title: 'pages.notFound.title' },
+  {
+    path: '404',
+    loadComponent: () =>
+      import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent),
+    title: 'pages.notFound.title',
+  },
   { path: '**', redirectTo: '404' },
 ];
