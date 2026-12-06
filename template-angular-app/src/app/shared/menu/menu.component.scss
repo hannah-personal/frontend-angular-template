@@ -1,0 +1,21 @@
+:host {
+  display: inline-block;
+}
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  inset: auto;
+  margin: 0;
+  max-height: 16rem;
+  overflow: auto;
+  padding: var(--space-1);
+}
+
+.panel:popover-open {
+  display: flex;
+  flex-direction: column;
+}

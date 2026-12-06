@@ -69,20 +69,6 @@
       </section>
 
       <section>
-        <h2>{{ 'pages.styleDemo.sections.dialogs' | translate }}</h2>
-        <app-button-group>
-          @for (size of dialogSizes; track size) {
-            <button appButton type="button" (click)="openDialog(size)">
-              {{ dialogSizeLabels[size] | translate }}
-            </button>
-          }
-          <button appButton variant="danger" type="button" (click)="confirmDelete()">
-            {{ 'pages.styleDemo.dialogs.confirm' | translate }}
-          </button>
-        </app-button-group>
-      </section>
-
-      <section>
         <h2>{{ 'pages.styleDemo.sections.loading' | translate }}</h2>
         <div class="row">
           <app-spinner class="spinner-sample" />
@@ -100,15 +86,3 @@
     </div>
   </ng-template>
 </app-demo-panels>
-
-<ng-template #sampleDialog let-ref>
-  <p class="dialog-body">{{ 'pages.styleDemo.dialogs.body' | translate }}</p>
-  <app-dialog-actions>
-    <button appButton variant="secondary" type="button" (click)="ref.close()">
-      {{ 'pages.styleDemo.dialogs.cancel' | translate }}
-    </button>
-    <button appButton type="button" (click)="ref.close()">
-      {{ 'pages.styleDemo.dialogs.save' | translate }}
-    </button>
-  </app-dialog-actions>
-</ng-template>

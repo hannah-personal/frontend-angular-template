@@ -38,7 +38,7 @@ template-angular-app/
     └── app/
         ├── app.routes.ts     Routes (inside and outside the shell)
         ├── core/             App-wide singletons: layout shell, theme service
-        ├── shared/           Reusable components: banner, button, button group, card, checkbox, chip, dialog, icon, input, multi-select, radio, select, spinner, switch, textarea
+        ├── shared/           Reusable components: accordion, avatar, banner, breadcrumbs, button, button group, calendar, card, checkbox, chip, date pickers, dialog, form field, icon, input, input group, menu, multi-select, popover helpers, radio, select, spinner, switch, tabs, textarea, time picker, tooltip
         └── features/         Pages: base, style demo, 404
 ```
 

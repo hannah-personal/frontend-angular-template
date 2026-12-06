@@ -1,11 +1,6 @@
-<select
-  appSelect
-  [attr.aria-label]="'layout.language' | translate"
-  (change)="select($any($event.target).value)"
->
-  @for (language of languages; track language.code) {
-    <option [value]="language.code" [selected]="language.code === languageService.language()">
-      {{ language.name }}
-    </option>
-  }
-</select>
+<app-select
+  [label]="'layout.language' | translate"
+  [options]="options"
+  [value]="languageService.language()"
+  (valueChange)="select($event)"
+/>

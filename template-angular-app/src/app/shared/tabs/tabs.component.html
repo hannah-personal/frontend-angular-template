@@ -1,0 +1,19 @@
+<!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+<div class="tablist" role="tablist" [attr.aria-label]="label()" (keydown)="onKeydown($event)">
+  @for (item of items(); track item; let i = $index) {
+    <button
+      #tab
+      type="button"
+      role="tab"
+      class="tab"
+      [id]="tabId(i)"
+      [attr.aria-selected]="i === selected()"
+      [attr.aria-controls]="panelId(i)"
+      [tabIndex]="i === selected() ? 0 : -1"
+      (click)="selected.set(i)"
+    >
+      {{ item.heading() }}
+    </button>
+  }
+</div>
+<div class="panels"><ng-content /></div>

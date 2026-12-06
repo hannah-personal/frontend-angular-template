@@ -3,8 +3,16 @@
     "item": "Item"
   },
   "layout": {
+    "avatar": {
+      "anonymous": "Anonymous"
+    },
     "banner": {
       "close": "Dismiss message"
+    },
+    "breadcrumbs": "Breadcrumb",
+    "calendar": {
+      "nextMonth": "Next month",
+      "previousMonth": "Previous month"
     },
     "confirm": {
       "cancel": "Cancel",
@@ -13,6 +21,10 @@
       "title": "Are you sure?"
     },
     "darkMode": "Dark mode",
+    "datePicker": {
+      "placeholder": "Select a date",
+      "rangePlaceholder": "Select a date range"
+    },
     "dialog": {
       "close": "Close dialog"
     },
@@ -24,7 +36,16 @@
       "placeholder": "Select…"
     },
     "navigation": "Navigation",
+    "password": {
+      "hide": "Hide password",
+      "show": "Show password"
+    },
     "sidebar": "Sidebar Text",
+    "timePicker": {
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "placeholder": "Select a time"
+    },
     "toast": {
       "close": "Dismiss notification"
     },
@@ -51,6 +72,9 @@
       "title": "Page not found"
     },
     "styleDemo": {
+      "avatars": {
+        "view": "View {{name}}"
+      },
       "backToBase": "Back to Base",
       "banners": {
         "danger": "Your session has expired. Please sign in again.",
@@ -86,11 +110,54 @@
         },
         "title": "Sample dialog"
       },
+      "formField": {
+        "date": "Date",
+        "dateRange": "Date range",
+        "dateRangeHint": "Pick the first day, then the last.",
+        "delivery": "Delivery",
+        "deliveryError": "Choose a delivery option.",
+        "deliveryHint": "Choose how you would like to receive it.",
+        "deliveryOptions": {
+          "collect": "Collect in store",
+          "express": "Express",
+          "standard": "Standard"
+        },
+        "email": "Email",
+        "emailError": "Enter a valid email address.",
+        "emailHint": "We only use this to contact you.",
+        "message": "Message",
+        "messageHint": "Optional",
+        "notifications": "Email notifications",
+        "notificationsHint": "You can change this later.",
+        "showErrors": "Show errors",
+        "terms": "I accept the terms",
+        "termsError": "Accept the terms to continue.",
+        "time": "Time",
+        "variant": "Variant",
+        "variants": "Variants",
+        "variantsError": "Choose at least one variant."
+      },
       "inputs": {
+        "amount": "Amount",
+        "password": "Password",
         "text": "Text input",
         "textPlaceholder": "Type here…",
         "textarea": "Textarea",
-        "textareaPlaceholder": "Write a longer message…"
+        "textareaPlaceholder": "Write a longer message…",
+        "unitKg": "kg",
+        "weight": "Weight"
+      },
+      "layout": {
+        "accordionBody": "Content shown when the section is open.",
+        "cardBody": "Cards group related content on a raised surface.",
+        "cardTitle": "Card title",
+        "menu": {
+          "delete": "Delete",
+          "duplicate": "Duplicate",
+          "edit": "Edit",
+          "label": "Options"
+        },
+        "tabBody": "This is the {{tab}} panel."
       },
       "loading": {
         "save": "Save (2 seconds)"
@@ -106,23 +173,34 @@
         "feedback": "Feedback",
         "forms": "Forms",
         "label": "Style demo sections",
+        "layout": "Layout",
         "tokens": "Tokens"
       },
       "pangram": "The quick brown fox",
       "sections": {
+        "accordion": "Accordion",
+        "avatars": "Avatars",
         "banners": "Banners",
+        "breadcrumbs": "Breadcrumbs",
         "buttonGroup": "Button group",
         "buttons": "Buttons",
+        "card": "Card",
         "chips": "Chips",
         "colour": "Colour",
+        "dates": "Date / Time",
         "dialogs": "Dialogs",
-        "inputs": "Input / Textarea",
+        "formFields": "Form fields",
+        "inputs": "Input",
         "loading": "Loading",
+        "menu": "Dropdown menu",
         "select": "Select / Multi-select",
         "shape": "Shape",
         "spacing": "Spacing",
+        "tabs": "Tabs",
+        "textarea": "Textarea",
         "toasts": "Toasts",
         "toggles": "Checkbox / Radio / Switch",
+        "tooltips": "Tooltips",
         "typography": "Typography"
       },
       "select": {
@@ -150,6 +228,13 @@
           "two": "Option two"
         },
         "switch": "Switch"
+      },
+      "tooltips": {
+        "dark": "Dark mode",
+        "info": "More information",
+        "light": "Light mode",
+        "textButton": "Hover or focus me",
+        "textTip": "Tooltips work on any focusable element."
       }
     }
   }

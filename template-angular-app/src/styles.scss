@@ -42,3 +42,12 @@ video {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+:root:not([data-input-modality='keyboard']) :is(input, textarea, select):focus-visible {
+  outline: none;
+}
+
+:root[data-input-modality='keyboard'] app-input-group:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

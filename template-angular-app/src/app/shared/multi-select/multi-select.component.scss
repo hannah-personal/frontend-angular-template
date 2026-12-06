@@ -1,60 +1,10 @@
-:host {
-  display: inline-block;
-  width: var(--control-width);
-}
+@use '../popover/picker' as *;
 
-.label {
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}
-
-.trigger {
-  align-items: center;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  color: var(--color-text);
-  cursor: pointer;
-  display: flex;
-  font: inherit;
-  gap: var(--space-2);
-  height: var(--control-height);
-  justify-content: space-between;
-  padding: 0 var(--space-2);
-  text-align: start;
-  width: 100%;
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.5;
-  }
-}
-
-.summary {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.placeholder {
-  color: var(--color-text-muted);
-}
+@include picker;
 
 .panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  color: var(--color-text);
-  inset: auto;
-  margin: 0;
   max-height: 16rem;
   overflow: auto;
-  padding: var(--space-1);
 }
 
 .option {

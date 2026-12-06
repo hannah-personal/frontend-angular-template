@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+
+import { connectFormField } from '../form-field/form-field-context';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -7,4 +9,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   template: '',
   styleUrl: 'radio.component.scss',
 })
-export class RadioComponent {}
+export class RadioComponent {
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    connectFormField(() => host);
+  }
+}

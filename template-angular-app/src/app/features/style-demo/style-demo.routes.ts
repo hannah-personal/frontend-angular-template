@@ -13,6 +13,10 @@ export const STYLE_DEMO_ROUTES: Routes = [
         loadComponent: () => import('./tokens/tokens.component').then((m) => m.TokensComponent),
       },
       {
+        path: 'layout',
+        loadComponent: () => import('./layout/layout.component').then((m) => m.LayoutComponent),
+      },
+      {
         path: 'actions',
         loadComponent: () => import('./actions/actions.component').then((m) => m.ActionsComponent),
       },

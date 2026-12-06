@@ -12,3 +12,8 @@
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+.icon-button {
+  padding: 0;
+  width: var(--control-height);
+}

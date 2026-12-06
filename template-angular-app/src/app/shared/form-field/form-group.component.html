@@ -1,0 +1,18 @@
+<fieldset [attr.aria-describedby]="describedBy()">
+  <legend class="label">
+    {{ label() }}
+    @if (required()) {
+      <span class="required" aria-hidden="true">*</span>
+    }
+  </legend>
+  @if (hint(); as hint) {
+    <p class="message hint" [id]="hintId">{{ hint }}</p>
+  }
+  <div class="options"><ng-content /></div>
+  @if (error(); as error) {
+    <p class="message error" [id]="errorId">
+      <app-icon name="circle-x" />
+      {{ error }}
+    </p>
+  }
+</fieldset>

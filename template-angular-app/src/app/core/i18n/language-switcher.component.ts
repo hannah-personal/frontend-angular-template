@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { SelectComponent } from '../../shared/select/select.component';
+import { SelectComponent, SelectOption } from '../../shared/select/select.component';
 import { Language, LANGUAGES, LanguageService } from './language.service';
 
 @Component({
@@ -12,12 +12,12 @@ import { Language, LANGUAGES, LanguageService } from './language.service';
 })
 export class LanguageSwitcherComponent {
   protected readonly languageService = inject(LanguageService);
-  protected readonly languages = LANGUAGES.map((code) => ({
-    code,
-    name: new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
+  protected readonly options: SelectOption<Language>[] = LANGUAGES.map((code) => ({
+    value: code,
+    label: new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
   }));
 
-  protected select(code: string): void {
-    void this.languageService.select(code as Language);
+  protected select(language: Language | null): void {
+    if (language) void this.languageService.select(language);
   }
 }

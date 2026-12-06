@@ -17,3 +17,32 @@
 :host(:disabled) {
   opacity: 0.5;
 }
+
+:host([aria-invalid='true']) {
+  border-color: var(--color-danger);
+}
+
+:host(.in-form-field) {
+  width: 100%;
+}
+
+:host(.in-input-group) {
+  background: none;
+  border: 0;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+  width: auto;
+}
+
+:host([type='number']) {
+  appearance: textfield;
+}
+
+:host([type='number'])::-webkit-inner-spin-button,
+:host([type='number'])::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}

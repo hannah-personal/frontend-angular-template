@@ -14,16 +14,15 @@
     }
   </app-button-group>
 
-  <label>
-    {{ 'pages.styleDemo.theme' | translate }}
-    <select appSelect (change)="setTheme($any($event.target).value)">
-      @for (theme of themes; track theme) {
-        <option [value]="theme" [selected]="themeService.theme() === theme">
-          {{ themeLabels[theme] | translate }}
-        </option>
-      }
-    </select>
-  </label>
+  <div class="theme">
+    <span aria-hidden="true">{{ 'pages.styleDemo.theme' | translate }}</span>
+    <app-select
+      [label]="'pages.styleDemo.theme' | translate"
+      [options]="themeOptions"
+      [value]="themeService.theme()"
+      (valueChange)="setTheme($event)"
+    />
+  </div>
 
   <label>
     <input
@@ -40,21 +39,10 @@
   </a>
 </header>
 
-<nav class="controls" [attr.aria-label]="'pages.styleDemo.nav.label' | translate">
-  <app-button-group joined>
-    @for (page of pages; track page.path) {
-      <a
-        appButton
-        routerLinkActive
-        #link="routerLinkActive"
-        ariaCurrentWhenActive="page"
-        [routerLink]="page.path"
-        [variant]="link.isActive ? 'primary' : 'secondary'"
-      >
-        {{ page.labelKey | translate }}
-      </a>
-    }
-  </app-button-group>
+<nav appTabNav class="section-nav" [attr.aria-label]="'pages.styleDemo.nav.label' | translate">
+  @for (page of pages; track page.path) {
+    <a appTabLink [routerLink]="page.path">{{ page.labelKey | translate }}</a>
+  }
 </nav>
 
 <router-outlet />

@@ -13,14 +13,14 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { CheckboxComponent } from '../checkbox/checkbox.component';
+import { connectFormField, FORM_FIELD, ISOLATE_FORM_FIELD } from '../form-field/form-field-context';
 import { IconComponent } from '../icon/icon.component';
+import { moveFocus, placePopover, trackPopover } from '../popover/popover';
 
 export interface MultiSelectOption<T> {
   value: T;
   labelKey: string;
 }
-
-const PANEL_OFFSET = 4;
 
 let nextId = 0;
 
@@ -30,11 +30,13 @@ let nextId = 0;
   imports: [CheckboxComponent, IconComponent, TranslatePipe],
   templateUrl: 'multi-select.component.html',
   styleUrl: 'multi-select.component.scss',
+  viewProviders: [ISOLATE_FORM_FIELD],
+  host: { '[class.in-form-field]': '!!field' },
 })
 export class MultiSelectComponent<T> {
   readonly options = input.required<MultiSelectOption<T>[]>();
   readonly value = model<T[]>([]);
-  readonly label = input.required<string>();
+  readonly label = input<string>();
   readonly placeholder = input<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
 
@@ -46,10 +48,15 @@ export class MultiSelectComponent<T> {
     this.options().filter((option) => this.value().includes(option.value)),
   );
 
-  private readonly reposition = () => this.position();
+  protected readonly field = inject(FORM_FIELD, { optional: true, skipSelf: true });
+  protected readonly labelledBy = computed(
+    () => `${this.field?.labelId ?? `${this.id}-label`} ${this.id}-summary`,
+  );
+  private stopTracking?: () => void;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.stopTracking());
+    connectFormField(() => this.trigger().nativeElement, { skipSelf: true });
+    inject(DestroyRef).onDestroy(() => this.stopTracking?.());
   }
 
   protected isSelected(option: MultiSelectOption<T>): boolean {
@@ -65,56 +72,25 @@ export class MultiSelectComponent<T> {
   }
 
   protected onBeforeToggle(event: Event): void {
-    if ((event as ToggleEvent).newState === 'open') this.position();
+    if ((event as ToggleEvent).newState === 'open') this.place();
   }
 
   protected onToggle(event: Event): void {
     if ((event as ToggleEvent).newState !== 'open') {
-      this.stopTracking();
+      this.stopTracking?.();
       return;
     }
-    this.position();
-    window.addEventListener('scroll', this.reposition, true);
-    window.addEventListener('resize', this.reposition);
+    this.place();
+    this.stopTracking = trackPopover(this.trigger().nativeElement, this.panel().nativeElement);
     this.checkboxes()[0]?.focus();
   }
 
   protected onKeydown(event: KeyboardEvent): void {
-    const boxes = this.checkboxes();
-    const current = boxes.indexOf(document.activeElement as HTMLInputElement);
-    const target = {
-      ArrowDown: Math.min(current + 1, boxes.length - 1),
-      ArrowUp: Math.max(current - 1, 0),
-      Home: 0,
-      End: boxes.length - 1,
-    }[event.key];
-    if (target === undefined) return;
-    event.preventDefault();
-    boxes[target]?.focus();
+    moveFocus(event, this.checkboxes());
   }
 
-  private position(): void {
-    const trigger = this.trigger().nativeElement.getBoundingClientRect();
-    const panel = this.panel().nativeElement;
-    panel.style.minWidth = `${trigger.width}px`;
-
-    const spaceBelow = window.innerHeight - trigger.bottom;
-    const fitsBelow = spaceBelow >= panel.offsetHeight + PANEL_OFFSET;
-    const top =
-      fitsBelow || trigger.top < spaceBelow
-        ? trigger.bottom + PANEL_OFFSET
-        : trigger.top - panel.offsetHeight - PANEL_OFFSET;
-    const left = Math.max(
-      PANEL_OFFSET,
-      Math.min(trigger.left, window.innerWidth - panel.offsetWidth - PANEL_OFFSET),
-    );
-    panel.style.top = `${top}px`;
-    panel.style.left = `${left}px`;
-  }
-
-  private stopTracking(): void {
-    window.removeEventListener('scroll', this.reposition, true);
-    window.removeEventListener('resize', this.reposition);
+  private place(): void {
+    placePopover(this.trigger().nativeElement, this.panel().nativeElement);
   }
 
   private checkboxes(): HTMLInputElement[] {

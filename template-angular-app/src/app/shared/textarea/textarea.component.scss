@@ -20,3 +20,11 @@
 :host(:disabled) {
   opacity: 0.5;
 }
+
+:host([aria-invalid='true']) {
+  border-color: var(--color-danger);
+}
+
+:host(.in-form-field) {
+  width: 100%;
+}

@@ -1,0 +1,9 @@
+@use 'tab' as *;
+
+:host {
+  @include tab;
+}
+
+:host([aria-current='page']) {
+  @include tab-selected;
+}

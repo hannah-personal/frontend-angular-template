@@ -1,0 +1,62 @@
+@if (!field) {
+  <span class="label" [id]="id + '-label'">{{ label() }}</span>
+}
+
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  aria-haspopup="dialog"
+  [attr.popovertarget]="id + '-panel'"
+  [attr.aria-labelledby]="labelledBy()"
+  [disabled]="disabled()"
+  (keydown)="onKeydown($event)"
+>
+  <span class="summary" [id]="id + '-summary'" [class.placeholder]="!summary()">
+    {{ summary() ?? placeholder() ?? ('layout.timePicker.placeholder' | translate) }}
+  </span>
+  <app-icon name="clock" />
+</button>
+
+<div
+  #panel
+  popover="auto"
+  class="panel"
+  role="dialog"
+  [id]="id + '-panel'"
+  [attr.aria-labelledby]="labelledBy()"
+  (beforetoggle)="onBeforeToggle($event)"
+  (toggle)="onToggle($event)"
+  (keydown)="onKeydown($event)"
+>
+  <div class="column" role="listbox" [attr.aria-label]="'layout.timePicker.hours' | translate">
+    @for (hour of hours; track hour) {
+      <button
+        type="button"
+        role="option"
+        class="option"
+        tabindex="-1"
+        [class.current]="isHour(hour)"
+        [attr.aria-selected]="!!value() && isHour(hour)"
+        (click)="setHour(hour)"
+      >
+        {{ pad(hour) }}
+      </button>
+    }
+  </div>
+  <div class="column" role="listbox" [attr.aria-label]="'layout.timePicker.minutes' | translate">
+    @for (minute of minutes(); track minute) {
+      <button
+        type="button"
+        role="option"
+        class="option"
+        tabindex="-1"
+        [class.current]="isMinute(minute)"
+        [attr.aria-selected]="!!value() && isMinute(minute)"
+        (click)="setMinute(minute)"
+      >
+        {{ pad(minute) }}
+      </button>
+    }
+  </div>
+</div>

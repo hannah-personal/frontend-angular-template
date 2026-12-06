@@ -56,6 +56,32 @@
       </section>
 
       <section>
+        <h2>{{ 'pages.styleDemo.sections.tooltips' | translate }}</h2>
+        <div class="row">
+          @for (tip of iconTooltips; track tip.icon) {
+            <button
+              appButton
+              variant="secondary"
+              type="button"
+              class="icon-button"
+              [attr.aria-label]="tip.labelKey | translate"
+              [appTooltip]="tip.labelKey | translate"
+            >
+              <app-icon [name]="tip.icon" />
+            </button>
+          }
+          <button
+            appButton
+            variant="secondary"
+            type="button"
+            [appTooltip]="'pages.styleDemo.tooltips.textTip' | translate"
+          >
+            {{ 'pages.styleDemo.tooltips.textButton' | translate }}
+          </button>
+        </div>
+      </section>
+
+      <section>
         <h2>{{ 'pages.styleDemo.sections.chips' | translate }}</h2>
         <div class="row">
           <app-chip>{{ 'pages.styleDemo.chips.neutral' | translate }}</app-chip>
@@ -74,6 +100,22 @@
           <app-chip variant="danger" iconStart="circle-x">
             {{ 'pages.styleDemo.buttons.danger' | translate }}
           </app-chip>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.styleDemo.sections.avatars' | translate }}</h2>
+        <div class="row">
+          <app-avatar size="sm" [name]="staticName" />
+          <button
+            appAvatar
+            type="button"
+            size="md"
+            showName
+            [name]="clickableName"
+            [attr.aria-label]="'pages.styleDemo.avatars.view' | translate: { name: clickableName }"
+          ></button>
+          <app-avatar size="lg" />
         </div>
       </section>
     </div>

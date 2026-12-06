@@ -8,9 +8,11 @@ const { getTemplateParserServices } = require('@angular-eslint/utils');
 
 const TEXT_ATTRIBUTES = new Set([
   'alt',
+  'appTooltip',
   'aria-description',
   'aria-label',
   'aria-placeholder',
+  'heading',
   'label',
   'placeholder',
   'title',

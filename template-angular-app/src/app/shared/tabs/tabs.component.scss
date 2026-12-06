@@ -1,0 +1,21 @@
+@use 'tab' as *;
+
+:host {
+  display: block;
+}
+
+.tablist {
+  @include tab-list;
+}
+
+.tab {
+  @include tab;
+}
+
+.tab[aria-selected='true'] {
+  @include tab-selected;
+}
+
+.panels {
+  padding-top: var(--space-4);
+}

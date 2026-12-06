@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Mode, MODES, Theme, THEMES, ThemeService } from '../../core/themes/theme.service';
 import { ButtonComponent } from '../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../shared/button-group/button-group.component';
 import { CheckboxComponent } from '../../shared/checkbox/checkbox.component';
-import { SelectComponent } from '../../shared/select/select.component';
+import { SelectComponent, SelectOption } from '../../shared/select/select.component';
+import { TabLinkComponent, TabNavComponent } from '../../shared/tabs/tab-nav.component';
 import { StyleDemoState } from './style-demo-state';
 
 @Component({
@@ -14,13 +15,14 @@ import { StyleDemoState } from './style-demo-state';
   selector: 'app-style-demo',
   imports: [
     RouterLink,
-    RouterLinkActive,
     RouterOutlet,
     ButtonComponent,
     ButtonGroupComponent,
     CheckboxComponent,
     TranslatePipe,
     SelectComponent,
+    TabLinkComponent,
+    TabNavComponent,
   ],
   providers: [StyleDemoState],
   styleUrl: 'style-demo.component.scss',
@@ -41,12 +43,18 @@ export class StyleDemoComponent {
   };
   protected readonly pages = [
     { path: 'tokens', labelKey: 'pages.styleDemo.nav.tokens' },
+    { path: 'layout', labelKey: 'pages.styleDemo.nav.layout' },
     { path: 'actions', labelKey: 'pages.styleDemo.nav.actions' },
     { path: 'forms', labelKey: 'pages.styleDemo.nav.forms' },
     { path: 'feedback', labelKey: 'pages.styleDemo.nav.feedback' },
   ];
 
-  protected setTheme(value: string): void {
-    this.themeService.theme.set(value as Theme);
+  protected readonly themeOptions: SelectOption<Theme>[] = THEMES.map((theme) => ({
+    value: theme,
+    labelKey: this.themeLabels[theme],
+  }));
+
+  protected setTheme(theme: Theme | null): void {
+    if (theme) this.themeService.theme.set(theme);
   }
 }

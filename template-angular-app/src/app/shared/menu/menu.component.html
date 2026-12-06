@@ -1,0 +1,28 @@
+<button
+  #trigger
+  appButton
+  type="button"
+  aria-haspopup="menu"
+  [variant]="variant()"
+  [attr.aria-expanded]="open()"
+  [attr.popovertarget]="id"
+>
+  {{ label() }}
+  <app-icon name="chevron-down" />
+</button>
+
+<!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+<div
+  #panel
+  popover="auto"
+  role="menu"
+  class="panel"
+  [id]="id"
+  [attr.aria-label]="label()"
+  (beforetoggle)="onBeforeToggle($event)"
+  (toggle)="onToggle($event)"
+  (keydown)="onKeydown($event)"
+  (click)="onClick($event)"
+>
+  <ng-content />
+</div>

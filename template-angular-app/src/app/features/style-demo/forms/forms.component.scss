@@ -2,21 +2,62 @@
 
 @include demo-page;
 
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@container (min-width: 60rem) {
+  .sections {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+
+  .column {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 .toggle {
   align-items: center;
   display: inline-flex;
   gap: var(--space-2);
 }
 
+.toggles-row {
+  gap: var(--space-5);
+}
+
 .radio-group {
   border: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  margin: var(--space-3) 0 0;
+  gap: var(--space-5);
+  margin: var(--space-4) 0 0;
   padding: 0;
 }
 
-.align-top {
-  align-items: flex-start;
+.section-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-4);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.input-groups {
+  margin-top: var(--space-3);
 }

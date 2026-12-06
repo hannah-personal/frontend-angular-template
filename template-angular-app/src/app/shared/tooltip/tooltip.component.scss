@@ -1,0 +1,13 @@
+:host {
+  background: var(--color-text);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--color-bg);
+  font-size: var(--font-size-sm);
+  inset: auto;
+  line-height: 1.4;
+  margin: 0;
+  max-width: 16rem;
+  padding: var(--space-1) var(--space-2);
+}

@@ -1,0 +1,7 @@
+<details [open]="open()" [attr.name]="name()" (toggle)="onToggle($event)">
+  <summary>
+    <span class="heading">{{ heading() }}</span>
+    <app-icon class="chevron" name="chevron-down" />
+  </summary>
+  <div class="content"><ng-content /></div>
+</details>

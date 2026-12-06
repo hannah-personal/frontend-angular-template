@@ -1,0 +1,14 @@
+<ng-content select="[prefix]" />
+<ng-content />
+<ng-content select="[suffix]" />
+@if (password()) {
+  <button
+    type="button"
+    class="reveal"
+    [attr.aria-label]="(revealed() ? 'layout.password.hide' : 'layout.password.show') | translate"
+    [attr.aria-pressed]="revealed()"
+    (click)="toggleReveal()"
+  >
+    <app-icon [name]="revealed() ? 'eye-off' : 'eye'" />
+  </button>
+}

@@ -1,0 +1,44 @@
+@use '../popover/picker' as *;
+
+@include picker;
+
+.panel:popover-open {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  height: 14rem;
+  overflow-y: auto;
+  padding-block: calc(7rem - var(--control-height) / 2);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.option {
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: inherit;
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  min-height: var(--control-height);
+  min-width: var(--control-height);
+  outline-offset: -2px;
+  padding: 0 var(--space-2);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  &[aria-selected='true'] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}

@@ -1,4 +1,6 @@
-<span class="label" [id]="id + '-label'">{{ label() }}</span>
+@if (!field) {
+  <span class="label" [id]="id + '-label'">{{ label() }}</span>
+}
 
 <button
   #trigger
@@ -6,7 +8,7 @@
   class="trigger"
   aria-haspopup="true"
   [attr.popovertarget]="id + '-panel'"
-  [attr.aria-labelledby]="id + '-label ' + id + '-summary'"
+  [attr.aria-labelledby]="labelledBy()"
   [disabled]="disabled()"
 >
   <span class="summary" [id]="id + '-summary'" [class.placeholder]="!selected().length">
