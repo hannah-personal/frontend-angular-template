@@ -11,12 +11,19 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { ConfirmService } from '../../../core/confirm/confirm.service';
 import { NotificationService } from '../../../core/notifications/notification.service';
-import { ButtonComponent } from '../../../shared/button/button.component';
+import { ButtonComponent, ButtonVariant } from '../../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../../shared/button-group/button-group.component';
 import { CardComponent } from '../../../shared/card/card.component';
+import { CheckboxComponent } from '../../../shared/checkbox/checkbox.component';
 import { DialogService, DialogSize } from '../../../shared/dialog/dialog.service';
 import { DialogActionsComponent } from '../../../shared/dialog/dialog-actions.component';
+import {
+  MultiSelectComponent,
+  MultiSelectOption,
+} from '../../../shared/multi-select/multi-select.component';
+import { SelectComponent } from '../../../shared/select/select.component';
 import { SpinnerComponent } from '../../../shared/spinner/spinner.component';
+import { SwitchComponent } from '../../../shared/switch/switch.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,9 +31,13 @@ import { SpinnerComponent } from '../../../shared/spinner/spinner.component';
   imports: [
     ButtonComponent,
     CardComponent,
+    CheckboxComponent,
     ButtonGroupComponent,
     DialogActionsComponent,
+    MultiSelectComponent,
+    SelectComponent,
     SpinnerComponent,
+    SwitchComponent,
     TranslatePipe,
   ],
   styleUrl: 'token-showcase.component.scss',
@@ -77,6 +88,7 @@ export class TokenShowcaseComponent {
   protected readonly displaySample = 'Aa';
   protected readonly radiusToken = '--radius';
   protected readonly shadowToken = '--shadow';
+  protected readonly controlTokens = '--control-width × --control-height';
   protected readonly dialogSizes: DialogSize[] = ['sm', 'md', 'lg', 'xl'];
   protected readonly dialogSizeLabels: Record<DialogSize, string> = {
     sm: 'pages.styleDemo.dialogs.sizes.sm',
@@ -92,6 +104,16 @@ export class TokenShowcaseComponent {
   protected async confirmDelete(): Promise<void> {
     if (await this.confirm.ask()) this.notifications.success('deleted', 'item');
   }
+
+  protected readonly selectOptions: MultiSelectOption<ButtonVariant>[] = [
+    { value: 'primary', labelKey: 'pages.styleDemo.buttons.primary' },
+    { value: 'secondary', labelKey: 'pages.styleDemo.buttons.secondary' },
+    { value: 'danger', labelKey: 'pages.styleDemo.buttons.danger' },
+    { value: 'success', labelKey: 'pages.styleDemo.buttons.success' },
+    { value: 'info', labelKey: 'pages.styleDemo.buttons.info' },
+    { value: 'warning', labelKey: 'pages.styleDemo.buttons.warning' },
+  ];
+  protected readonly selectedVariants = signal<ButtonVariant[]>([]);
 
   protected readonly saving = signal(false);
 

@@ -5,5 +5,7 @@
   color: var(--color-text);
   cursor: pointer;
   font: inherit;
-  padding: var(--space-1) var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  width: var(--control-width);
 }

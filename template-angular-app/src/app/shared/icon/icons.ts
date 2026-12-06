@@ -1,4 +1,5 @@
 import {
+  LucideChevronDown,
   LucideCircleCheck,
   LucideCircleX,
   LucideInfo,
@@ -10,6 +11,7 @@ import {
 } from '@lucide/angular';
 
 export const ICONS = {
+  'chevron-down': LucideChevronDown,
   'circle-check': LucideCircleCheck,
   'circle-x': LucideCircleX,
   info: LucideInfo,

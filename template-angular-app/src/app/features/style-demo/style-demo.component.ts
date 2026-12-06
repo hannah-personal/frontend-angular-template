@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Mode, MODES, Theme, THEMES, ThemeService } from '../../core/themes/theme.service';
 import { ButtonComponent } from '../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../shared/button-group/button-group.component';
+import { CheckboxComponent } from '../../shared/checkbox/checkbox.component';
 import { SelectComponent } from '../../shared/select/select.component';
 import { TokenShowcaseComponent } from './token-showcase/token-showcase.component';
 
@@ -16,6 +17,7 @@ import { TokenShowcaseComponent } from './token-showcase/token-showcase.componen
     ButtonComponent,
     TokenShowcaseComponent,
     ButtonGroupComponent,
+    CheckboxComponent,
     TranslatePipe,
     SelectComponent,
   ],

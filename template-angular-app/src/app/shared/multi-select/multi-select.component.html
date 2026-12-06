@@ -1,0 +1,39 @@
+<span class="label" [id]="id + '-label'">{{ label() }}</span>
+
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  aria-haspopup="true"
+  [attr.popovertarget]="id + '-panel'"
+  [attr.aria-labelledby]="id + '-label ' + id + '-summary'"
+  [disabled]="disabled()"
+>
+  <span class="summary" [id]="id + '-summary'" [class.placeholder]="!selected().length">
+    @for (option of selected(); track option.value) {
+      {{ option.labelKey | translate }}{{ $last ? '' : ', ' }}
+    } @empty {
+      {{ placeholder() ?? ('layout.multiSelect.placeholder' | translate) }}
+    }
+  </span>
+  <app-icon name="chevron-down" />
+</button>
+
+<div
+  #panel
+  popover="auto"
+  class="panel"
+  role="group"
+  [id]="id + '-panel'"
+  [attr.aria-labelledby]="id + '-label'"
+  (beforetoggle)="onBeforeToggle($event)"
+  (toggle)="onToggle($event)"
+  (keydown)="onKeydown($event)"
+>
+  @for (option of options(); track option.value) {
+    <label class="option">
+      <input type="checkbox" appCheckbox [checked]="isSelected(option)" (change)="toggle(option)" />
+      {{ option.labelKey | translate }}
+    </label>
+  }
+</div>

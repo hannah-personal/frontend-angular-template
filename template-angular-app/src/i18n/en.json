@@ -17,6 +17,9 @@
     "header": "Header Text",
     "language": "Language",
     "loading": "Loading",
+    "multiSelect": {
+      "placeholder": "Select…"
+    },
     "navigation": "Navigation",
     "sidebar": "Sidebar Text",
     "toast": {
@@ -90,10 +93,16 @@
         "dialogs": "Dialogs",
         "loading": "Loading",
         "samples": "Samples",
+        "select": "Select / Multi-select",
         "shape": "Shape",
         "spacing": "Spacing",
         "toasts": "Toasts",
+        "toggles": "Checkbox / Switch",
         "typography": "Typography"
+      },
+      "select": {
+        "multi": "Multi-select",
+        "single": "Single select"
       },
       "splitLightDark": "Split light / dark",
       "theme": "Theme",
@@ -106,6 +115,10 @@
         "info": "Info",
         "success": "Success",
         "warning": "Warning"
+      },
+      "toggles": {
+        "checkbox": "Checkbox",
+        "switch": "Switch"
       }
     }
   }

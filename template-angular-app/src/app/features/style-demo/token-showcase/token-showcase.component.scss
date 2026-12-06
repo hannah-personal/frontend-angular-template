@@ -125,6 +125,12 @@ code {
   box-shadow: var(--shadow);
 }
 
+.control {
+  border-radius: var(--radius);
+  height: var(--control-height);
+  width: var(--control-width);
+}
+
 app-card {
   align-items: flex-start;
   display: flex;
@@ -161,4 +167,10 @@ app-card {
 
 .spinner-sample {
   font-size: var(--font-size-xl);
+}
+
+.toggle {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--space-2);
 }

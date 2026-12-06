@@ -17,6 +17,9 @@
     "header": "Kopfzeilentext",
     "language": "Sprache",
     "loading": "Wird geladen",
+    "multiSelect": {
+      "placeholder": "Auswählen…"
+    },
     "navigation": "Navigation",
     "sidebar": "Seitenleistentext",
     "toast": {
@@ -90,10 +93,16 @@
         "dialogs": "Dialoge",
         "loading": "Laden",
         "samples": "Beispiele",
+        "select": "Auswahl / Mehrfachauswahl",
         "shape": "Form",
         "spacing": "Abstände",
         "toasts": "Toasts",
+        "toggles": "Kontrollkästchen / Schalter",
         "typography": "Typografie"
+      },
+      "select": {
+        "multi": "Mehrfachauswahl",
+        "single": "Einfachauswahl"
       },
       "splitLightDark": "Hell / Dunkel geteilt",
       "theme": "Design",
@@ -106,6 +115,10 @@
         "info": "Info",
         "success": "Erfolg",
         "warning": "Warnung"
+      },
+      "toggles": {
+        "checkbox": "Kontrollkästchen",
+        "switch": "Schalter"
       }
     }
   }

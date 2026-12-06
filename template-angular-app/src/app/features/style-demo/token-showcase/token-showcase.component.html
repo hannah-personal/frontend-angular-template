@@ -29,6 +29,7 @@
       <div class="row">
         <span class="box radius"></span><code>{{ radiusToken }}</code>
         <span class="box shadow"></span><code>{{ shadowToken }}</code>
+        <span class="box control"></span><code>{{ controlTokens }}</code>
       </div>
     </section>
 
@@ -143,6 +144,36 @@
           {{ 'pages.styleDemo.dialogs.confirm' | translate }}
         </button>
       </app-button-group>
+    </section>
+
+    <section>
+      <h2>{{ 'pages.styleDemo.sections.select' | translate }}</h2>
+      <div class="row">
+        <select appSelect [attr.aria-label]="'pages.styleDemo.select.single' | translate">
+          @for (option of selectOptions; track option.value) {
+            <option [value]="option.value">{{ option.labelKey | translate }}</option>
+          }
+        </select>
+        <app-multi-select
+          [label]="'pages.styleDemo.select.multi' | translate"
+          [options]="selectOptions"
+          [(value)]="selectedVariants"
+        />
+      </div>
+    </section>
+
+    <section>
+      <h2>{{ 'pages.styleDemo.sections.toggles' | translate }}</h2>
+      <div class="row">
+        <label class="toggle">
+          <input type="checkbox" appCheckbox />
+          {{ 'pages.styleDemo.toggles.checkbox' | translate }}
+        </label>
+        <div class="toggle">
+          <app-switch [label]="'pages.styleDemo.toggles.switch' | translate" />
+          <span aria-hidden="true">{{ 'pages.styleDemo.toggles.switch' | translate }}</span>
+        </div>
+      </div>
     </section>
 
     <section>

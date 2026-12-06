@@ -59,7 +59,8 @@
 }
 
 .close {
-  padding: var(--space-2);
+  padding: 0;
+  width: var(--control-height);
 }
 
 @keyframes toast-in {

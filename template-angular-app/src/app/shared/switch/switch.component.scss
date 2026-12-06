@@ -1,4 +1,6 @@
 :host {
+  --switch-height: 1.5em;
+  --switch-width: 2.75em;
   display: inline-flex;
 }
 
@@ -9,10 +11,11 @@
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
-  height: 1.75rem;
-  padding: 0.125rem;
+  font: inherit;
+  height: var(--switch-height);
+  padding: 0.125em;
   transition: background-color 150ms ease;
-  width: 3.25rem;
+  width: var(--switch-width);
 
   &:disabled {
     cursor: not-allowed;
@@ -27,11 +30,14 @@
   box-shadow: var(--shadow);
   color: var(--color-text-muted);
   display: inline-flex;
-  font-size: 0.875rem;
-  height: 1.5rem;
+  height: 1.25em;
   justify-content: center;
   transition: translate 150ms ease;
-  width: 1.5rem;
+  width: 1.25em;
+
+  app-icon {
+    font-size: 0.75em;
+  }
 }
 
 :host(.checked) {
@@ -41,7 +47,7 @@
 
   .thumb {
     color: var(--color-primary);
-    translate: 1.5rem 0;
+    translate: calc(var(--switch-width) - var(--switch-height)) 0;
   }
 }
 
