@@ -1,0 +1,16 @@
+<button
+  type="button"
+  role="switch"
+  class="track"
+  [attr.aria-checked]="checked()"
+  [attr.aria-label]="label()"
+  [disabled]="disabled()"
+  (click)="toggle()"
+>
+  <span class="thumb">
+    @let icon = checked() ? iconOn() : iconOff();
+    @if (icon) {
+      <app-icon [name]="icon" />
+    }
+  </span>
+</button>

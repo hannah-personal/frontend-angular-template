@@ -1,0 +1,74 @@
+@use 'breakpoints' as *;
+
+:host {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100%;
+  padding: var(--space-4);
+}
+
+app-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+
+  @include bp(md) {
+    padding: var(--space-6);
+  }
+
+  @include bp(lg) {
+    align-items: center;
+    flex-direction: row;
+    gap: var(--space-6);
+    max-width: 62.5rem;
+    width: 75%;
+  }
+}
+
+.illustration {
+  height: 14rem;
+
+  @include bp(md) {
+    height: 18rem;
+  }
+
+  @include bp(lg) {
+    aspect-ratio: 240 / 220;
+    flex: none;
+    height: auto;
+    width: 16rem;
+  }
+}
+
+.text {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  @include bp(lg) {
+    flex: 1;
+  }
+}
+
+.title {
+  font-size: var(--font-size-display);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+
+  @supports (text-box: trim-both cap alphabetic) {
+    text-box: trim-both cap alphabetic;
+  }
+
+  @supports not (text-box: trim-both cap alphabetic) {
+    margin-top: -0.1em;
+  }
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  margin: 0;
+}

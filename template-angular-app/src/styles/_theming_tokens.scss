@@ -1,0 +1,39 @@
+:root {
+  --color-bg: light-dark(#f7f7f8, #121214);
+  --color-surface: light-dark(#ffffff, #1c1c1f);
+  --color-text: light-dark(#1a1a1d, #ececef);
+  --color-text-muted: light-dark(#5c5c66, #a0a0ab);
+  --color-border: light-dark(#dcdce0, #2e2e33);
+  --color-primary: light-dark(#3b5bdb, #748ffc);
+  --color-on-primary: light-dark(#ffffff, #10131f);
+  --color-danger: light-dark(#c92a2a, #ff8787);
+  --color-on-danger: light-dark(#ffffff, #1f0a0a);
+  --color-success: light-dark(#2b8a3e, #69db7c);
+  --color-on-success: light-dark(#ffffff, #0a1f0e);
+  --color-focus: light-dark(#1c7ed6, #74c0fc);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius: 0.5rem;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --font-size-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --font-size-display: clamp(4rem, 2rem + 15vw, 10rem);
+  color-scheme: light dark;
+}
+
+:root[data-mode='light'] {
+  color-scheme: light;
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+}

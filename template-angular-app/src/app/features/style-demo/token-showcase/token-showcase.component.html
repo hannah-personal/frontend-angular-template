@@ -1,0 +1,76 @@
+<div class="sections">
+  <div class="column">
+    <section>
+      <h2>Colour</h2>
+      <ul class="swatches">
+        @for (token of colors; track token) {
+          <li class="swatch">
+            <span class="chip" [style.background]="cssVar(token)"></span>
+            <code>{{ token }}</code>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Spacing</h2>
+      <ul>
+        @for (token of spaces; track token) {
+          <li class="row">
+            <span class="bar" [style.width]="cssVar(token)"></span>
+            <code>{{ token }}</code>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <div class="column">
+    <section>
+      <h2>Typography</h2>
+      <ul>
+        @for (size of fontSizes; track size.token) {
+          <li class="type-row">
+            <span
+              class="sample"
+              [class.sample--display]="size.token === '--font-size-display'"
+              [style.font-size]="cssVar(size.token)"
+              >{{ size.sample }}</span
+            >
+            <code>{{ size.token }}</code>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Shape</h2>
+      <div class="row">
+        <span class="box radius"></span><code>--radius</code> <span class="box shadow"></span
+        ><code>--shadow</code>
+      </div>
+    </section>
+
+    <section>
+      <h2>Samples</h2>
+      <app-card>
+        <p>Body text on surface.</p>
+        <p class="muted">Muted text on surface.</p>
+        <p class="danger">Danger message.</p>
+        <p class="success">Success message.</p>
+        <div class="actions">
+          <app-button-group>
+            <button appButton type="button">Primary</button>
+            <button appButton variant="secondary" type="button">Secondary</button>
+            <button appButton variant="danger" type="button">Danger</button>
+            <button appButton variant="success" type="button">Success</button>
+          </app-button-group>
+          <app-button-group>
+            <button appButton variant="secondary" type="button" class="focused">Focused</button>
+            <button appButton type="button" disabled>Disabled</button>
+          </app-button-group>
+        </div>
+      </app-card>
+    </section>
+  </div>
+</div>

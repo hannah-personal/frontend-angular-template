@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: template-angular-app
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: template-angular-app/.nvmrc
+          cache: npm
+          cache-dependency-path: template-angular-app/package-lock.json
+
+      - name: Use the project's npm version
+        run: npm install -g "$(node -p "require('./package.json').packageManager")"
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Test
+        if: hashFiles('template-angular-app/src/**/*.spec.ts', 'template-angular-app/src/**/*.test.ts') != ''
+        run: npm test -- --watch=false
+
+      - name: Build
+        run: npm run build

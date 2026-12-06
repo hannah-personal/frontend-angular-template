@@ -1,0 +1,19 @@
+<button
+  appButton
+  variant="secondary"
+  type="button"
+  class="menu"
+  aria-label="Toggle navigation"
+  [attr.aria-expanded]="menuExpanded()"
+  (click)="menuToggle.emit()"
+>
+  <app-icon name="menu" />
+</button>
+<span class="title">Header Text</span>
+<app-switch
+  label="Dark mode"
+  iconOff="sun"
+  iconOn="moon"
+  [checked]="theme.isDark()"
+  (checkedChange)="theme.setDark($event)"
+/>

@@ -1,0 +1,159 @@
+:host {
+  background: var(--color-bg);
+  color: var(--color-text);
+  container-type: inline-size;
+  display: block;
+  padding: var(--space-5);
+}
+
+.sections,
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@container (min-width: 60rem) {
+  .sections {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+
+  .column {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+  margin: 0 0 var(--space-3);
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+code {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.swatches {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chip {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  height: 4rem;
+  width: 100%;
+}
+
+.row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.type-row {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  min-width: 0;
+
+  code {
+    flex: none;
+  }
+}
+
+.sample {
+  line-height: 1.2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sample--display {
+  line-height: 1;
+  overflow: visible;
+
+  @supports (text-box: trim-both cap alphabetic) {
+    text-box: trim-both cap alphabetic;
+  }
+
+  @supports not (text-box: trim-both cap alphabetic) {
+    margin-block: -0.1em;
+  }
+}
+
+.bar {
+  background: var(--color-primary);
+  height: 1rem;
+}
+
+.box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  height: 4rem;
+  width: 4rem;
+}
+
+.radius {
+  border-radius: var(--radius);
+}
+
+.shadow {
+  border: 0;
+  box-shadow: var(--shadow);
+}
+
+app-card {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  p {
+    margin: 0;
+  }
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.danger {
+  color: var(--color-danger);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.focused {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
