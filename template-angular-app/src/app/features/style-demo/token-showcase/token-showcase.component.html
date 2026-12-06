@@ -144,6 +144,22 @@
         </button>
       </app-button-group>
     </section>
+
+    <section>
+      <h2>{{ 'pages.styleDemo.sections.loading' | translate }}</h2>
+      <div class="row">
+        <app-spinner class="spinner-sample" />
+        <button
+          appButton
+          type="button"
+          [disabled]="saving()"
+          [loading]="saving()"
+          (click)="simulateSave()"
+        >
+          {{ 'pages.styleDemo.loading.save' | translate }}
+        </button>
+      </div>
+    </section>
   </div>
 </div>
 

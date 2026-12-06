@@ -16,6 +16,7 @@
     "footer": "Footer Text",
     "header": "Header Text",
     "language": "Language",
+    "loading": "Loading",
     "navigation": "Navigation",
     "sidebar": "Sidebar Text",
     "toast": {
@@ -69,6 +70,9 @@
         },
         "title": "Sample dialog"
       },
+      "loading": {
+        "save": "Save (2 seconds)"
+      },
       "mode": "Mode",
       "modes": {
         "dark": "Dark",
@@ -84,6 +88,7 @@
       "sections": {
         "colour": "Colour",
         "dialogs": "Dialogs",
+        "loading": "Loading",
         "samples": "Samples",
         "shape": "Shape",
         "spacing": "Spacing",

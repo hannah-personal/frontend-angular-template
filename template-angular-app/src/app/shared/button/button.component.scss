@@ -31,6 +31,33 @@
   pointer-events: none;
 }
 
+.content {
+  align-items: center;
+  display: inline-flex;
+  gap: inherit;
+}
+
+:host([aria-busy='true']) {
+  position: relative;
+
+  // Hidden on the same delay as the spinner, so quick actions don't flicker.
+  .content {
+    animation: button-content-hide 0s 250ms forwards;
+  }
+}
+
+.spinner {
+  inset: 0;
+  margin: auto;
+  position: absolute;
+}
+
+@keyframes button-content-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
 :host([data-variant='secondary']) {
   --button-bg: var(--color-surface);
   --button-fg: var(--color-text);
@@ -57,7 +84,7 @@
   --button-fg: var(--color-on-warning);
 }
 
-/* Inherits the surrounding text colour, so it works on any background. */
+// Inherits the surrounding text colour, so it works on any background.
 :host([data-variant='ghost']) {
   --button-bg: transparent;
   --button-fg: currentcolor;

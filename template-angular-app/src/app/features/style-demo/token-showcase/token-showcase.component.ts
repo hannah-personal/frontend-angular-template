@@ -3,6 +3,7 @@ import {
   Component,
   inject,
   input,
+  signal,
   TemplateRef,
   viewChild,
 } from '@angular/core';
@@ -15,6 +16,7 @@ import { ButtonGroupComponent } from '../../../shared/button-group/button-group.
 import { CardComponent } from '../../../shared/card/card.component';
 import { DialogService, DialogSize } from '../../../shared/dialog/dialog.service';
 import { DialogActionsComponent } from '../../../shared/dialog/dialog-actions.component';
+import { SpinnerComponent } from '../../../shared/spinner/spinner.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,6 +26,7 @@ import { DialogActionsComponent } from '../../../shared/dialog/dialog-actions.co
     CardComponent,
     ButtonGroupComponent,
     DialogActionsComponent,
+    SpinnerComponent,
     TranslatePipe,
   ],
   styleUrl: 'token-showcase.component.scss',
@@ -88,6 +91,13 @@ export class TokenShowcaseComponent {
 
   protected async confirmDelete(): Promise<void> {
     if (await this.confirm.ask()) this.notifications.success('deleted', 'item');
+  }
+
+  protected readonly saving = signal(false);
+
+  protected simulateSave(): void {
+    this.saving.set(true);
+    setTimeout(() => this.saving.set(false), 2000);
   }
 
   protected cssVar(token: string): string {

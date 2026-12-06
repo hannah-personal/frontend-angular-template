@@ -16,6 +16,7 @@
     "footer": "Fußzeilentext",
     "header": "Kopfzeilentext",
     "language": "Sprache",
+    "loading": "Wird geladen",
     "navigation": "Navigation",
     "sidebar": "Seitenleistentext",
     "toast": {
@@ -69,6 +70,9 @@
         },
         "title": "Beispieldialog"
       },
+      "loading": {
+        "save": "Speichern (2 Sekunden)"
+      },
       "mode": "Modus",
       "modes": {
         "dark": "Dunkel",
@@ -84,6 +88,7 @@
       "sections": {
         "colour": "Farbe",
         "dialogs": "Dialoge",
+        "loading": "Laden",
         "samples": "Beispiele",
         "shape": "Form",
         "spacing": "Abstände",

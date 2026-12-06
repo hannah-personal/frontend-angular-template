@@ -38,7 +38,7 @@ template-angular-app/
     └── app/
         ├── app.routes.ts     Routes (inside and outside the shell)
         ├── core/             App-wide singletons: layout shell, theme service
-        ├── shared/           Reusable components: button, button group, card, icon
+        ├── shared/           Reusable components: button, button group, card, dialog, icon, select, spinner, switch
         └── features/         Pages: base, style demo, 404
 ```
 
