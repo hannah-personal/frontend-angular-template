@@ -1,4 +1,7 @@
 {
+  "entities": {
+    "item": "Eintrag"
+  },
   "layout": {
     "darkMode": "Dunkelmodus",
     "footer": "Fußzeilentext",
@@ -6,7 +9,18 @@
     "language": "Sprache",
     "navigation": "Navigation",
     "sidebar": "Seitenleistentext",
+    "toast": {
+      "close": "Benachrichtigung schließen"
+    },
     "toggleNavigation": "Navigation umschalten"
+  },
+  "notifications": {
+    "created": "{{entity}} erstellt",
+    "deleteFailed": "{{entity}} konnte nicht gelöscht werden",
+    "deleted": "{{entity}} gelöscht",
+    "loadFailed": "{{entity}} konnte nicht geladen werden",
+    "saveFailed": "{{entity}} konnte nicht gespeichert werden",
+    "updated": "{{entity}} aktualisiert"
   },
   "pages": {
     "base": {
@@ -26,9 +40,12 @@
         "danger": "Gefahr",
         "disabled": "Deaktiviert",
         "focused": "Fokussiert",
+        "ghost": "Transparent",
+        "info": "Info",
         "primary": "Primär",
         "secondary": "Sekundär",
-        "success": "Erfolg"
+        "success": "Erfolg",
+        "warning": "Warnung"
       },
       "mode": "Modus",
       "modes": {
@@ -48,6 +65,7 @@
         "samples": "Beispiele",
         "shape": "Form",
         "spacing": "Abstände",
+        "toasts": "Toasts",
         "typography": "Typografie"
       },
       "splitLightDark": "Hell / Dunkel geteilt",
@@ -55,7 +73,13 @@
       "themes": {
         "default": "Standard"
       },
-      "title": "Stile"
+      "title": "Stile",
+      "toasts": {
+        "error": "Fehler",
+        "info": "Info",
+        "success": "Erfolg",
+        "warning": "Warnung"
+      }
     }
   }
 }

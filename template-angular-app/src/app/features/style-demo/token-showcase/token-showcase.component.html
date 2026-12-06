@@ -72,6 +72,15 @@
             <button appButton variant="success" type="button">
               {{ 'pages.styleDemo.buttons.success' | translate }}
             </button>
+            <button appButton variant="info" type="button">
+              {{ 'pages.styleDemo.buttons.info' | translate }}
+            </button>
+            <button appButton variant="warning" type="button">
+              {{ 'pages.styleDemo.buttons.warning' | translate }}
+            </button>
+            <button appButton variant="ghost" type="button">
+              {{ 'pages.styleDemo.buttons.ghost' | translate }}
+            </button>
           </app-button-group>
           <app-button-group>
             <button appButton variant="secondary" type="button" class="focused">
@@ -83,6 +92,44 @@
           </app-button-group>
         </div>
       </app-card>
+    </section>
+
+    <section>
+      <h2>{{ 'pages.styleDemo.sections.toasts' | translate }}</h2>
+      <app-button-group>
+        <button
+          appButton
+          variant="success"
+          type="button"
+          (click)="notifications.success('created', 'item')"
+        >
+          {{ 'pages.styleDemo.toasts.success' | translate }}
+        </button>
+        <button
+          appButton
+          variant="info"
+          type="button"
+          (click)="notifications.info('updated', 'item')"
+        >
+          {{ 'pages.styleDemo.toasts.info' | translate }}
+        </button>
+        <button
+          appButton
+          variant="warning"
+          type="button"
+          (click)="notifications.warning('loadFailed', 'item')"
+        >
+          {{ 'pages.styleDemo.toasts.warning' | translate }}
+        </button>
+        <button
+          appButton
+          variant="danger"
+          type="button"
+          (click)="notifications.error('saveFailed', 'item')"
+        >
+          {{ 'pages.styleDemo.toasts.error' | translate }}
+        </button>
+      </app-button-group>
     </section>
   </div>
 </div>

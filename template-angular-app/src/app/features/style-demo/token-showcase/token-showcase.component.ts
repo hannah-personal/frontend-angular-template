@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { NotificationService } from '../../../core/notifications/notification.service';
 import { ButtonComponent } from '../../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../../shared/button-group/button-group.component';
 import { CardComponent } from '../../../shared/card/card.component';
@@ -16,6 +17,8 @@ import { CardComponent } from '../../../shared/card/card.component';
 export class TokenShowcaseComponent {
   readonly scheme = input<'light' | 'dark'>();
 
+  protected readonly notifications = inject(NotificationService);
+
   protected readonly colors = [
     '--color-bg',
     '--color-surface',
@@ -29,6 +32,10 @@ export class TokenShowcaseComponent {
     '--color-on-danger',
     '--color-success',
     '--color-on-success',
+    '--color-info',
+    '--color-on-info',
+    '--color-warning',
+    '--color-on-warning',
   ];
   protected readonly spaces = [
     '--space-1',

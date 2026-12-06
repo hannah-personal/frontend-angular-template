@@ -11,6 +11,7 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
 import { routes } from './app.routes';
 import { LanguageService } from './core/i18n/language.service';
+import { provideNotifications } from './core/notifications/notification.config';
 import { AppTitleStrategy } from './core/title/app-title.strategy';
 
 export const appConfig: ApplicationConfig = {
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
       loader: provideTranslateHttpLoader({ prefix: '/i18n/', suffix: '.json' }),
     }),
     provideAppInitializer(() => inject(LanguageService).load()),
+    provideNotifications(),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
   ],
 };

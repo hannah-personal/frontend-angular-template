@@ -46,3 +46,27 @@
   --button-bg: var(--color-success);
   --button-fg: var(--color-on-success);
 }
+
+:host([data-variant='info']) {
+  --button-bg: var(--color-info);
+  --button-fg: var(--color-on-info);
+}
+
+:host([data-variant='warning']) {
+  --button-bg: var(--color-warning);
+  --button-fg: var(--color-on-warning);
+}
+
+/* Inherits the surrounding text colour, so it works on any background. */
+:host([data-variant='ghost']) {
+  --button-bg: transparent;
+  --button-fg: currentcolor;
+}
+
+:host([data-variant='ghost']:hover) {
+  background: color-mix(in srgb, currentcolor 15%, transparent);
+}
+
+:host([data-variant='ghost']:active) {
+  background: color-mix(in srgb, currentcolor 25%, transparent);
+}

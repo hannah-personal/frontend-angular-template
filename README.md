@@ -123,6 +123,10 @@ Pages are lazy-loaded (only the shell is eager) and preloaded in the background 
 
 Pages inside the shell should use `:host { display: block; min-height: 100%; }` so they fill the content area; `<main>` is the scroll container.
 
+### Notifications
+
+Toasts are shown through a shared notification service used throughout the project. See the [notifications guide](template-angular-app/src/app/core/notifications/README.md).
+
 ### Adding an icon
 
 Icons come from [Lucide](https://lucide.dev/icons). Only registered icons are bundled.

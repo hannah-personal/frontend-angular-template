@@ -1,4 +1,7 @@
 {
+  "entities": {
+    "item": "Item"
+  },
   "layout": {
     "darkMode": "Dark mode",
     "footer": "Footer Text",
@@ -6,7 +9,18 @@
     "language": "Language",
     "navigation": "Navigation",
     "sidebar": "Sidebar Text",
+    "toast": {
+      "close": "Dismiss notification"
+    },
     "toggleNavigation": "Toggle navigation"
+  },
+  "notifications": {
+    "created": "{{entity}} created",
+    "deleteFailed": "{{entity}} could not be deleted",
+    "deleted": "{{entity}} deleted",
+    "loadFailed": "{{entity}} could not be loaded",
+    "saveFailed": "{{entity}} could not be saved",
+    "updated": "{{entity}} updated"
   },
   "pages": {
     "base": {
@@ -26,9 +40,12 @@
         "danger": "Danger",
         "disabled": "Disabled",
         "focused": "Focused",
+        "ghost": "Ghost",
+        "info": "Info",
         "primary": "Primary",
         "secondary": "Secondary",
-        "success": "Success"
+        "success": "Success",
+        "warning": "Warning"
       },
       "mode": "Mode",
       "modes": {
@@ -48,6 +65,7 @@
         "samples": "Samples",
         "shape": "Shape",
         "spacing": "Spacing",
+        "toasts": "Toasts",
         "typography": "Typography"
       },
       "splitLightDark": "Split light / dark",
@@ -55,7 +73,13 @@
       "themes": {
         "default": "Default"
       },
-      "title": "Styles"
+      "title": "Styles",
+      "toasts": {
+        "error": "Error",
+        "info": "Info",
+        "success": "Success",
+        "warning": "Warning"
+      }
     }
   }
 }

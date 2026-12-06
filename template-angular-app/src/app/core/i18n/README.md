@@ -19,7 +19,13 @@ Keep user-facing text out of TypeScript where you can. If you need to change lan
 
 ## Keys
 
-Keys for the header, sidebar and footer go under layout, and page content goes under pages, grouped by page. Keep them camelCase and in alphabetical order. Every key in the English file must exist in every other language file.
+Keys for the header, sidebar and footer go under layout, and page content goes under pages, grouped by page. Toast messages go under notifications and the nouns they mention go under entities; see below. Keep them camelCase and in alphabetical order. Every key in the English file must exist in every other language file.
+
+## Notifications
+
+Toast messages are generic templates with an `{{entity}}` placeholder, such as "{{entity}} created", and the entity is translated separately ("Item"). That keeps the file at one line per action plus one per entity, rather than one per pair. Never join translated fragments together; the translator needs the whole sentence.
+
+Write the templates so they don't depend on the entity's grammar: start with the entity and avoid articles, so they read correctly whatever the noun's gender. When a template still reads badly for one entity, add a specific key and list it in the overrides in `core/notifications/notification-messages.ts`.
 
 ## Adding a language
 

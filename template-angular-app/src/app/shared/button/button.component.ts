@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'success';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'danger' | 'success' | 'info' | 'warning' | 'ghost';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
