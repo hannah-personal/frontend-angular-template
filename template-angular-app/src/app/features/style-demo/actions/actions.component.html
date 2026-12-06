@@ -1,0 +1,81 @@
+<app-demo-panels>
+  <ng-template>
+    <div class="sections">
+      <section>
+        <h2>{{ 'pages.styleDemo.sections.buttons' | translate }}</h2>
+        <div class="actions">
+          <app-button-group>
+            <button appButton type="button">
+              {{ 'pages.styleDemo.buttons.primary' | translate }}
+            </button>
+            <button appButton variant="secondary" type="button">
+              {{ 'pages.styleDemo.buttons.secondary' | translate }}
+            </button>
+            <button appButton variant="danger" type="button">
+              {{ 'pages.styleDemo.buttons.danger' | translate }}
+            </button>
+            <button appButton variant="success" type="button">
+              {{ 'pages.styleDemo.buttons.success' | translate }}
+            </button>
+            <button appButton variant="info" type="button">
+              {{ 'pages.styleDemo.buttons.info' | translate }}
+            </button>
+            <button appButton variant="warning" type="button">
+              {{ 'pages.styleDemo.buttons.warning' | translate }}
+            </button>
+            <button appButton variant="ghost" type="button">
+              {{ 'pages.styleDemo.buttons.ghost' | translate }}
+            </button>
+          </app-button-group>
+          <app-button-group>
+            <button appButton variant="secondary" type="button" class="focused">
+              {{ 'pages.styleDemo.buttons.focused' | translate }}
+            </button>
+            <button appButton type="button" disabled>
+              {{ 'pages.styleDemo.buttons.disabled' | translate }}
+            </button>
+          </app-button-group>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.styleDemo.sections.buttonGroup' | translate }}</h2>
+        <app-button-group joined [label]="'pages.styleDemo.sections.buttonGroup' | translate">
+          @for (option of groupOptions; track option) {
+            <button
+              appButton
+              type="button"
+              [variant]="selectedOption() === option ? 'primary' : 'secondary'"
+              [attr.aria-pressed]="selectedOption() === option"
+              (click)="selectedOption.set(option)"
+            >
+              {{ option | translate }}
+            </button>
+          }
+        </app-button-group>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.styleDemo.sections.chips' | translate }}</h2>
+        <div class="row">
+          <app-chip>{{ 'pages.styleDemo.chips.neutral' | translate }}</app-chip>
+          <app-chip variant="primary">
+            {{ 'pages.styleDemo.buttons.primary' | translate }}
+          </app-chip>
+          <app-chip variant="success" iconStart="circle-check">
+            {{ 'pages.styleDemo.buttons.success' | translate }}
+          </app-chip>
+          <app-chip variant="info" iconStart="info">
+            {{ 'pages.styleDemo.buttons.info' | translate }}
+          </app-chip>
+          <app-chip variant="warning" iconStart="triangle-alert">
+            {{ 'pages.styleDemo.buttons.warning' | translate }}
+          </app-chip>
+          <app-chip variant="danger" iconStart="circle-x">
+            {{ 'pages.styleDemo.buttons.danger' | translate }}
+          </app-chip>
+        </div>
+      </section>
+    </div>
+  </ng-template>
+</app-demo-panels>

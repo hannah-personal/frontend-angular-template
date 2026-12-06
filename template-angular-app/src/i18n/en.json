@@ -3,6 +3,9 @@
     "item": "Item"
   },
   "layout": {
+    "banner": {
+      "close": "Dismiss message"
+    },
     "confirm": {
       "cancel": "Cancel",
       "confirm": "Confirm",
@@ -49,6 +52,13 @@
     },
     "styleDemo": {
       "backToBase": "Back to Base",
+      "banners": {
+        "danger": "Your session has expired. Please sign in again.",
+        "info": "A new version is available. Refresh to update.",
+        "showAgain": "Show dismissed banner",
+        "success": "Your changes have been saved.",
+        "warning": "You are offline. Changes will sync when you reconnect."
+      },
       "buttons": {
         "danger": "Danger",
         "disabled": "Disabled",
@@ -59,6 +69,9 @@
         "secondary": "Secondary",
         "success": "Success",
         "warning": "Warning"
+      },
+      "chips": {
+        "neutral": "Neutral"
       },
       "dialogs": {
         "body": "Any component or template can go here.",
@@ -73,6 +86,12 @@
         },
         "title": "Sample dialog"
       },
+      "inputs": {
+        "text": "Text input",
+        "textPlaceholder": "Type here…",
+        "textarea": "Textarea",
+        "textareaPlaceholder": "Write a longer message…"
+      },
       "loading": {
         "save": "Save (2 seconds)"
       },
@@ -82,22 +101,28 @@
         "light": "Light",
         "system": "System"
       },
-      "pangram": "The quick brown fox",
-      "samples": {
-        "body": "Body text on surface.",
-        "danger": "Danger message.",
-        "muted": "Muted text on surface."
+      "nav": {
+        "actions": "Actions",
+        "feedback": "Feedback",
+        "forms": "Forms",
+        "label": "Style demo sections",
+        "tokens": "Tokens"
       },
+      "pangram": "The quick brown fox",
       "sections": {
+        "banners": "Banners",
+        "buttonGroup": "Button group",
+        "buttons": "Buttons",
+        "chips": "Chips",
         "colour": "Colour",
         "dialogs": "Dialogs",
+        "inputs": "Input / Textarea",
         "loading": "Loading",
-        "samples": "Samples",
         "select": "Select / Multi-select",
         "shape": "Shape",
         "spacing": "Spacing",
         "toasts": "Toasts",
-        "toggles": "Checkbox / Switch",
+        "toggles": "Checkbox / Radio / Switch",
         "typography": "Typography"
       },
       "select": {
@@ -118,6 +143,12 @@
       },
       "toggles": {
         "checkbox": "Checkbox",
+        "radio": "Radio",
+        "radioOptions": {
+          "one": "Option one",
+          "three": "Option three",
+          "two": "Option two"
+        },
         "switch": "Switch"
       }
     }

@@ -38,7 +38,7 @@ template-angular-app/
     └── app/
         ├── app.routes.ts     Routes (inside and outside the shell)
         ├── core/             App-wide singletons: layout shell, theme service
-        ├── shared/           Reusable components: button, button group, card, checkbox, dialog, icon, multi-select, select, spinner, switch
+        ├── shared/           Reusable components: banner, button, button group, card, checkbox, chip, dialog, icon, input, multi-select, radio, select, spinner, switch, textarea
         └── features/         Pages: base, style demo, 404
 ```
 
@@ -62,7 +62,7 @@ All design values are CSS custom properties in **`src/styles/_theming_tokens.scs
 - Components only use **semantic** tokens (`--color-surface`, `--color-primary`, …), never raw colours. Change a value here and it updates everywhere.
 - Every `--color-x` used as a background has a matching `--color-on-x` for text on top of it. Keep the pair readable in both modes.
 
-**Rule:** when you add or change a token, add it to the style demo (`src/app/features/style-demo/token-showcase`), check it at `/styledemo` in light, dark and split view, then use it in the app.
+**Rule:** when you add or change a token, add it to the style demo's Tokens page (`src/app/features/style-demo/tokens`), check it at `/styledemo/tokens` in light, dark and split view, then use it in the app.
 
 ### Adding a theme
 

@@ -15,8 +15,8 @@ export const routes: Routes = [
       },
       {
         path: 'styledemo',
-        loadComponent: () =>
-          import('./features/style-demo/style-demo.component').then((m) => m.StyleDemoComponent),
+        loadChildren: () =>
+          import('./features/style-demo/style-demo.routes').then((m) => m.STYLE_DEMO_ROUTES),
         title: 'pages.styleDemo.title',
       },
     ],

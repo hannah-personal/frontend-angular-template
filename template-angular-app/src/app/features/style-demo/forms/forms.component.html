@@ -1,0 +1,69 @@
+<app-demo-panels>
+  <ng-template let-scheme>
+    <div class="sections">
+      <section>
+        <h2>{{ 'pages.styleDemo.sections.inputs' | translate }}</h2>
+        <div class="row align-top">
+          <input
+            appInput
+            type="text"
+            [attr.aria-label]="'pages.styleDemo.inputs.text' | translate"
+            [placeholder]="'pages.styleDemo.inputs.textPlaceholder' | translate"
+          />
+          <textarea
+            appTextarea
+            [attr.aria-label]="'pages.styleDemo.inputs.textarea' | translate"
+            [placeholder]="'pages.styleDemo.inputs.textareaPlaceholder' | translate"
+          ></textarea>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.styleDemo.sections.select' | translate }}</h2>
+        <div class="row">
+          <select appSelect [attr.aria-label]="'pages.styleDemo.select.single' | translate">
+            @for (option of selectOptions; track option.value) {
+              <option [value]="option.value">{{ option.labelKey | translate }}</option>
+            }
+          </select>
+          <app-multi-select
+            [label]="'pages.styleDemo.select.multi' | translate"
+            [options]="selectOptions"
+            [(value)]="selectedVariants"
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.styleDemo.sections.toggles' | translate }}</h2>
+        <div class="row">
+          <label class="toggle">
+            <input type="checkbox" appCheckbox />
+            {{ 'pages.styleDemo.toggles.checkbox' | translate }}
+          </label>
+          <div class="toggle">
+            <app-switch [label]="'pages.styleDemo.toggles.switch' | translate" />
+            <span aria-hidden="true">{{ 'pages.styleDemo.toggles.switch' | translate }}</span>
+          </div>
+        </div>
+        <fieldset
+          class="radio-group"
+          [attr.aria-label]="'pages.styleDemo.toggles.radio' | translate"
+        >
+          @for (option of radioOptions; track option; let first = $first) {
+            <label class="toggle">
+              <input
+                type="radio"
+                appRadio
+                [name]="radioName(scheme)"
+                [value]="option"
+                [checked]="first"
+              />
+              {{ option | translate }}
+            </label>
+          }
+        </fieldset>
+      </section>
+    </div>
+  </ng-template>
+</app-demo-panels>

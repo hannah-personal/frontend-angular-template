@@ -6,7 +6,7 @@
         type="button"
         [variant]="themeService.mode() === mode ? 'primary' : 'secondary'"
         [attr.aria-pressed]="themeService.mode() === mode"
-        [disabled]="split()"
+        [disabled]="state.split()"
         (click)="themeService.mode.set(mode)"
       >
         {{ modeLabels[mode] | translate }}
@@ -26,7 +26,12 @@
   </label>
 
   <label>
-    <input type="checkbox" appCheckbox [checked]="split()" (change)="split.set(!split())" />
+    <input
+      type="checkbox"
+      appCheckbox
+      [checked]="state.split()"
+      (change)="state.split.set(!state.split())"
+    />
     {{ 'pages.styleDemo.splitLightDark' | translate }}
   </label>
 
@@ -35,11 +40,21 @@
   </a>
 </header>
 
-<div class="panels">
-  @if (split()) {
-    <app-token-showcase scheme="light" />
-    <app-token-showcase scheme="dark" />
-  } @else {
-    <app-token-showcase />
-  }
-</div>
+<nav class="controls" [attr.aria-label]="'pages.styleDemo.nav.label' | translate">
+  <app-button-group joined>
+    @for (page of pages; track page.path) {
+      <a
+        appButton
+        routerLinkActive
+        #link="routerLinkActive"
+        ariaCurrentWhenActive="page"
+        [routerLink]="page.path"
+        [variant]="link.isActive ? 'primary' : 'secondary'"
+      >
+        {{ page.labelKey | translate }}
+      </a>
+    }
+  </app-button-group>
+</nav>
+
+<router-outlet />

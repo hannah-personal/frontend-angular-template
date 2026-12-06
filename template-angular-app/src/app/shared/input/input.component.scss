@@ -1,0 +1,19 @@
+:host {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font: inherit;
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  width: var(--control-width);
+}
+
+:host::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+:host(:disabled) {
+  opacity: 0.5;
+}

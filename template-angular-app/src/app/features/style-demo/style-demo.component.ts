@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Mode, MODES, Theme, THEMES, ThemeService } from '../../core/themes/theme.service';
@@ -7,28 +7,30 @@ import { ButtonComponent } from '../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../shared/button-group/button-group.component';
 import { CheckboxComponent } from '../../shared/checkbox/checkbox.component';
 import { SelectComponent } from '../../shared/select/select.component';
-import { TokenShowcaseComponent } from './token-showcase/token-showcase.component';
+import { StyleDemoState } from './style-demo-state';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-style-demo',
   imports: [
     RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
     ButtonComponent,
-    TokenShowcaseComponent,
     ButtonGroupComponent,
     CheckboxComponent,
     TranslatePipe,
     SelectComponent,
   ],
+  providers: [StyleDemoState],
   styleUrl: 'style-demo.component.scss',
   templateUrl: 'style-demo.component.html',
 })
 export class StyleDemoComponent {
   protected readonly themeService = inject(ThemeService);
+  protected readonly state = inject(StyleDemoState);
   protected readonly modes = MODES;
   protected readonly themes = THEMES;
-  protected readonly split = signal(false);
   protected readonly modeLabels: Record<Mode, string> = {
     system: 'pages.styleDemo.modes.system',
     light: 'pages.styleDemo.modes.light',
@@ -37,6 +39,12 @@ export class StyleDemoComponent {
   protected readonly themeLabels: Record<Theme, string> = {
     default: 'pages.styleDemo.themes.default',
   };
+  protected readonly pages = [
+    { path: 'tokens', labelKey: 'pages.styleDemo.nav.tokens' },
+    { path: 'actions', labelKey: 'pages.styleDemo.nav.actions' },
+    { path: 'forms', labelKey: 'pages.styleDemo.nav.forms' },
+    { path: 'feedback', labelKey: 'pages.styleDemo.nav.feedback' },
+  ];
 
   protected setTheme(value: string): void {
     this.themeService.theme.set(value as Theme);

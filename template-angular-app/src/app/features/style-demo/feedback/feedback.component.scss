@@ -1,0 +1,18 @@
+@use '../demo' as *;
+
+@include demo-page;
+
+.spinner-sample {
+  font-size: var(--font-size-xl);
+}
+
+.dialog-body {
+  margin: 0;
+}
+
+.banners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 40rem;
+}

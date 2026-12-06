@@ -3,6 +3,9 @@
     "item": "Eintrag"
   },
   "layout": {
+    "banner": {
+      "close": "Meldung schließen"
+    },
     "confirm": {
       "cancel": "Abbrechen",
       "confirm": "Bestätigen",
@@ -49,6 +52,13 @@
     },
     "styleDemo": {
       "backToBase": "Zurück zur Basis",
+      "banners": {
+        "danger": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+        "info": "Eine neue Version ist verfügbar. Zum Aktualisieren neu laden.",
+        "showAgain": "Geschlossenes Banner anzeigen",
+        "success": "Ihre Änderungen wurden gespeichert.",
+        "warning": "Sie sind offline. Änderungen werden synchronisiert, sobald Sie wieder verbunden sind."
+      },
       "buttons": {
         "danger": "Gefahr",
         "disabled": "Deaktiviert",
@@ -59,6 +69,9 @@
         "secondary": "Sekundär",
         "success": "Erfolg",
         "warning": "Warnung"
+      },
+      "chips": {
+        "neutral": "Neutral"
       },
       "dialogs": {
         "body": "Hier kann jede Komponente oder Vorlage stehen.",
@@ -73,6 +86,12 @@
         },
         "title": "Beispieldialog"
       },
+      "inputs": {
+        "text": "Texteingabe",
+        "textPlaceholder": "Hier eingeben…",
+        "textarea": "Textbereich",
+        "textareaPlaceholder": "Längere Nachricht schreiben…"
+      },
       "loading": {
         "save": "Speichern (2 Sekunden)"
       },
@@ -82,22 +101,28 @@
         "light": "Hell",
         "system": "System"
       },
-      "pangram": "Zwölf große Boxkämpfer",
-      "samples": {
-        "body": "Fließtext auf Oberfläche.",
-        "danger": "Fehlermeldung.",
-        "muted": "Gedämpfter Text auf Oberfläche."
+      "nav": {
+        "actions": "Aktionen",
+        "feedback": "Rückmeldung",
+        "forms": "Formulare",
+        "label": "Bereiche der Stil-Demo",
+        "tokens": "Tokens"
       },
+      "pangram": "Zwölf große Boxkämpfer",
       "sections": {
+        "banners": "Banner",
+        "buttonGroup": "Schaltflächengruppe",
+        "buttons": "Schaltflächen",
+        "chips": "Chips",
         "colour": "Farbe",
         "dialogs": "Dialoge",
+        "inputs": "Eingabe / Textbereich",
         "loading": "Laden",
-        "samples": "Beispiele",
         "select": "Auswahl / Mehrfachauswahl",
         "shape": "Form",
         "spacing": "Abstände",
         "toasts": "Toasts",
-        "toggles": "Kontrollkästchen / Schalter",
+        "toggles": "Kontrollkästchen / Optionsfeld / Schalter",
         "typography": "Typografie"
       },
       "select": {
@@ -118,6 +143,12 @@
       },
       "toggles": {
         "checkbox": "Kontrollkästchen",
+        "radio": "Optionsfeld",
+        "radioOptions": {
+          "one": "Option eins",
+          "three": "Option drei",
+          "two": "Option zwei"
+        },
         "switch": "Schalter"
       }
     }

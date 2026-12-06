@@ -1,0 +1,20 @@
+@use 'breakpoints' as *;
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  @include bp(md) {
+    flex-direction: row;
+  }
+}
+
+.panel {
+  background: var(--color-bg);
+  color: var(--color-text);
+  container-type: inline-size;
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-5);
+}

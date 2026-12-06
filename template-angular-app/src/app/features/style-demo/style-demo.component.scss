@@ -1,5 +1,3 @@
-@use 'breakpoints' as *;
-
 :host {
   display: flex;
   flex-direction: column;
@@ -24,18 +22,4 @@ label {
 
 .back {
   margin-left: auto;
-}
-
-.panels {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-
-  @include bp(md) {
-    flex-direction: row;
-  }
-}
-
-app-token-showcase {
-  flex: 1;
 }
