@@ -1,6 +1,8 @@
 # Translations
 
-All user-facing text lives in the JSON files in `public/i18n`, one per language, and is shown with ngx-translate. English is the source language and the fallback for anything missing.
+All user-facing text lives in the JSON files in `src/i18n`, one per language, and is shown with ngx-translate. English is the source language and the fallback for anything missing.
+
+The files are bundled at build time: each language becomes a separate chunk with a content-hashed name, loaded only when that language is used. A deploy changes the name, so browsers and CDNs never serve stale text.
 
 The app starts in the language the user last picked, otherwise the browser's language if we support it, otherwise English. It waits for the translations to load before rendering, so you never see raw keys.
 

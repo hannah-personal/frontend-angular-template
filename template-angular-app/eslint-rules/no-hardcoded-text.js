@@ -50,9 +50,9 @@ module.exports = {
     },
     schema: [],
     messages: {
-      text: 'Hard-coded text "{{text}}". Move it to public/i18n/en.json and use the translate pipe.',
+      text: 'Hard-coded text "{{text}}". Move it to src/i18n/en.json and use the translate pipe.',
       attribute:
-        'Hard-coded {{name}}="{{text}}". Move it to public/i18n/en.json and bind it with the translate pipe.',
+        'Hard-coded {{name}}="{{text}}". Move it to src/i18n/en.json and bind it with the translate pipe.',
     },
   },
   create(context) {

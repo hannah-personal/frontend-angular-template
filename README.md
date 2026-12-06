@@ -51,7 +51,7 @@ template-angular-app/
 ### App name and title
 
 - App name: `<title>` in `src/index.html`.
-- Page titles, header, sidebar and footer text, and all other wording: the translation files in `public/i18n/` (`en.json`, plus each other language). Page titles are under `pages.<page>.title`; tabs show `AppName | Page`.
+- Page titles, header, sidebar and footer text, and all other wording: the translation files in `src/i18n/` (`en.json`, plus each other language). Page titles are under `pages.<page>.title`; tabs show `AppName | Page`.
 - Favicon: replace `public/favicon.ico`.
 
 ### Colours, spacing, type and shape
@@ -105,7 +105,7 @@ Each part's own look (background, borders, padding) lives in its component under
 
 ### Text and translations
 
-All user-facing text lives in `public/i18n/<lang>.json` and is shown with the `translate` pipe (`{{ 'pages.base.heading' | translate }}`). Hard-coded text in templates fails lint, and missing keys fail the _frontend check - translations_ workflow.
+All user-facing text lives in `src/i18n/<lang>.json` and is shown with the `translate` pipe (`{{ 'pages.base.heading' | translate }}`). Hard-coded text in templates fails lint, and missing keys fail the _frontend check - translations_ workflow.
 
 See the [translations guide](template-angular-app/src/app/core/i18n/README.md) for how it works, key conventions, adding a language and the checks.
 
@@ -151,7 +151,7 @@ Add a `:host([data-variant='x'])` block in `src/app/shared/button/button.compone
 Two workflows run on pull requests and on pushes to `main`:
 
 - **frontend check - ci** (`.github/workflows/ci.yml`): install, lint, format check, tests (skipped until a `*.spec.ts` exists) and build.
-- **frontend check - translations** (`.github/workflows/translations.yml`): checks translation keys with `npm run i18n:check`. It always starts, but skips the check when nothing in `src/`, `public/i18n/` or the check script changed, so it can be a required check.
+- **frontend check - translations** (`.github/workflows/translations.yml`): checks translation keys with `npm run i18n:check`. It always starts, but skips the check when nothing in `src/` or the check script changed, so it can be a required check.
 
 ## Branching and merging
 
