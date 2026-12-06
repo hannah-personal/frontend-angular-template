@@ -4,6 +4,7 @@ const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const prettier = require('eslint-config-prettier/flat');
 const simpleImportSort = require('eslint-plugin-simple-import-sort');
+const noHardcodedText = require('./eslint-rules/no-hardcoded-text');
 
 module.exports = defineConfig([
   {
@@ -43,7 +44,18 @@ module.exports = defineConfig([
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
-    rules: {},
+    plugins: {
+      local: { rules: { 'no-hardcoded-text': noHardcodedText } },
+    },
+    rules: {
+      'local/no-hardcoded-text': 'error',
+    },
+  },
+  {
+    files: ['src/index.html'],
+    rules: {
+      'local/no-hardcoded-text': 'off',
+    },
   },
   prettier,
 ]);

@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 
 import { FooterComponent } from '../footer/footer.component';
@@ -20,7 +21,7 @@ import { SideBarComponent } from '../sidebar/sidebar.component';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-shell',
-  imports: [RouterOutlet, HeaderComponent, SideBarComponent, FooterComponent],
+  imports: [RouterOutlet, HeaderComponent, SideBarComponent, FooterComponent, TranslatePipe],
   styleUrl: 'shell.component.scss',
   templateUrl: 'shell.component.html',
   host: { '[class.collapsed]': 'collapsed()' },

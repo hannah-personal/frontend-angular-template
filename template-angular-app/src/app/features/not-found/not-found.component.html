@@ -2,7 +2,7 @@
   <app-not-found-illustration class="illustration" />
   <div class="text">
     <h1 class="title">404</h1>
-    <p class="subtitle">{{ generic404TitleMessage }}</p>
-    <a appButton routerLink="/base">Return to Base</a>
+    <p class="subtitle">{{ 'pages.notFound.message' | translate }}</p>
+    <a appButton routerLink="/base">{{ 'pages.notFound.returnToBase' | translate }}</a>
   </div>
 </app-card>

@@ -9,7 +9,7 @@
 <dialog
   #drawer
   class="drawer"
-  aria-label="Navigation"
+  [attr.aria-label]="'layout.navigation' | translate"
   (click)="onDrawerClick($event)"
   (close)="drawerOpen.set(false)"
 >

@@ -3,15 +3,16 @@
   variant="secondary"
   type="button"
   class="menu"
-  aria-label="Toggle navigation"
+  [attr.aria-label]="'layout.toggleNavigation' | translate"
   [attr.aria-expanded]="menuExpanded()"
   (click)="menuToggle.emit()"
 >
   <app-icon name="menu" />
 </button>
-<span class="title">Header Text</span>
+<span class="title">{{ 'layout.header' | translate }}</span>
+<app-language-switcher />
 <app-switch
-  label="Dark mode"
+  [label]="'layout.darkMode' | translate"
   iconOff="sun"
   iconOn="moon"
   [checked]="theme.isDark()"

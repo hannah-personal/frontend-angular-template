@@ -1,7 +1,7 @@
 <div class="sections">
   <div class="column">
     <section>
-      <h2>Colour</h2>
+      <h2>{{ 'pages.styleDemo.sections.colour' | translate }}</h2>
       <ul class="swatches">
         @for (token of colors; track token) {
           <li class="swatch">
@@ -13,7 +13,7 @@
     </section>
 
     <section>
-      <h2>Spacing</h2>
+      <h2>{{ 'pages.styleDemo.sections.spacing' | translate }}</h2>
       <ul>
         @for (token of spaces; track token) {
           <li class="row">
@@ -27,15 +27,15 @@
 
   <div class="column">
     <section>
-      <h2>Typography</h2>
+      <h2>{{ 'pages.styleDemo.sections.typography' | translate }}</h2>
       <ul>
         @for (size of fontSizes; track size.token) {
           <li class="type-row">
             <span
               class="sample"
-              [class.sample--display]="size.token === '--font-size-display'"
+              [class.sample--display]="size.display"
               [style.font-size]="cssVar(size.token)"
-              >{{ size.sample }}</span
+              >{{ size.display ? displaySample : ('pages.styleDemo.pangram' | translate) }}</span
             >
             <code>{{ size.token }}</code>
           </li>
@@ -44,30 +44,42 @@
     </section>
 
     <section>
-      <h2>Shape</h2>
+      <h2>{{ 'pages.styleDemo.sections.shape' | translate }}</h2>
       <div class="row">
-        <span class="box radius"></span><code>--radius</code> <span class="box shadow"></span
-        ><code>--shadow</code>
+        <span class="box radius"></span><code>{{ radiusToken }}</code>
+        <span class="box shadow"></span><code>{{ shadowToken }}</code>
       </div>
     </section>
 
     <section>
-      <h2>Samples</h2>
+      <h2>{{ 'pages.styleDemo.sections.samples' | translate }}</h2>
       <app-card>
-        <p>Body text on surface.</p>
-        <p class="muted">Muted text on surface.</p>
-        <p class="danger">Danger message.</p>
-        <p class="success">Success message.</p>
+        <p>{{ 'pages.styleDemo.samples.body' | translate }}</p>
+        <p class="muted">{{ 'pages.styleDemo.samples.muted' | translate }}</p>
+        <p class="danger">{{ 'pages.styleDemo.samples.danger' | translate }}</p>
+        <p class="success">{{ 'pages.styleDemo.samples.success' | translate }}</p>
         <div class="actions">
           <app-button-group>
-            <button appButton type="button">Primary</button>
-            <button appButton variant="secondary" type="button">Secondary</button>
-            <button appButton variant="danger" type="button">Danger</button>
-            <button appButton variant="success" type="button">Success</button>
+            <button appButton type="button">
+              {{ 'pages.styleDemo.buttons.primary' | translate }}
+            </button>
+            <button appButton variant="secondary" type="button">
+              {{ 'pages.styleDemo.buttons.secondary' | translate }}
+            </button>
+            <button appButton variant="danger" type="button">
+              {{ 'pages.styleDemo.buttons.danger' | translate }}
+            </button>
+            <button appButton variant="success" type="button">
+              {{ 'pages.styleDemo.buttons.success' | translate }}
+            </button>
           </app-button-group>
           <app-button-group>
-            <button appButton variant="secondary" type="button" class="focused">Focused</button>
-            <button appButton type="button" disabled>Disabled</button>
+            <button appButton variant="secondary" type="button" class="focused">
+              {{ 'pages.styleDemo.buttons.focused' | translate }}
+            </button>
+            <button appButton type="button" disabled>
+              {{ 'pages.styleDemo.buttons.disabled' | translate }}
+            </button>
           </app-button-group>
         </div>
       </app-card>

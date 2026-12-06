@@ -51,9 +51,8 @@ template-angular-app/
 ### App name and title
 
 - App name: `<title>` in `src/index.html`.
-- Page titles: `title` on each route in `src/app/app.routes.ts`. Tabs show `AppName | Page`; the format is in `src/app/core/title/app-title.strategy.ts`.
+- Page titles, header, sidebar and footer text, and all other wording: the translation files in `public/i18n/` (`en.json`, plus each other language). Page titles are under `pages.<page>.title`; tabs show `AppName | Page`.
 - Favicon: replace `public/favicon.ico`.
-- Header, sidebar and footer placeholder text: `src/app/core/layout/*/`.
 
 ### Colours, spacing, type and shape
 
@@ -103,6 +102,12 @@ The same values are exposed as `--breakpoint-sm` … `--breakpoint-xl` custom pr
 - Header and footer height: `grid-template-rows`.
 
 Each part's own look (background, borders, padding) lives in its component under `core/layout/`.
+
+### Text and translations
+
+All user-facing text lives in `public/i18n/<lang>.json` and is shown with the `translate` pipe (`{{ 'pages.base.heading' | translate }}`). Hard-coded text in templates fails lint, and missing keys fail the _frontend check - translations_ workflow.
+
+See the [translations guide](template-angular-app/src/app/core/i18n/README.md) for how it works, key conventions, adding a language and the checks.
 
 ### Pages and routes
 

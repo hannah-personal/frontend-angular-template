@@ -1,0 +1,38 @@
+# Translations
+
+All user-facing text lives in the JSON files in `public/i18n`, one per language, and is shown with ngx-translate. English is the source language and the fallback for anything missing.
+
+The app starts in the language the user last picked, otherwise the browser's language if we support it, otherwise English. It waits for the translations to load before rendering, so you never see raw keys.
+
+## Using it
+
+In templates, use the translate pipe:
+
+```html
+<h1>{{ 'pages.base.heading' | translate }}</h1>
+<button [attr.aria-label]="'layout.toggleNavigation' | translate"></button>
+```
+
+Route titles are keys too, and are translated automatically.
+
+Keep user-facing text out of TypeScript where you can. If you need to change language from code, use the language service in this folder rather than ngx-translate directly, so the choice is saved and the page language stays in sync.
+
+## Keys
+
+Keys for the header, sidebar and footer go under layout, and page content goes under pages, grouped by page. Keep them camelCase and in alphabetical order. Every key in the English file must exist in every other language file.
+
+## Adding a language
+
+Copy `en.json` to a new file named after the language code, for example `fr.json`, and translate the values without changing the keys. Then add the code to the language list in `language.service.ts`. It shows up in the header's language switcher automatically.
+
+German is included for testing.
+
+## Checks
+
+Lint fails on hard-coded text in templates, including text in attributes like aria-label, title, alt and placeholder. If you add a component input that takes user-facing text, add its name to the list in `eslint-rules/no-hardcoded-text.js`.
+
+`npm run i18n:check` fails if code uses a key that's missing from the English file, or if any other language is missing a key. It warns about unused keys. The same check runs in CI whenever code or translations change.
+
+Neither check can follow keys that are built at runtime, such as `'nav.' + id`. Write keys out in full instead, for example in a small lookup object.
+
+Dates, numbers and plurals aren't localised yet.

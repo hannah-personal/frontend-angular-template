@@ -1,5 +1,7 @@
 import { computed, DOCUMENT, effect, inject, Injectable, signal } from '@angular/core';
 
+import { readStored, writeStored } from '../storage/local-storage';
+
 export const THEMES = ['default'] as const;
 export type Theme = (typeof THEMES)[number];
 
@@ -17,8 +19,8 @@ export class ThemeService {
   );
   private readonly systemDark = signal(this.darkQuery?.matches ?? false);
 
-  readonly theme = signal<Theme>(readStored(STORAGE_KEY.theme, THEMES, 'default'));
-  readonly mode = signal<Mode>(readStored(STORAGE_KEY.mode, MODES, 'system'));
+  readonly theme = signal<Theme>(readStored(STORAGE_KEY.theme, THEMES) ?? 'default');
+  readonly mode = signal<Mode>(readStored(STORAGE_KEY.mode, MODES) ?? 'system');
   readonly isDark = computed(() =>
     this.mode() === 'system' ? this.systemDark() : this.mode() === 'dark',
   );
@@ -36,23 +38,10 @@ export class ThemeService {
   private sync(attr: string, key: string, value: string, fallback: string): void {
     if (value === fallback) {
       this.root.removeAttribute(attr);
-      storage()?.removeItem(key);
+      writeStored(key, undefined);
     } else {
       this.root.setAttribute(attr, value);
-      storage()?.setItem(key, value);
+      writeStored(key, value);
     }
-  }
-}
-
-function readStored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
-  const value = storage()?.getItem(key);
-  return allowed.includes(value as T) ? (value as T) : fallback;
-}
-
-function storage(): Storage | null {
-  try {
-    return typeof localStorage === 'undefined' ? null : localStorage;
-  } catch {
-    return null;
   }
 }

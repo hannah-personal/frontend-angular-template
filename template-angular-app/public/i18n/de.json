@@ -1,0 +1,61 @@
+{
+  "layout": {
+    "darkMode": "Dunkelmodus",
+    "footer": "Fußzeilentext",
+    "header": "Kopfzeilentext",
+    "language": "Sprache",
+    "navigation": "Navigation",
+    "sidebar": "Seitenleistentext",
+    "toggleNavigation": "Navigation umschalten"
+  },
+  "pages": {
+    "base": {
+      "heading": "BASIS",
+      "see404": "404 ansehen",
+      "seeStyles": "Stile ansehen",
+      "title": "Basis"
+    },
+    "notFound": {
+      "message": "Diese Seite wurde leider nicht gefunden. Zurück zur Basis?",
+      "returnToBase": "Zurück zur Basis",
+      "title": "Seite nicht gefunden"
+    },
+    "styleDemo": {
+      "backToBase": "Zurück zur Basis",
+      "buttons": {
+        "danger": "Gefahr",
+        "disabled": "Deaktiviert",
+        "focused": "Fokussiert",
+        "primary": "Primär",
+        "secondary": "Sekundär",
+        "success": "Erfolg"
+      },
+      "mode": "Modus",
+      "modes": {
+        "dark": "Dunkel",
+        "light": "Hell",
+        "system": "System"
+      },
+      "pangram": "Zwölf große Boxkämpfer",
+      "samples": {
+        "body": "Fließtext auf Oberfläche.",
+        "danger": "Fehlermeldung.",
+        "muted": "Gedämpfter Text auf Oberfläche.",
+        "success": "Erfolgsmeldung."
+      },
+      "sections": {
+        "colour": "Farbe",
+        "samples": "Beispiele",
+        "shape": "Form",
+        "spacing": "Abstände",
+        "typography": "Typografie"
+      },
+      "splitLightDark": "Hell / Dunkel geteilt",
+      "theme": "Design",
+      "themes": {
+        "default": "Standard"
+      },
+      "title": "Stile"
+    }
+  }
+}
