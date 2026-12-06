@@ -1,0 +1,15 @@
+// Example only - copy this file to fill it out
+:root[data-theme='template'] {
+  --color-bg: light-dark(#ffffff, #000000);
+  --color-surface: light-dark(#ffffff, #000000);
+  --color-text: light-dark(#000000, #ffffff);
+  --color-text-muted: light-dark(#000000, #ffffff);
+  --color-border: light-dark(#000000, #ffffff);
+  --color-primary: light-dark(#000000, #ffffff);
+  --color-on-primary: light-dark(#ffffff, #000000);
+  --color-danger: light-dark(#000000, #ffffff);
+  --color-on-danger: light-dark(#ffffff, #000000);
+  --color-success: light-dark(#000000, #ffffff);
+  --color-on-success: light-dark(#ffffff, #000000);
+  --color-focus: light-dark(#000000, #ffffff);
+}

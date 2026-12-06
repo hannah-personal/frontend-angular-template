@@ -1,0 +1,17 @@
+<app-sidebar class="sidebar" [collapsed]="collapsed()" />
+<app-header class="header" [menuExpanded]="menuExpanded()" (menuToggle)="toggleMenu()" />
+<main class="main">
+  <router-outlet />
+</main>
+<app-footer class="footer" />
+
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #drawer
+  class="drawer"
+  aria-label="Navigation"
+  (click)="onDrawerClick($event)"
+  (close)="drawerOpen.set(false)"
+>
+  <app-sidebar class="drawer-content" />
+</dialog>

@@ -1,0 +1,137 @@
+# Angular Frontend Template
+
+A starter Angular app with an app shell, light/dark theming, design tokens, a small set of shared components and a lint/format/CI setup.
+
+## Getting started
+
+Requires Node 24 and NPM 12.
+
+```bash
+cd template-angular-app
+npm install
+npm start          # http://localhost:4200
+```
+
+| Script                 | What it does                                 |
+| ---------------------- | -------------------------------------------- |
+| `npm start`            | Dev server with reload                       |
+| `npm run build`        | Production build to `dist/`                  |
+| `npm test`             | Unit tests (Vitest)                          |
+| `npm run lint`         | ESLint (TS + templates) and Stylelint (SCSS) |
+| `npm run lint:fix`     | Same, with auto-fix                          |
+| `npm run format`       | Format everything with Prettier              |
+| `npm run format:check` | Check formatting only (used by CI)           |
+
+## Project structure
+
+```text
+template-angular-app/
+├── public/
+│   └── theme-init.js        Applies the saved theme before first paint
+└── src/
+    ├── index.html
+    ├── styles.scss           Global reset and base styles
+    ├── styles/               SCSS partials (one include path: src/styles)
+    │   ├── _breakpoints.scss
+    │   ├── _theming_tokens.scss
+    │   └── themes/
+    └── app/
+        ├── app.routes.ts     Routes (inside and outside the shell)
+        ├── core/             App-wide singletons: layout shell, theme service
+        ├── shared/           Reusable components: button, button group, card, icon
+        └── features/         Pages: base, style demo, 404
+```
+
+- **`core/`** holds things that exist once (the shell, header, sidebar, footer, themeService).
+- **`shared/`** holds things used in many places.
+- **`features/`** holds pages. Components used by only one page live inside that page's folder.
+
+## Customising
+
+### App name and title
+
+- App name: `<title>` in `src/index.html`.
+- Page titles: `title` on each route in `src/app/app.routes.ts`. Tabs show `AppName | Page`; the format is in `src/app/core/title/app-title.strategy.ts`.
+- Favicon: replace `public/favicon.ico`.
+- Header, sidebar and footer placeholder text: `src/app/core/layout/*/`.
+
+### Colours, spacing, type and shape
+
+All design values are CSS custom properties in **`src/styles/_theming_tokens.scss`**.
+
+- Colours use `light-dark(lightValue, darkValue)`, so each token defines both modes on one line.
+- Components only use **semantic** tokens (`--color-surface`, `--color-primary`, …), never raw colours. Change a value here and it updates everywhere.
+- Every `--color-x` used as a background has a matching `--color-on-x` for text on top of it. Keep the pair readable in both modes.
+
+**Rule:** when you add or change a token, add it to the style demo (`src/app/features/style-demo/token-showcase`), check it at `/styledemo` in light, dark and split view, then use it in the app.
+
+### Adding a theme
+
+1. Copy `src/styles/themes/_theme-template.scss` to `themes/_<name>.scss` and rename the selector to `:root[data-theme='<name>']`.
+2. Override **every** colour token (anything missing falls back to the default theme).
+3. `@use 'themes/<name>';` in `src/styles.scss`.
+4. Add `'<name>'` to `THEMES` in `src/app/core/themes/theme.service.ts`.
+
+It then appears in the theme picker on `/styledemo`. Each theme gets light and dark mode automatically.
+
+### Light / dark mode
+
+- Default follows the OS. Users can override it, and the choice is saved in `localStorage`.
+- The keys are defined in **both** `ThemeService` and `public/theme-init.js`. Change them in both places.
+
+### Breakpoints
+
+Defined in `src/styles/_breakpoints.scss` (in `em`, for mobile first approach) and used with:
+
+```scss
+@use "breakpoints" as *;
+
+.thing {
+  @include bp(md) {
+    /* md and up */
+  }
+}
+```
+
+The same values are exposed as `--breakpoint-sm` … `--breakpoint-xl` custom properties (in `src/styles.scss`), so TypeScript can read them instead of repeating them. See `matchBreakpoint()` in `src/app/core/layout/shell/shell.component.ts`.
+
+### Layout shell (header, sidebar, footer)
+
+`src/app/core/layout/shell/shell.component.scss` owns the size of each region:
+
+- Sidebar width (expanded / collapsed): `grid-template-columns` on `:host` and `:host(.collapsed)`.
+- Header and footer height: `grid-template-rows`.
+
+Each part's own look (background, borders, padding) lives in its component under `core/layout/`.
+
+### Pages and routes
+
+Routes are in `src/app/app.routes.ts`:
+
+- Pages **with** the header and sidebar go in the shell's `children`.
+- Pages **without** it (404, login, …) go at the top level, next to `404`.
+
+Pages inside the shell should use `:host { display: block; min-height: 100%; }` so they fill the content area; `<main>` is the scroll container.
+
+### Adding an icon
+
+Icons come from [Lucide](https://lucide.dev/icons). Only registered icons are bundled.
+
+1. Find the icon on lucide.dev.
+2. Import its `Lucide…` class in `src/app/shared/icon/icons.ts` and add it to `ICONS` with a kebab-case name.
+3. Use `<app-icon name="your-name" />`.
+
+### Adding a button variant
+
+Add a `:host([data-variant='x'])` block in `src/app/shared/button/button.component.scss` setting `--button-bg`, `--button-fg` and `--button-border`, and add `'x'` to `ButtonVariant` in `button.component.ts`.
+
+## Code style
+
+- **Prettier** formats everything.
+- **ESLint** sorts imports alphabetically and enforces Angular conventions, including `OnPush` change detection and template accessibility.
+- **Stylelint** sorts CSS properties alphabetically (custom properties first, in written order).
+- Comments only explain rules the code can't make obvious.
+
+## CI
+
+`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests: install, lint, format check, tests (skipped until a `*.spec.ts` exists) and build.

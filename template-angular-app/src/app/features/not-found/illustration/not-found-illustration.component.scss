@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+svg {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+  width: 100%;
+}
+
+.stars {
+  fill: var(--color-text-muted);
+}
+
+.sparkle {
+  fill: var(--color-primary);
+}
+
+.planet {
+  fill: var(--color-primary);
+}
+
+.crater {
+  fill: var(--color-on-primary);
+  opacity: 0.25;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.panel {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.body {
+  fill: var(--color-text-muted);
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.strut {
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.beacon {
+  fill: var(--color-danger);
+}
+
+.question {
+  fill: var(--color-success);
+  font-size: 28px;
+  font-weight: 700;
+}

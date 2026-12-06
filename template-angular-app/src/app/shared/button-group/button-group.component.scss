@@ -1,0 +1,33 @@
+app-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+app-button-group.joined {
+  flex-wrap: nowrap;
+  gap: 0;
+
+  > * {
+    border-radius: 0;
+  }
+
+  > * + * {
+    margin-left: -1px;
+  }
+
+  > :first-child {
+    border-end-start-radius: var(--radius);
+    border-start-start-radius: var(--radius);
+  }
+
+  > :last-child {
+    border-end-end-radius: var(--radius);
+    border-start-end-radius: var(--radius);
+  }
+
+  > :focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+}

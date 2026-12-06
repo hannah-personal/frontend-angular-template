@@ -1,0 +1,74 @@
+@use 'breakpoints' as *;
+
+:host {
+  display: grid;
+  grid-template-areas:
+    'header'
+    'main'
+    'footer';
+  grid-template-rows: 3rem minmax(0, 1fr) 3rem;
+  height: 100%;
+
+  @include bp(md) {
+    grid-template-areas:
+      'sidebar header'
+      'sidebar main'
+      'sidebar footer';
+    grid-template-columns: 20rem minmax(0, 1fr);
+    transition: grid-template-columns 200ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+:host(.collapsed) {
+  @include bp(md) {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+}
+
+.header {
+  grid-area: header;
+}
+
+.sidebar {
+  display: none;
+  grid-area: sidebar;
+
+  @include bp(md) {
+    display: block;
+  }
+}
+
+.main {
+  grid-area: main;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.footer {
+  grid-area: footer;
+}
+
+.drawer {
+  border: 0;
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+  height: 100%;
+  inset: 0 auto 0 0;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  width: min(80vw, 20rem);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+}
+
+.drawer-content {
+  height: 100%;
+}
