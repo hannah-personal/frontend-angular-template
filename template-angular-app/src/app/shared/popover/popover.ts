@@ -2,7 +2,7 @@ const OFFSET = 4;
 
 export interface PlacementOptions {
   side?: 'below' | 'above';
-  align?: 'start' | 'center';
+  align?: 'start' | 'center' | 'end';
   matchWidth?: boolean;
 }
 
@@ -24,7 +24,11 @@ export function placePopover(
   const top = below ? rect.bottom + OFFSET : rect.top - height;
 
   const preferredLeft =
-    align === 'center' ? rect.left + (rect.width - panel.offsetWidth) / 2 : rect.left;
+    align === 'center'
+      ? rect.left + (rect.width - panel.offsetWidth) / 2
+      : align === 'end'
+        ? rect.right - panel.offsetWidth
+        : rect.left;
   const left = Math.max(
     OFFSET,
     Math.min(preferredLeft, window.innerWidth - panel.offsetWidth - OFFSET),

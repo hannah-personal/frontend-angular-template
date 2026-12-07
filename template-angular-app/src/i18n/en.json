@@ -41,6 +41,21 @@
       "show": "Show password"
     },
     "sidebar": "Sidebar Text",
+    "table": {
+      "columns": "Columns",
+      "empty": "No results",
+      "filter": "Filter rows",
+      "filterPlaceholder": "Search…",
+      "firstPage": "First page",
+      "lastPage": "Last page",
+      "moreActions": "More actions",
+      "moreActionsFor": "More actions for {{row}}",
+      "nextPage": "Next page",
+      "pageSize": "Rows per page",
+      "previousPage": "Previous page",
+      "range": "{{from}}–{{to}} of {{total}}",
+      "rowAction": "{{action}} {{row}}"
+    },
     "timePicker": {
       "hours": "Hours",
       "minutes": "Minutes",
@@ -96,6 +111,32 @@
       },
       "chips": {
         "neutral": "Neutral"
+      },
+      "data": {
+        "columns": {
+          "actions": "Actions",
+          "city": "City",
+          "commits": "Commits",
+          "email": "Email",
+          "id": "ID",
+          "joined": "Joined",
+          "name": "Name",
+          "status": "Status",
+          "verified": "Verified",
+          "view": "View"
+        },
+        "delete": "Delete",
+        "label": "Team members",
+        "opened": "You opened {{name}}.",
+        "reactivate": "Reactivate",
+        "status": {
+          "active": "Active",
+          "invited": "Invited",
+          "suspended": "Suspended"
+        },
+        "suspend": "Suspend",
+        "verified": "Verified",
+        "view": "View"
       },
       "dialogs": {
         "body": "Any component or template can go here.",
@@ -170,6 +211,7 @@
       },
       "nav": {
         "actions": "Actions",
+        "data": "Data",
         "feedback": "Feedback",
         "forms": "Forms",
         "label": "Style demo sections",
@@ -196,6 +238,7 @@
         "select": "Select / Multi-select",
         "shape": "Shape",
         "spacing": "Spacing",
+        "table": "Table",
         "tabs": "Tabs",
         "textarea": "Textarea",
         "toasts": "Toasts",

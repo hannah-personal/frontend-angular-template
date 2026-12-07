@@ -41,6 +41,21 @@
       "show": "Passwort anzeigen"
     },
     "sidebar": "Seitenleistentext",
+    "table": {
+      "columns": "Spalten",
+      "empty": "Keine Ergebnisse",
+      "filter": "Zeilen filtern",
+      "filterPlaceholder": "Suchen…",
+      "firstPage": "Erste Seite",
+      "lastPage": "Letzte Seite",
+      "moreActions": "Weitere Aktionen",
+      "moreActionsFor": "Weitere Aktionen für {{row}}",
+      "nextPage": "Nächste Seite",
+      "pageSize": "Zeilen pro Seite",
+      "previousPage": "Vorherige Seite",
+      "range": "{{from}}–{{to}} von {{total}}",
+      "rowAction": "{{action}}: {{row}}"
+    },
     "timePicker": {
       "hours": "Stunden",
       "minutes": "Minuten",
@@ -96,6 +111,32 @@
       },
       "chips": {
         "neutral": "Neutral"
+      },
+      "data": {
+        "columns": {
+          "actions": "Aktionen",
+          "city": "Stadt",
+          "commits": "Commits",
+          "email": "E-Mail",
+          "id": "ID",
+          "joined": "Beigetreten",
+          "name": "Name",
+          "status": "Status",
+          "verified": "Verifiziert",
+          "view": "Ansehen"
+        },
+        "delete": "Löschen",
+        "label": "Teammitglieder",
+        "opened": "Sie haben {{name}} geöffnet.",
+        "reactivate": "Reaktivieren",
+        "status": {
+          "active": "Aktiv",
+          "invited": "Eingeladen",
+          "suspended": "Gesperrt"
+        },
+        "suspend": "Sperren",
+        "verified": "Verifiziert",
+        "view": "Ansehen"
       },
       "dialogs": {
         "body": "Hier kann jede Komponente oder Vorlage stehen.",
@@ -170,6 +211,7 @@
       },
       "nav": {
         "actions": "Aktionen",
+        "data": "Daten",
         "feedback": "Rückmeldung",
         "forms": "Formulare",
         "label": "Bereiche der Stil-Demo",
@@ -196,6 +238,7 @@
         "select": "Auswahl / Mehrfachauswahl",
         "shape": "Form",
         "spacing": "Abstände",
+        "table": "Tabelle",
         "tabs": "Tabs",
         "textarea": "Textbereich",
         "toasts": "Toasts",

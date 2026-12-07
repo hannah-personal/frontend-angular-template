@@ -29,6 +29,10 @@ export const STYLE_DEMO_ROUTES: Routes = [
         loadComponent: () =>
           import('./feedback/feedback.component').then((m) => m.FeedbackComponent),
       },
+      {
+        path: 'data',
+        loadComponent: () => import('./data/data.component').then((m) => m.DataComponent),
+      },
     ],
   },
 ];

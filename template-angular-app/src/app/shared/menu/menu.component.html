@@ -3,12 +3,18 @@
   appButton
   type="button"
   aria-haspopup="menu"
+  [class.icon-only]="!!icon()"
   [variant]="variant()"
   [attr.aria-expanded]="open()"
+  [attr.aria-label]="icon() ? label() : null"
   [attr.popovertarget]="id"
 >
-  {{ label() }}
-  <app-icon name="chevron-down" />
+  @if (icon(); as icon) {
+    <app-icon [name]="icon" />
+  } @else {
+    {{ label() }}
+    <app-icon name="chevron-down" />
+  }
 </button>
 
 <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->

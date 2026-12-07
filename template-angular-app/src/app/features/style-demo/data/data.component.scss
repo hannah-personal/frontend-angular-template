@@ -1,0 +1,7 @@
+@use '../demo' as *;
+
+@include demo-page;
+
+.opened {
+  margin-bottom: var(--space-3);
+}

@@ -46,3 +46,7 @@
   appearance: none;
   margin: 0;
 }
+
+:host([type='search'])::-webkit-search-cancel-button {
+  appearance: none;
+}

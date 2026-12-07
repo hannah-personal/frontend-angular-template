@@ -47,6 +47,7 @@ export class StyleDemoComponent {
     { path: 'actions', labelKey: 'pages.styleDemo.nav.actions' },
     { path: 'forms', labelKey: 'pages.styleDemo.nav.forms' },
     { path: 'feedback', labelKey: 'pages.styleDemo.nav.feedback' },
+    { path: 'data', labelKey: 'pages.styleDemo.nav.data' },
   ];
 
   protected readonly themeOptions: SelectOption<Theme>[] = THEMES.map((theme) => ({

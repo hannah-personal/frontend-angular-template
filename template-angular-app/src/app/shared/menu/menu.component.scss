@@ -19,3 +19,8 @@
   display: flex;
   flex-direction: column;
 }
+
+.icon-only {
+  padding: 0;
+  width: var(--control-height);
+}

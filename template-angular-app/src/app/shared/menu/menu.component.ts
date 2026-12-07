@@ -11,6 +11,7 @@ import {
 
 import { ButtonComponent, ButtonVariant } from '../button/button.component';
 import { IconComponent } from '../icon/icon.component';
+import { IconName } from '../icon/icons';
 import { moveFocus, placePopover, trackPopover } from '../popover/popover';
 
 let nextId = 0;
@@ -25,6 +26,8 @@ let nextId = 0;
 export class MenuComponent {
   readonly label = input.required<string>();
   readonly variant = input<ButtonVariant>('secondary');
+  readonly icon = input<IconName>();
+  readonly align = input<'start' | 'end'>('start');
 
   private readonly trigger = viewChild.required('trigger', { read: ElementRef<HTMLButtonElement> });
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
@@ -49,7 +52,9 @@ export class MenuComponent {
       return;
     }
     this.place();
-    this.stopTracking = trackPopover(this.trigger().nativeElement, this.panel().nativeElement);
+    this.stopTracking = trackPopover(this.trigger().nativeElement, this.panel().nativeElement, {
+      align: this.align(),
+    });
     this.items()[0]?.focus();
   }
 
@@ -65,12 +70,14 @@ export class MenuComponent {
   }
 
   private place(): void {
-    placePopover(this.trigger().nativeElement, this.panel().nativeElement);
+    placePopover(this.trigger().nativeElement, this.panel().nativeElement, { align: this.align() });
   }
 
   private items(): HTMLElement[] {
     return Array.from(
-      this.panel().nativeElement.querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled)'),
+      this.panel().nativeElement.querySelectorAll<HTMLElement>(
+        ':is([role="menuitem"], [role="menuitemcheckbox"]):not(:disabled)',
+      ),
     );
   }
 }

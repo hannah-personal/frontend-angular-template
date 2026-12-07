@@ -12,16 +12,6 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-| Script                 | What it does                                 |
-| ---------------------- | -------------------------------------------- |
-| `npm start`            | Dev server with reload                       |
-| `npm run build`        | Production build to `dist/`                  |
-| `npm test`             | Unit tests (Vitest)                          |
-| `npm run lint`         | ESLint (TS + templates) and Stylelint (SCSS) |
-| `npm run lint:fix`     | Same, with auto-fix                          |
-| `npm run format`       | Format everything with Prettier              |
-| `npm run format:check` | Check formatting only (used by CI)           |
-
 ## Project structure
 
 ```text
@@ -38,7 +28,7 @@ template-angular-app/
     └── app/
         ├── app.routes.ts     Routes (inside and outside the shell)
         ├── core/             App-wide singletons: layout shell, theme service
-        ├── shared/           Reusable components: accordion, avatar, banner, breadcrumbs, button, button group, calendar, card, checkbox, chip, date pickers, dialog, form field, icon, input, input group, menu, multi-select, popover helpers, radio, select, spinner, switch, tabs, textarea, time picker, tooltip
+        ├── shared/           Reusable components: accordion, avatar, banner, breadcrumbs, button, button group, calendar, card, checkbox, chip, date pickers, dialog, form field, icon, input, input group, menu, multi-select, popover helpers, radio, select, spinner, switch, table, tabs, textarea, time picker, tooltip
         └── features/         Pages: base, style demo, 404
 ```
 
@@ -127,9 +117,17 @@ Pages inside the shell should use `:host { display: block; min-height: 100%; }` 
 
 Toasts are shown through a shared notification service used throughout the project. See the [notifications guide](template-angular-app/src/app/core/notifications/README.md).
 
+### Forms
+
+Form controls are wrapped in a shared form field or group, which gives them their label, hint, error and ARIA wiring. See the [forms guide](template-angular-app/src/app/shared/form-field/README.md).
+
 ### Dialogs
 
 Dialogs and confirms are opened through a shared dialog service. See the [dialogs guide](template-angular-app/src/app/shared/dialog/README.md).
+
+### Tables
+
+Lists of data are shown with `<app-table>`, which handles column types, sorting, searching, paging and actions. See the [tables guide](template-angular-app/src/app/shared/table/README.md).
 
 ### Adding an icon
 

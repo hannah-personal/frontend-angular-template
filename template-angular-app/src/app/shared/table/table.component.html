@@ -1,0 +1,233 @@
+@if (filterable() || columnPicker()) {
+  <div class="toolbar">
+    @if (filterable()) {
+      <app-input-group class="filter">
+        <app-icon prefix name="search" />
+        <input
+          appInput
+          type="search"
+          [value]="filter()"
+          [attr.aria-label]="'layout.table.filter' | translate"
+          [placeholder]="'layout.table.filterPlaceholder' | translate"
+          (change)="applyFilter($event)"
+          (input)="clearFilterIfEmpty($event)"
+        />
+      </app-input-group>
+    }
+    @if (columnPicker()) {
+      <app-menu class="column-picker" align="end" [label]="'layout.table.columns' | translate">
+        @for (column of pickableColumns(); track column.key) {
+          @let shown = !userHidden().has(column.key);
+          <!-- The last column shown can't be hidden, so the table always has one. -->
+          <button
+            appMenuItem
+            [checked]="shown"
+            [disabled]="shown && shownPickableCount() === 1"
+            (click)="toggleColumn(column.key)"
+          >
+            {{ column.headerKey | translate }}
+          </button>
+        }
+      </app-menu>
+    }
+  </div>
+}
+
+<div
+  class="scroll"
+  role="region"
+  tabindex="0"
+  [attr.aria-label]="label()"
+  [style.max-height]="maxHeight()"
+>
+  <table [attr.aria-busy]="loading() || null">
+    <thead>
+      <tr>
+        @for (column of visibleColumns(); track column.key) {
+          <th
+            scope="col"
+            [attr.aria-sort]="ariaSort(column)"
+            [attr.data-align]="align(column)"
+            [class.sized]="!!column.width"
+            [style.min-width]="column.width"
+            [style.width]="column.width"
+          >
+            @if (column.sortable) {
+              <button type="button" class="sort" (click)="toggleSort(column)">
+                {{ column.headerKey | translate }}
+                <app-icon class="sort-icon" [name]="sortIcon(column)" />
+              </button>
+            } @else {
+              {{ column.headerKey | translate }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading()) {
+        <tr>
+          <td class="state" [attr.colspan]="visibleColumns().length">
+            <app-spinner class="spinner" />
+          </td>
+        </tr>
+      } @else {
+        @for (item of viewRows(); track trackBy()(item.row)) {
+          <tr>
+            @for (column of visibleColumns(); track column.key; let i = $index) {
+              <td [attr.data-align]="align(column)" [class.sized]="!!column.width">
+                @if (item.link && column.key === linkColumn()) {
+                  <!-- Stretched over the whole row; the cell's own text stays visible beside it. -->
+                  <a
+                    class="row-link"
+                    [routerLink]="item.link"
+                    [attr.aria-label]="item.linkLabel"
+                  ></a>
+                }
+                @if (templates().get(column.key); as template) {
+                  <span class="custom-cell">
+                    <ng-container
+                      [ngTemplateOutlet]="template"
+                      [ngTemplateOutletContext]="{ $implicit: item.row }"
+                    />
+                  </span>
+                } @else {
+                  @switch (column.type) {
+                    @case ('avatar') {
+                      <span class="avatar-cell">
+                        <!-- The name follows as text, so the avatar would only repeat it. -->
+                        <span aria-hidden="true"
+                          ><app-avatar [name]="item.text[i]" size="sm"
+                        /></span>
+                        {{ item.text[i] }}
+                      </span>
+                    }
+                    @case ('icon') {
+                      @if (column.icon(item.row); as icon) {
+                        <span
+                          class="cell-icon"
+                          [class.filled]="icon.filled"
+                          [attr.data-variant]="icon.variant"
+                        >
+                          <app-icon [name]="icon.name" [label]="icon.labelKey | translate" />
+                        </span>
+                      }
+                    }
+                    @case ('chip') {
+                      @if (column.chip(item.row); as chip) {
+                        <app-chip [variant]="chip.variant ?? 'neutral'" [iconStart]="chip.icon">
+                          {{ chip.labelKey | translate }}
+                        </app-chip>
+                      }
+                    }
+                    @case ('actions') {
+                      <span class="actions">
+                        @for (action of visibleActions(column, item.row); track action.id) {
+                          @let text = action.labelKey | translate;
+                          @let label =
+                            item.name
+                              ? ('layout.table.rowAction'
+                                | translate: { action: text, row: item.name })
+                              : text;
+                          @if (action.icon; as icon) {
+                            <button
+                              appButton
+                              type="button"
+                              class="icon-action"
+                              [variant]="action.variant ?? 'ghost'"
+                              [attr.aria-label]="label"
+                              [appTooltip]="text"
+                              (click)="runAction(action, item.row)"
+                            >
+                              <app-icon [name]="icon" />
+                            </button>
+                          } @else {
+                            <button
+                              appButton
+                              type="button"
+                              [variant]="action.variant ?? 'secondary'"
+                              [attr.aria-label]="item.name ? label : null"
+                              (click)="runAction(action, item.row)"
+                            >
+                              {{ text }}
+                            </button>
+                          }
+                        }
+                      </span>
+                    }
+                    @case ('menu') {
+                      @let actions = visibleActions(column, item.row);
+                      @if (actions.length) {
+                        <app-menu
+                          variant="ghost"
+                          icon="ellipsis"
+                          align="end"
+                          [label]="
+                            item.name
+                              ? ('layout.table.moreActionsFor' | translate: { row: item.name })
+                              : ('layout.table.moreActions' | translate)
+                          "
+                        >
+                          @for (action of actions; track action.id) {
+                            <button appMenuItem (click)="runAction(action, item.row)">
+                              @if (action.icon; as icon) {
+                                <app-icon [name]="icon" />
+                              }
+                              {{ action.labelKey | translate }}
+                            </button>
+                          }
+                        </app-menu>
+                      }
+                    }
+                    @default {
+                      {{ item.text[i] }}
+                    }
+                  }
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td class="state" [attr.colspan]="visibleColumns().length">
+              {{ 'layout.table.empty' | translate }}
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (size(); as size) {
+  @if (!loading()) {
+    <div class="pager">
+      @if (pageSizeOptions().length) {
+        <span class="muted" aria-hidden="true">{{ 'layout.table.pageSize' | translate }}</span>
+        <app-select
+          [label]="'layout.table.pageSize' | translate"
+          [options]="pageSizeOptions()"
+          [value]="size"
+          (valueChange)="changePageSize($event)"
+        />
+      }
+      <span class="spacer"></span>
+      <span class="muted" aria-live="polite">{{ 'layout.table.range' | translate: range() }}</span>
+      @for (button of pageButtons(); track button.icon; let index = $index) {
+        <button
+          #pageButton
+          appButton
+          variant="secondary"
+          type="button"
+          class="page-button"
+          [disabled]="button.disabled"
+          [attr.aria-label]="button.labelKey | translate"
+          [appTooltip]="button.labelKey | translate"
+          (click)="goTo(button.page, index)"
+        >
+          <app-icon [name]="button.icon" />
+        </button>
+      }
+    </div>
+  }
+}
