@@ -1,7 +1,7 @@
 // Writes the version, commit and build time the footer shows, so it's clear which build is running.
 // Runs before start, build, watch, lint and test (see package.json). The output isn't committed.
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const OUTPUT = new URL('../src/app/core/build-info/build-info.generated.ts', import.meta.url);
 
@@ -19,6 +19,9 @@ function git(args) {
 
 // e.g. "a1b2c3d", or "a1b2c3d-dirty" when there are uncommitted changes.
 const commit = git('describe --always --dirty') || 'unknown';
+
+// The folder only holds this ignored file, so a fresh checkout doesn't have it.
+mkdirSync(new URL('.', OUTPUT), { recursive: true });
 
 writeFileSync(
   OUTPUT,
