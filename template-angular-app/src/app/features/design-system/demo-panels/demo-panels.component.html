@@ -1,0 +1,11 @@
+@if (state.split()) {
+  @for (scheme of schemes; track scheme) {
+    <div class="panel" [style.color-scheme]="scheme">
+      <ng-container *ngTemplateOutlet="content(); context: { $implicit: scheme }" />
+    </div>
+  }
+} @else {
+  <div class="panel">
+    <ng-container *ngTemplateOutlet="content()" />
+  </div>
+}

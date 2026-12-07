@@ -1,0 +1,125 @@
+<app-demo-panels>
+  <ng-template>
+    <div class="sections">
+      <section>
+        <h2>{{ 'pages.designSystem.sections.buttons' | translate }}</h2>
+        <div class="actions">
+          <app-button-group>
+            <button appButton type="button">
+              {{ 'pages.designSystem.buttons.primary' | translate }}
+            </button>
+            <button appButton variant="secondary" type="button">
+              {{ 'pages.designSystem.buttons.secondary' | translate }}
+            </button>
+            <button appButton variant="danger" type="button">
+              {{ 'pages.designSystem.buttons.danger' | translate }}
+            </button>
+            <button appButton variant="success" type="button">
+              {{ 'pages.designSystem.buttons.success' | translate }}
+            </button>
+            <button appButton variant="info" type="button">
+              {{ 'pages.designSystem.buttons.info' | translate }}
+            </button>
+            <button appButton variant="warning" type="button">
+              {{ 'pages.designSystem.buttons.warning' | translate }}
+            </button>
+            <button appButton variant="ghost" type="button">
+              {{ 'pages.designSystem.buttons.ghost' | translate }}
+            </button>
+          </app-button-group>
+          <app-button-group>
+            <button appButton variant="secondary" type="button" class="focused">
+              {{ 'pages.designSystem.buttons.focused' | translate }}
+            </button>
+            <button appButton type="button" disabled>
+              {{ 'pages.designSystem.buttons.disabled' | translate }}
+            </button>
+          </app-button-group>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.buttonGroup' | translate }}</h2>
+        <app-button-group joined [label]="'pages.designSystem.sections.buttonGroup' | translate">
+          @for (option of groupOptions; track option) {
+            <button
+              appButton
+              type="button"
+              [variant]="selectedOption() === option ? 'primary' : 'secondary'"
+              [attr.aria-pressed]="selectedOption() === option"
+              (click)="selectedOption.set(option)"
+            >
+              {{ option | translate }}
+            </button>
+          }
+        </app-button-group>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.tooltips' | translate }}</h2>
+        <div class="row">
+          @for (tip of iconTooltips; track tip.icon) {
+            <button
+              appButton
+              variant="secondary"
+              type="button"
+              class="icon-button"
+              [attr.aria-label]="tip.labelKey | translate"
+              [appTooltip]="tip.labelKey | translate"
+            >
+              <app-icon [name]="tip.icon" />
+            </button>
+          }
+          <button
+            appButton
+            variant="secondary"
+            type="button"
+            [appTooltip]="'pages.designSystem.tooltips.textTip' | translate"
+          >
+            {{ 'pages.designSystem.tooltips.textButton' | translate }}
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.chips' | translate }}</h2>
+        <div class="row">
+          <app-chip>{{ 'pages.designSystem.chips.neutral' | translate }}</app-chip>
+          <app-chip variant="primary">
+            {{ 'pages.designSystem.buttons.primary' | translate }}
+          </app-chip>
+          <app-chip variant="success" iconStart="circle-check">
+            {{ 'pages.designSystem.buttons.success' | translate }}
+          </app-chip>
+          <app-chip variant="info" iconStart="info">
+            {{ 'pages.designSystem.buttons.info' | translate }}
+          </app-chip>
+          <app-chip variant="warning" iconStart="triangle-alert">
+            {{ 'pages.designSystem.buttons.warning' | translate }}
+          </app-chip>
+          <app-chip variant="danger" iconStart="circle-x">
+            {{ 'pages.designSystem.buttons.danger' | translate }}
+          </app-chip>
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.avatars' | translate }}</h2>
+        <div class="row">
+          <app-avatar size="sm" [name]="staticName" />
+          <button
+            appAvatar
+            type="button"
+            size="md"
+            showName
+            [name]="clickableName"
+            [attr.aria-label]="
+              'pages.designSystem.avatars.view' | translate: { name: clickableName }
+            "
+          ></button>
+          <app-avatar size="lg" />
+        </div>
+      </section>
+    </div>
+  </ng-template>
+</app-demo-panels>

@@ -1,0 +1,12 @@
+<span aria-hidden="true">
+  @if (initials(); as initials) {
+    {{ initials }}
+  } @else {
+    <app-icon class="icon" name="user" />
+  }
+</span>
+@if (!interactive) {
+  <span class="label" [id]="labelId">{{
+    trimmedName() || ('layout.avatar.anonymous' | translate)
+  }}</span>
+}

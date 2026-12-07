@@ -1,0 +1,43 @@
+:host {
+  --banner-bg: var(--color-info);
+  --banner-fg: var(--color-on-info);
+  align-items: center;
+  background: var(--banner-bg);
+  border-radius: var(--radius);
+  color: var(--banner-fg);
+  display: flex;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+}
+
+:host([data-variant='success']) {
+  --banner-bg: var(--color-success);
+  --banner-fg: var(--color-on-success);
+}
+
+:host([data-variant='warning']) {
+  --banner-bg: var(--color-warning);
+  --banner-fg: var(--color-on-warning);
+}
+
+:host([data-variant='danger']) {
+  --banner-bg: var(--color-danger);
+  --banner-fg: var(--color-on-danger);
+}
+
+.icon {
+  font-size: var(--font-size-lg);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.close {
+  margin-block: calc(-1 * var(--space-2));
+  margin-inline-end: calc(-1 * var(--space-3));
+  padding: 0;
+  width: var(--control-height);
+}

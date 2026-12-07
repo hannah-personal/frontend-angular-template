@@ -1,0 +1,88 @@
+<app-demo-panels>
+  <ng-template>
+    <div class="sections">
+      <section>
+        <h2>{{ 'pages.designSystem.sections.banners' | translate }}</h2>
+        <div class="banners">
+          <app-banner>{{ 'pages.designSystem.banners.info' | translate }}</app-banner>
+          <app-banner variant="success">
+            {{ 'pages.designSystem.banners.success' | translate }}
+          </app-banner>
+          <app-banner variant="warning">
+            {{ 'pages.designSystem.banners.warning' | translate }}
+          </app-banner>
+          @if (showDismissible()) {
+            <app-banner variant="danger" dismissible (dismissed)="showDismissible.set(false)">
+              {{ 'pages.designSystem.banners.danger' | translate }}
+            </app-banner>
+          } @else {
+            <div>
+              <button
+                appButton
+                variant="secondary"
+                type="button"
+                (click)="showDismissible.set(true)"
+              >
+                {{ 'pages.designSystem.banners.showAgain' | translate }}
+              </button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.toasts' | translate }}</h2>
+        <app-button-group>
+          <button
+            appButton
+            variant="success"
+            type="button"
+            (click)="notifications.success('created', 'item')"
+          >
+            {{ 'pages.designSystem.toasts.success' | translate }}
+          </button>
+          <button
+            appButton
+            variant="info"
+            type="button"
+            (click)="notifications.info('updated', 'item')"
+          >
+            {{ 'pages.designSystem.toasts.info' | translate }}
+          </button>
+          <button
+            appButton
+            variant="warning"
+            type="button"
+            (click)="notifications.warning('loadFailed', 'item')"
+          >
+            {{ 'pages.designSystem.toasts.warning' | translate }}
+          </button>
+          <button
+            appButton
+            variant="danger"
+            type="button"
+            (click)="notifications.error('saveFailed', 'item')"
+          >
+            {{ 'pages.designSystem.toasts.error' | translate }}
+          </button>
+        </app-button-group>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.loading' | translate }}</h2>
+        <div class="row">
+          <app-spinner class="spinner-sample" />
+          <button
+            appButton
+            type="button"
+            [disabled]="saving()"
+            [loading]="saving()"
+            (click)="simulateSave()"
+          >
+            {{ 'pages.designSystem.loading.save' | translate }}
+          </button>
+        </div>
+      </section>
+    </div>
+  </ng-template>
+</app-demo-panels>

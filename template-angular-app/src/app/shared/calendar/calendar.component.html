@@ -1,0 +1,70 @@
+<div class="header">
+  <button
+    appButton
+    variant="ghost"
+    type="button"
+    class="nav"
+    [attr.aria-label]="'layout.calendar.previousMonth' | translate"
+    (click)="moveMonth(-1)"
+  >
+    <app-icon name="chevron-left" />
+  </button>
+  <span class="month" aria-live="polite">{{ monthLabel() }}</span>
+  <button
+    appButton
+    variant="ghost"
+    type="button"
+    class="nav"
+    [attr.aria-label]="'layout.calendar.nextMonth' | translate"
+    (click)="moveMonth(1)"
+  >
+    <app-icon name="chevron-right" />
+  </button>
+</div>
+
+<!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+<table
+  [attr.aria-label]="monthLabel()"
+  (keydown)="onKeydown($event)"
+  (mouseleave)="hovered.set(null)"
+>
+  <thead>
+    <tr>
+      @for (weekday of weekdays(); track $index) {
+        <th scope="col" [attr.abbr]="weekday.long">{{ weekday.short }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (week of weeks(); track week[0]) {
+      <tr>
+        @for (day of week; track day) {
+          <td
+            [class.in-range]="isInRange(day)"
+            [class.range-from]="isRangeEdge(day, 'from')"
+            [class.range-to]="isRangeEdge(day, 'to')"
+          >
+            <button
+              type="button"
+              class="day"
+              [class.outside]="!inMonth(day)"
+              [class.today]="day === todayIso"
+              [class.selected]="isSelected(day)"
+              [attr.data-date]="day"
+              [attr.aria-label]="dayLabel(day)"
+              [attr.aria-pressed]="isSelected(day)"
+              [attr.aria-current]="day === todayIso ? 'date' : null"
+              [tabIndex]="day === active() ? 0 : -1"
+              [disabled]="isDisabled(day)"
+              (click)="choose(day)"
+              (focus)="active.set(day)"
+              (mouseenter)="hovered.set(day)"
+            >
+              {{ dayNumber(day) }}
+            </button>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

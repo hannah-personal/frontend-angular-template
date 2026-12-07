@@ -1,0 +1,37 @@
+:host {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  width: var(--control-width);
+}
+
+:host(.in-form-field) {
+  width: 100%;
+}
+
+:host(:has(input[aria-invalid='true'])) {
+  border-color: var(--color-danger);
+}
+
+:host(:has(input:disabled)) {
+  opacity: 0.5;
+}
+
+.reveal {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  outline-offset: -2px;
+  padding: 0;
+}

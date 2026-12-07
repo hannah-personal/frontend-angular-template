@@ -1,0 +1,61 @@
+<app-demo-panels>
+  <ng-template>
+    <div class="sections">
+      <div class="column">
+        <section>
+          <h2>{{ 'pages.designSystem.sections.colour' | translate }}</h2>
+          <ul class="swatches">
+            @for (token of colors; track token) {
+              <li class="swatch">
+                <span class="swatch-colour" [style.background]="cssVar(token)"></span>
+                <code>{{ token }}</code>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section>
+          <h2>{{ 'pages.designSystem.sections.spacing' | translate }}</h2>
+          <ul>
+            @for (token of spaces; track token) {
+              <li class="row">
+                <span class="bar" [style.width]="cssVar(token)"></span>
+                <code>{{ token }}</code>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <div class="column">
+        <section>
+          <h2>{{ 'pages.designSystem.sections.shape' | translate }}</h2>
+          <div class="row">
+            <span class="box radius"></span><code>{{ radiusToken }}</code>
+            <span class="box shadow"></span><code>{{ shadowToken }}</code>
+            <span class="box control"></span><code>{{ controlTokens }}</code>
+          </div>
+        </section>
+
+        <section>
+          <h2>{{ 'pages.designSystem.sections.typography' | translate }}</h2>
+          <ul>
+            @for (size of fontSizes; track size.token) {
+              <li class="type-row">
+                <span
+                  class="sample"
+                  [class.sample--display]="size.display"
+                  [style.font-size]="cssVar(size.token)"
+                  >{{
+                    size.display ? displaySample : ('pages.designSystem.pangram' | translate)
+                  }}</span
+                >
+                <code>{{ size.token }}</code>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </ng-template>
+</app-demo-panels>

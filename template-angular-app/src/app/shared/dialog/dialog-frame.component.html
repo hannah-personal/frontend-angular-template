@@ -1,0 +1,38 @@
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #element
+  class="dialog"
+  [attr.data-size]="dialog().config.size ?? 'md'"
+  [attr.aria-labelledby]="titleId()"
+  (cancel)="onCancel($event)"
+  (click)="onClick($event)"
+>
+  <header class="header">
+    <h2 class="title" [id]="titleId()">{{ dialog().config.titleKey | translate }}</h2>
+    @if (dismissible()) {
+      <button
+        appButton
+        variant="ghost"
+        type="button"
+        class="close"
+        [attr.aria-label]="'layout.dialog.close' | translate"
+        (click)="close()"
+      >
+        <app-icon name="x" />
+      </button>
+    }
+  </header>
+  <div class="body">
+    <div class="content">
+      @if (component(); as component) {
+        <ng-container
+          *ngComponentOutlet="component; inputs: dialog().config.inputs ?? {}; injector: injector()"
+        />
+      } @else if (template(); as template) {
+        <ng-container
+          *ngTemplateOutlet="template; context: { $implicit: dialog().ref }; injector: injector()"
+        />
+      }
+    </div>
+  </div>
+</dialog>

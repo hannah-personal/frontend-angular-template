@@ -1,0 +1,24 @@
+@mixin label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+@mixin messages {
+  .required {
+    color: var(--color-danger);
+    margin-inline-start: var(--space-1);
+  }
+
+  .message {
+    align-items: center;
+    color: var(--color-text-muted);
+    display: flex;
+    font-size: var(--font-size-sm);
+    gap: var(--space-1);
+    margin: 0;
+  }
+
+  .error {
+    color: var(--color-danger);
+  }
+}

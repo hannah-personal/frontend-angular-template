@@ -1,0 +1,83 @@
+<app-demo-panels>
+  <ng-template let-scheme>
+    <div class="sections">
+      <section>
+        <h2>{{ 'pages.designSystem.sections.breadcrumbs' | translate }}</h2>
+        <app-breadcrumbs [items]="breadcrumbs" />
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.card' | translate }}</h2>
+        <app-card>
+          <h3>{{ 'pages.designSystem.layout.cardTitle' | translate }}</h3>
+          <p>{{ 'pages.designSystem.layout.cardBody' | translate }}</p>
+        </app-card>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.accordion' | translate }}</h2>
+        <div class="accordion">
+          @for (heading of accordionHeadings; track heading; let first = $first) {
+            <app-accordion-item
+              [heading]="heading | translate"
+              [name]="accordionName(scheme)"
+              [open]="first"
+            >
+              <p>{{ 'pages.designSystem.layout.accordionBody' | translate }}</p>
+            </app-accordion-item>
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.tabs' | translate }}</h2>
+        <app-tabs class="tabs" [label]="'pages.designSystem.sections.tabs' | translate">
+          @for (heading of accordionHeadings; track heading) {
+            <app-tab [heading]="heading | translate">
+              <p>
+                {{
+                  'pages.designSystem.layout.tabBody' | translate: { tab: (heading | translate) }
+                }}
+              </p>
+            </app-tab>
+          }
+        </app-tabs>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.dialogs' | translate }}</h2>
+        <app-button-group>
+          @for (size of dialogSizes; track size) {
+            <button appButton type="button" (click)="openDialog(size)">
+              {{ dialogSizeLabels[size] | translate }}
+            </button>
+          }
+          <button appButton variant="danger" type="button" (click)="confirmDelete()">
+            {{ 'pages.designSystem.dialogs.confirm' | translate }}
+          </button>
+        </app-button-group>
+      </section>
+
+      <section>
+        <h2>{{ 'pages.designSystem.sections.menu' | translate }}</h2>
+        <app-menu [label]="'pages.designSystem.layout.menu.label' | translate">
+          <button appMenuItem>{{ 'pages.designSystem.layout.menu.edit' | translate }}</button>
+          <button appMenuItem>{{ 'pages.designSystem.layout.menu.duplicate' | translate }}</button>
+          <button appMenuItem>{{ 'pages.designSystem.layout.menu.delete' | translate }}</button>
+        </app-menu>
+      </section>
+    </div>
+  </ng-template>
+</app-demo-panels>
+
+<ng-template #sampleDialog let-ref>
+  <p class="dialog-body">{{ 'pages.designSystem.dialogs.body' | translate }}</p>
+  <app-dialog-actions>
+    <button appButton variant="secondary" type="button" (click)="ref.close()">
+      {{ 'pages.designSystem.dialogs.cancel' | translate }}
+    </button>
+    <button appButton type="button" (click)="ref.close()">
+      {{ 'pages.designSystem.dialogs.save' | translate }}
+    </button>
+  </app-dialog-actions>
+</ng-template>

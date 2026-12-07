@@ -1,0 +1,39 @@
+@mixin demo-page {
+  :host {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  h2 {
+    font-size: var(--font-size-lg);
+    margin: 0 0 var(--space-3);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  code {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

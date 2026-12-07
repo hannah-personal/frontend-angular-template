@@ -7,6 +7,10 @@ import { readStored, writeStored } from '../storage/local-storage';
 export const LANGUAGES = ['en', 'de'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
+export function languageName(language: Language): string {
+  return new Intl.DisplayNames([language], { type: 'language' }).of(language) ?? language;
+}
+
 const DEFAULT_LANGUAGE: Language = 'en';
 const STORAGE_KEY = 'app.language';
 

@@ -1,0 +1,44 @@
+<header class="controls">
+  <app-button-group joined [label]="'pages.designSystem.mode' | translate">
+    @for (mode of modes; track mode) {
+      <button
+        appButton
+        type="button"
+        [variant]="themeService.mode() === mode ? 'primary' : 'secondary'"
+        [attr.aria-pressed]="themeService.mode() === mode"
+        [disabled]="state.split()"
+        (click)="themeService.mode.set(mode)"
+      >
+        {{ modeLabels[mode] | translate }}
+      </button>
+    }
+  </app-button-group>
+
+  <div class="theme">
+    <span aria-hidden="true">{{ 'pages.designSystem.theme' | translate }}</span>
+    <app-select
+      [label]="'pages.designSystem.theme' | translate"
+      [options]="themeOptions"
+      [value]="themeService.theme()"
+      (valueChange)="setTheme($event)"
+    />
+  </div>
+
+  <label>
+    <input
+      type="checkbox"
+      appCheckbox
+      [checked]="state.split()"
+      (change)="state.split.set(!state.split())"
+    />
+    {{ 'pages.designSystem.splitLightDark' | translate }}
+  </label>
+</header>
+
+<nav appTabNav class="section-nav" [attr.aria-label]="'pages.designSystem.nav.label' | translate">
+  @for (page of pages; track page.path) {
+    <a appTabLink [routerLink]="page.path">{{ page.labelKey | translate }}</a>
+  }
+</nav>
+
+<router-outlet />

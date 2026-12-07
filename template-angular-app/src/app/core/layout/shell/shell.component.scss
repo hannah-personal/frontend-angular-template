@@ -38,7 +38,7 @@
   grid-area: sidebar;
 
   @include bp(md) {
-    display: block;
+    display: flex;
   }
 }
 

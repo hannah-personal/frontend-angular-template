@@ -1,3 +1,5 @@
+@use 'typography' as *;
+
 :host {
   align-items: center;
   display: flex;
@@ -16,9 +18,33 @@ app-card {
 }
 
 .title {
-  font-size: var(--font-size-display);
-  font-weight: 700;
-  line-height: 1;
-  margin: 0;
+  @include display-text;
+  // Pulls the first letter's side bearing back so it lines up with the text below.
   margin-inline-start: -0.07em;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.subtitle {
+  font-size: var(--font-size-xl);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.letters {
+  display: flex;
+  justify-content: space-between;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }

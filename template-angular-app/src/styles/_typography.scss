@@ -1,0 +1,21 @@
+// Trims the space a line box leaves above capitals and below the baseline, so large text lines
+// up with what's around it. Browsers without `text-box` get a close negative margin instead.
+@mixin text-trim {
+  @supports (text-box: trim-both cap alphabetic) {
+    text-box: trim-both cap alphabetic;
+  }
+
+  @supports not (text-box: trim-both cap alphabetic) {
+    margin-block: -0.1em;
+  }
+}
+
+// The large page heading, as on the base and 404 pages.
+@mixin display-text {
+  font-size: var(--font-size-display);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+
+  @include text-trim;
+}

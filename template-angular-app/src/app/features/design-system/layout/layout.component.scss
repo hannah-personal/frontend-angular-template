@@ -1,0 +1,29 @@
+@use '../demo' as *;
+
+@include demo-page;
+
+app-card {
+  max-width: 40rem;
+}
+
+h3 {
+  font-size: var(--font-size-md);
+  margin: 0 0 var(--space-2);
+}
+
+p {
+  margin: 0;
+}
+
+.accordion {
+  border-top: 1px solid var(--color-border);
+  max-width: 40rem;
+}
+
+.tabs {
+  max-width: 40rem;
+}
+
+.dialog-body {
+  margin: 0;
+}

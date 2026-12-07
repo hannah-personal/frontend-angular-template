@@ -1,0 +1,231 @@
+<app-demo-panels>
+  <ng-template let-scheme>
+    <div class="sections">
+      <div class="column">
+        <section>
+          <div class="section-header">
+            <h2>{{ 'pages.designSystem.sections.formFields' | translate }}</h2>
+            <label class="toggle show-errors">
+              <input
+                type="checkbox"
+                appCheckbox
+                [checked]="showErrors()"
+                (change)="showErrors.set(!showErrors())"
+              />
+              {{ 'pages.designSystem.formField.showErrors' | translate }}
+            </label>
+          </div>
+          <div class="fields">
+            <app-form-field
+              required
+              [label]="'pages.designSystem.formField.email' | translate"
+              [hint]="'pages.designSystem.formField.emailHint' | translate"
+              [error]="
+                showErrors() ? ('pages.designSystem.formField.emailError' | translate) : undefined
+              "
+            >
+              <input appInput type="email" />
+            </app-form-field>
+
+            <app-form-field
+              [label]="'pages.designSystem.formField.message' | translate"
+              [hint]="'pages.designSystem.formField.messageHint' | translate"
+            >
+              <textarea appTextarea></textarea>
+            </app-form-field>
+
+            <app-form-field [label]="'pages.designSystem.formField.variant' | translate">
+              <app-select [options]="selectOptions" [(value)]="fieldVariant" />
+            </app-form-field>
+
+            <app-form-field
+              required
+              [label]="'pages.designSystem.formField.variants' | translate"
+              [error]="
+                showErrors()
+                  ? ('pages.designSystem.formField.variantsError' | translate)
+                  : undefined
+              "
+            >
+              <app-multi-select [options]="selectOptions" [(value)]="fieldVariants" />
+            </app-form-field>
+
+            <app-form-field [label]="'pages.designSystem.formField.date' | translate">
+              <app-date-picker [(value)]="fieldDate" />
+            </app-form-field>
+
+            <app-form-field
+              [label]="'pages.designSystem.formField.dateRange' | translate"
+              [hint]="'pages.designSystem.formField.dateRangeHint' | translate"
+            >
+              <app-date-range-picker [(value)]="fieldRange" />
+            </app-form-field>
+
+            <app-form-field [label]="'pages.designSystem.formField.time' | translate">
+              <app-time-picker [(value)]="fieldTime" [minuteStep]="15" />
+            </app-form-field>
+
+            <app-form-group
+              required
+              [label]="'pages.designSystem.formField.delivery' | translate"
+              [hint]="'pages.designSystem.formField.deliveryHint' | translate"
+              [error]="
+                showErrors()
+                  ? ('pages.designSystem.formField.deliveryError' | translate)
+                  : undefined
+              "
+            >
+              @for (option of deliveryOptions; track option) {
+                <label class="toggle">
+                  <input
+                    type="radio"
+                    appRadio
+                    [name]="radioName(scheme) + '-delivery'"
+                    [value]="option"
+                  />
+                  {{ option | translate }}
+                </label>
+              }
+            </app-form-group>
+
+            <app-form-field
+              inline
+              required
+              [label]="'pages.designSystem.formField.terms' | translate"
+              [error]="
+                showErrors() ? ('pages.designSystem.formField.termsError' | translate) : undefined
+              "
+            >
+              <input type="checkbox" appCheckbox />
+            </app-form-field>
+
+            <app-form-field
+              inline
+              [label]="'pages.designSystem.formField.notifications' | translate"
+              [hint]="'pages.designSystem.formField.notificationsHint' | translate"
+            >
+              <app-switch />
+            </app-form-field>
+          </div>
+        </section>
+      </div>
+
+      <div class="column">
+        <section>
+          <h2>{{ 'pages.designSystem.sections.inputs' | translate }}</h2>
+          <div class="row">
+            <input
+              appInput
+              type="text"
+              [attr.aria-label]="'pages.designSystem.inputs.text' | translate"
+              [placeholder]="'pages.designSystem.inputs.textPlaceholder' | translate"
+            />
+          </div>
+          <div class="row input-groups">
+            <app-input-group>
+              <span prefix>£</span>
+              <input
+                appInput
+                type="number"
+                inputmode="decimal"
+                [attr.aria-label]="'pages.designSystem.inputs.amount' | translate"
+              />
+            </app-input-group>
+            <app-input-group>
+              <input
+                appInput
+                type="number"
+                [attr.aria-label]="'pages.designSystem.inputs.weight' | translate"
+              />
+              <span suffix>{{ 'pages.designSystem.inputs.unitKg' | translate }}</span>
+            </app-input-group>
+            <app-input-group>
+              <input
+                appInput
+                type="password"
+                autocomplete="current-password"
+                [attr.aria-label]="'pages.designSystem.inputs.password' | translate"
+              />
+            </app-input-group>
+          </div>
+        </section>
+
+        <section>
+          <h2>{{ 'pages.designSystem.sections.textarea' | translate }}</h2>
+          <div class="row">
+            <textarea
+              appTextarea
+              [attr.aria-label]="'pages.designSystem.inputs.textarea' | translate"
+              [placeholder]="'pages.designSystem.inputs.textareaPlaceholder' | translate"
+            ></textarea>
+          </div>
+        </section>
+
+        <section>
+          <h2>{{ 'pages.designSystem.sections.select' | translate }}</h2>
+          <div class="row">
+            <app-select
+              [label]="'pages.designSystem.select.single' | translate"
+              [options]="selectOptions"
+              [(value)]="singleVariant"
+            />
+            <app-multi-select
+              [label]="'pages.designSystem.select.multi' | translate"
+              [options]="selectOptions"
+              [(value)]="selectedVariants"
+            />
+          </div>
+        </section>
+
+        <section>
+          <h2>{{ 'pages.designSystem.sections.dates' | translate }}</h2>
+          <div class="row">
+            <app-date-picker
+              [label]="'pages.designSystem.formField.date' | translate"
+              [(value)]="date"
+            />
+            <app-date-range-picker
+              [label]="'pages.designSystem.formField.dateRange' | translate"
+              [(value)]="range"
+            />
+            <app-time-picker
+              [label]="'pages.designSystem.formField.time' | translate"
+              [(value)]="time"
+            />
+          </div>
+        </section>
+
+        <section>
+          <h2>{{ 'pages.designSystem.sections.toggles' | translate }}</h2>
+          <div class="row toggles-row">
+            <label class="toggle">
+              <input type="checkbox" appCheckbox />
+              {{ 'pages.designSystem.toggles.checkbox' | translate }}
+            </label>
+            <div class="toggle">
+              <app-switch [label]="'pages.designSystem.toggles.switch' | translate" />
+              <span aria-hidden="true">{{ 'pages.designSystem.toggles.switch' | translate }}</span>
+            </div>
+          </div>
+          <fieldset
+            class="radio-group"
+            [attr.aria-label]="'pages.designSystem.toggles.radio' | translate"
+          >
+            @for (option of radioOptions; track option; let first = $first) {
+              <label class="toggle">
+                <input
+                  type="radio"
+                  appRadio
+                  [name]="radioName(scheme)"
+                  [value]="option"
+                  [checked]="first"
+                />
+                {{ option | translate }}
+              </label>
+            }
+          </fieldset>
+        </section>
+      </div>
+    </div>
+  </ng-template>
+</app-demo-panels>

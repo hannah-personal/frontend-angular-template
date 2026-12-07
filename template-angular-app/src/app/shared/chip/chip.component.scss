@@ -1,0 +1,46 @@
+:host {
+  --chip-bg: var(--color-surface);
+  --chip-fg: var(--color-text);
+  --chip-border: var(--color-border);
+  align-items: center;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  color: var(--chip-fg);
+  display: inline-flex;
+  font-size: var(--font-size-sm);
+  gap: var(--space-1);
+  line-height: 1.25;
+  padding: var(--space-1) var(--space-3);
+  white-space: nowrap;
+}
+
+:host([data-variant='primary']) {
+  --chip-bg: var(--color-primary);
+  --chip-fg: var(--color-on-primary);
+  --chip-border: transparent;
+}
+
+:host([data-variant='success']) {
+  --chip-bg: var(--color-success);
+  --chip-fg: var(--color-on-success);
+  --chip-border: transparent;
+}
+
+:host([data-variant='info']) {
+  --chip-bg: var(--color-info);
+  --chip-fg: var(--color-on-info);
+  --chip-border: transparent;
+}
+
+:host([data-variant='warning']) {
+  --chip-bg: var(--color-warning);
+  --chip-fg: var(--color-on-warning);
+  --chip-border: transparent;
+}
+
+:host([data-variant='danger']) {
+  --chip-bg: var(--color-danger);
+  --chip-fg: var(--color-on-danger);
+  --chip-border: transparent;
+}

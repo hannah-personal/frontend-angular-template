@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "item": "Item"
+  },
+  "layout": {
+    "account": {
+      "label": "Account"
+    },
+    "avatar": {
+      "anonymous": "Anonymous"
+    },
+    "banner": {
+      "close": "Dismiss message"
+    },
+    "breadcrumbs": "Breadcrumb",
+    "buildInfo": "v{{version}} · {{commit}} · {{builtAt}}",
+    "calendar": {
+      "nextMonth": "Next month",
+      "previousMonth": "Previous month"
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "message": "This action can't be undone. Please confirm you want to proceed.",
+      "title": "Are you sure?"
+    },
+    "datePicker": {
+      "placeholder": "Select a date",
+      "rangePlaceholder": "Select a date range"
+    },
+    "dialog": {
+      "close": "Close dialog"
+    },
+    "language": "Language",
+    "loading": "Loading",
+    "multiSelect": {
+      "placeholder": "Select…"
+    },
+    "navigation": "Navigation",
+    "password": {
+      "hide": "Hide password",
+      "show": "Show password"
+    },
+    "table": {
+      "columns": "Columns",
+      "empty": "No results",
+      "filter": "Filter rows",
+      "filterPlaceholder": "Search…",
+      "firstPage": "First page",
+      "lastPage": "Last page",
+      "moreActions": "More actions",
+      "moreActionsFor": "More actions for {{row}}",
+      "nextPage": "Next page",
+      "pageSize": "Rows per page",
+      "previousPage": "Previous page",
+      "range": "{{from}}–{{to}} of {{total}}",
+      "rowAction": "{{action}} {{row}}"
+    },
+    "theme": {
+      "mode": "Mode",
+      "modes": {
+        "dark": "Dark",
+        "light": "Light",
+        "system": "System"
+      },
+      "theme": "Theme",
+      "themes": {
+        "default": "Default"
+      }
+    },
+    "timePicker": {
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "placeholder": "Select a time"
+    },
+    "toast": {
+      "close": "Dismiss notification"
+    },
+    "toggleNavigation": "Toggle navigation"
+  },
+  "notifications": {
+    "created": "{{entity}} created",
+    "deleted": "{{entity}} deleted",
+    "deleteFailed": "{{entity}} could not be deleted",
+    "loadFailed": "{{entity}} could not be loaded",
+    "saveFailed": "{{entity}} could not be saved",
+    "updated": "{{entity}} updated"
+  },
+  "pages": {
+    "base": {
+      "heading": "BASE",
+      "subtitle": "Template",
+      "title": "Base"
+    },
+    "designSystem": {
+      "avatars": {
+        "view": "View {{name}}"
+      },
+      "banners": {
+        "danger": "Your session has expired. Please sign in again.",
+        "info": "A new version is available. Refresh to update.",
+        "showAgain": "Show dismissed banner",
+        "success": "Your changes have been saved.",
+        "warning": "You are offline. Changes will sync when you reconnect."
+      },
+      "buttons": {
+        "danger": "Danger",
+        "disabled": "Disabled",
+        "focused": "Focused",
+        "ghost": "Ghost",
+        "info": "Info",
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "success": "Success",
+        "warning": "Warning"
+      },
+      "chips": {
+        "neutral": "Neutral"
+      },
+      "data": {
+        "columns": {
+          "actions": "Actions",
+          "city": "City",
+          "commits": "Commits",
+          "email": "Email",
+          "id": "ID",
+          "joined": "Joined",
+          "name": "Name",
+          "status": "Status",
+          "verified": "Verified",
+          "view": "View"
+        },
+        "delete": "Delete",
+        "label": "Team members",
+        "opened": "You opened {{name}}.",
+        "reactivate": "Reactivate",
+        "status": {
+          "active": "Active",
+          "invited": "Invited",
+          "suspended": "Suspended"
+        },
+        "suspend": "Suspend",
+        "verified": "Verified",
+        "view": "View"
+      },
+      "dialogs": {
+        "body": "Any component or template can go here.",
+        "cancel": "Cancel",
+        "confirm": "Confirm dialog",
+        "save": "Save",
+        "sizes": {
+          "lg": "Large dialog",
+          "md": "Medium dialog",
+          "sm": "Small dialog",
+          "xl": "Extra large dialog"
+        },
+        "title": "Sample dialog"
+      },
+      "formField": {
+        "date": "Date",
+        "dateRange": "Date range",
+        "dateRangeHint": "Pick the first day, then the last.",
+        "delivery": "Delivery",
+        "deliveryError": "Choose a delivery option.",
+        "deliveryHint": "Choose how you would like to receive it.",
+        "deliveryOptions": {
+          "collect": "Collect in store",
+          "express": "Express",
+          "standard": "Standard"
+        },
+        "email": "Email",
+        "emailError": "Enter a valid email address.",
+        "emailHint": "We only use this to contact you.",
+        "message": "Message",
+        "messageHint": "Optional",
+        "notifications": "Email notifications",
+        "notificationsHint": "You can change this later.",
+        "showErrors": "Show errors",
+        "terms": "I accept the terms",
+        "termsError": "Accept the terms to continue.",
+        "time": "Time",
+        "variant": "Variant",
+        "variants": "Variants",
+        "variantsError": "Choose at least one variant."
+      },
+      "inputs": {
+        "amount": "Amount",
+        "password": "Password",
+        "text": "Text input",
+        "textarea": "Textarea",
+        "textareaPlaceholder": "Write a longer message…",
+        "textPlaceholder": "Type here…",
+        "unitKg": "kg",
+        "weight": "Weight"
+      },
+      "layout": {
+        "accordionBody": "Content shown when the section is open.",
+        "cardBody": "Cards group related content on a raised surface.",
+        "cardTitle": "Card title",
+        "menu": {
+          "delete": "Delete",
+          "duplicate": "Duplicate",
+          "edit": "Edit",
+          "label": "Options"
+        },
+        "tabBody": "This is the {{tab}} panel."
+      },
+      "loading": {
+        "save": "Save (2 seconds)"
+      },
+      "mode": "Mode",
+      "nav": {
+        "actions": "Actions",
+        "data": "Data",
+        "feedback": "Feedback",
+        "forms": "Forms",
+        "label": "Design system sections",
+        "layout": "Layout",
+        "tokens": "Tokens"
+      },
+      "pangram": "The quick brown fox",
+      "sections": {
+        "accordion": "Accordion",
+        "avatars": "Avatars",
+        "banners": "Banners",
+        "breadcrumbs": "Breadcrumbs",
+        "buttonGroup": "Button group",
+        "buttons": "Buttons",
+        "card": "Card",
+        "chips": "Chips",
+        "colour": "Colour",
+        "dates": "Date / Time",
+        "dialogs": "Dialogs",
+        "formFields": "Form fields",
+        "inputs": "Input",
+        "loading": "Loading",
+        "menu": "Dropdown menu",
+        "select": "Select / Multi-select",
+        "shape": "Shape",
+        "spacing": "Spacing",
+        "table": "Table",
+        "tabs": "Tabs",
+        "textarea": "Textarea",
+        "toasts": "Toasts",
+        "toggles": "Checkbox / Radio / Switch",
+        "tooltips": "Tooltips",
+        "typography": "Typography"
+      },
+      "select": {
+        "multi": "Multi-select",
+        "single": "Single select"
+      },
+      "splitLightDark": "Split light / dark",
+      "theme": "Theme",
+      "title": "Design system",
+      "toasts": {
+        "error": "Error",
+        "info": "Info",
+        "success": "Success",
+        "warning": "Warning"
+      },
+      "toggles": {
+        "checkbox": "Checkbox",
+        "radio": "Radio",
+        "radioOptions": {
+          "one": "Option one",
+          "three": "Option three",
+          "two": "Option two"
+        },
+        "switch": "Switch"
+      },
+      "tooltips": {
+        "dark": "Dark mode",
+        "info": "More information",
+        "light": "Light mode",
+        "textButton": "Hover or focus me",
+        "textTip": "Tooltips work on any focusable element."
+      }
+    },
+    "notFound": {
+      "message": "Sorry we couldn't find this page. Return back to base?",
+      "returnToBase": "Return to Base",
+      "title": "Page not found"
+    }
+  }
+}

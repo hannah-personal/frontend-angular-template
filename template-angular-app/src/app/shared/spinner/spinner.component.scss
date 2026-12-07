@@ -1,0 +1,47 @@
+// Fades in after a short delay so quick responses never flash a spinner.
+:host {
+  animation:
+    spinner-spin 800ms linear infinite,
+    spinner-appear 150ms ease-out 250ms both;
+  border: 0.15em solid color-mix(in srgb, currentcolor 25%, transparent);
+  border-radius: 50%;
+  border-top-color: currentcolor;
+  display: inline-block;
+  flex: none;
+  height: 1em;
+  position: relative;
+  width: 1em;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation:
+      spinner-pulse 1.5s ease-in-out infinite alternate,
+      spinner-appear 150ms ease-out 250ms both;
+  }
+}
+
+.label {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@keyframes spinner-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes spinner-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes spinner-pulse {
+  from {
+    scale: 0.7;
+  }
+}

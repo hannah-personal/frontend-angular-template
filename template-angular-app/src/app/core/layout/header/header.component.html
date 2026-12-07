@@ -9,12 +9,51 @@
 >
   <app-icon name="menu" />
 </button>
-<span class="title">{{ 'layout.header' | translate }}</span>
-<app-language-switcher />
-<app-switch
-  [label]="'layout.darkMode' | translate"
-  iconOff="sun"
-  iconOn="moon"
-  [checked]="theme.isDark()"
-  (checkedChange)="theme.setDark($event)"
-/>
+
+<app-breadcrumbs class="crumbs crumbs--full" [items]="breadcrumbs()" />
+<app-breadcrumbs class="crumbs crumbs--current" [items]="currentPage()" />
+
+<app-menu
+  class="account"
+  variant="ghost"
+  align="end"
+  [label]="'layout.account.label' | translate"
+  [tooltip]="'layout.account.label' | translate"
+>
+  <!-- No signed-in user yet; pass their name here to show their initials. -->
+  <app-avatar appMenuTrigger />
+
+  <app-menu submenu side="start" [label]="'layout.language' | translate">
+    @for (language of languages; track language.value) {
+      <button
+        appMenuItem
+        radio
+        [checked]="languageService.language() === language.value"
+        (click)="selectLanguage(language.value)"
+      >
+        {{ language.label }}
+      </button>
+    }
+  </app-menu>
+
+  <app-menu submenu side="start" [label]="'layout.theme.mode' | translate">
+    @for (mode of modes; track mode) {
+      <button appMenuItem radio [checked]="themeService.mode() === mode" (click)="selectMode(mode)">
+        {{ modeLabels[mode] | translate }}
+      </button>
+    }
+  </app-menu>
+
+  <app-menu submenu side="start" [label]="'layout.theme.theme' | translate">
+    @for (theme of themes; track theme) {
+      <button
+        appMenuItem
+        radio
+        [checked]="themeService.theme() === theme"
+        (click)="selectTheme(theme)"
+      >
+        {{ themeLabels[theme] | translate }}
+      </button>
+    }
+  </app-menu>
+</app-menu>

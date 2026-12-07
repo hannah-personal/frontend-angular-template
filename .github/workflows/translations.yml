@@ -42,7 +42,7 @@ jobs:
             exit 0
           fi
 
-          if echo "$changed" | grep -qE '^template-angular-app/(src/|public/i18n/|scripts/check-translations\.mjs$)'; then
+          if echo "$changed" | grep -qE '^template-angular-app/(src/|scripts/check-translations\.mjs$)'; then
             echo "relevant=true" >> "$GITHUB_OUTPUT"
           else
             echo "No translation-related changes."

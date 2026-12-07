@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "item": "Eintrag"
+  },
+  "layout": {
+    "account": {
+      "label": "Konto"
+    },
+    "avatar": {
+      "anonymous": "Anonym"
+    },
+    "banner": {
+      "close": "Meldung schließen"
+    },
+    "breadcrumbs": "Brotkrümelnavigation",
+    "buildInfo": "v{{version}} · {{commit}} · {{builtAt}}",
+    "calendar": {
+      "nextMonth": "Nächster Monat",
+      "previousMonth": "Vorheriger Monat"
+    },
+    "confirm": {
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen",
+      "message": "Diese Aktion kann nicht rückgängig gemacht werden. Bitte bestätigen Sie, dass Sie fortfahren möchten.",
+      "title": "Sind Sie sicher?"
+    },
+    "datePicker": {
+      "placeholder": "Datum auswählen",
+      "rangePlaceholder": "Zeitraum auswählen"
+    },
+    "dialog": {
+      "close": "Dialog schließen"
+    },
+    "language": "Sprache",
+    "loading": "Wird geladen",
+    "multiSelect": {
+      "placeholder": "Auswählen…"
+    },
+    "navigation": "Navigation",
+    "password": {
+      "hide": "Passwort verbergen",
+      "show": "Passwort anzeigen"
+    },
+    "table": {
+      "columns": "Spalten",
+      "empty": "Keine Ergebnisse",
+      "filter": "Zeilen filtern",
+      "filterPlaceholder": "Suchen…",
+      "firstPage": "Erste Seite",
+      "lastPage": "Letzte Seite",
+      "moreActions": "Weitere Aktionen",
+      "moreActionsFor": "Weitere Aktionen für {{row}}",
+      "nextPage": "Nächste Seite",
+      "pageSize": "Zeilen pro Seite",
+      "previousPage": "Vorherige Seite",
+      "range": "{{from}}–{{to}} von {{total}}",
+      "rowAction": "{{action}}: {{row}}"
+    },
+    "theme": {
+      "mode": "Modus",
+      "modes": {
+        "dark": "Dunkel",
+        "light": "Hell",
+        "system": "System"
+      },
+      "theme": "Theme",
+      "themes": {
+        "default": "Standard"
+      }
+    },
+    "timePicker": {
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "placeholder": "Uhrzeit auswählen"
+    },
+    "toast": {
+      "close": "Benachrichtigung schließen"
+    },
+    "toggleNavigation": "Navigation umschalten"
+  },
+  "notifications": {
+    "created": "{{entity}} erstellt",
+    "deleted": "{{entity}} gelöscht",
+    "deleteFailed": "{{entity}} konnte nicht gelöscht werden",
+    "loadFailed": "{{entity}} konnte nicht geladen werden",
+    "saveFailed": "{{entity}} konnte nicht gespeichert werden",
+    "updated": "{{entity}} aktualisiert"
+  },
+  "pages": {
+    "base": {
+      "heading": "BASIS",
+      "subtitle": "Vorlage",
+      "title": "Basis"
+    },
+    "designSystem": {
+      "avatars": {
+        "view": "{{name}} ansehen"
+      },
+      "banners": {
+        "danger": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+        "info": "Eine neue Version ist verfügbar. Zum Aktualisieren neu laden.",
+        "showAgain": "Geschlossenes Banner anzeigen",
+        "success": "Ihre Änderungen wurden gespeichert.",
+        "warning": "Sie sind offline. Änderungen werden synchronisiert, sobald Sie wieder verbunden sind."
+      },
+      "buttons": {
+        "danger": "Gefahr",
+        "disabled": "Deaktiviert",
+        "focused": "Fokussiert",
+        "ghost": "Transparent",
+        "info": "Info",
+        "primary": "Primär",
+        "secondary": "Sekundär",
+        "success": "Erfolg",
+        "warning": "Warnung"
+      },
+      "chips": {
+        "neutral": "Neutral"
+      },
+      "data": {
+        "columns": {
+          "actions": "Aktionen",
+          "city": "Stadt",
+          "commits": "Commits",
+          "email": "E-Mail",
+          "id": "ID",
+          "joined": "Beigetreten",
+          "name": "Name",
+          "status": "Status",
+          "verified": "Verifiziert",
+          "view": "Ansehen"
+        },
+        "delete": "Löschen",
+        "label": "Teammitglieder",
+        "opened": "Sie haben {{name}} geöffnet.",
+        "reactivate": "Reaktivieren",
+        "status": {
+          "active": "Aktiv",
+          "invited": "Eingeladen",
+          "suspended": "Gesperrt"
+        },
+        "suspend": "Sperren",
+        "verified": "Verifiziert",
+        "view": "Ansehen"
+      },
+      "dialogs": {
+        "body": "Hier kann jede Komponente oder Vorlage stehen.",
+        "cancel": "Abbrechen",
+        "confirm": "Bestätigungsdialog",
+        "save": "Speichern",
+        "sizes": {
+          "lg": "Großer Dialog",
+          "md": "Mittlerer Dialog",
+          "sm": "Kleiner Dialog",
+          "xl": "Sehr großer Dialog"
+        },
+        "title": "Beispieldialog"
+      },
+      "formField": {
+        "date": "Datum",
+        "dateRange": "Zeitraum",
+        "dateRangeHint": "Wählen Sie den ersten, dann den letzten Tag.",
+        "delivery": "Lieferung",
+        "deliveryError": "Wählen Sie eine Lieferoption.",
+        "deliveryHint": "Wählen Sie, wie Sie es erhalten möchten.",
+        "deliveryOptions": {
+          "collect": "Im Geschäft abholen",
+          "express": "Express",
+          "standard": "Standard"
+        },
+        "email": "E-Mail",
+        "emailError": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "emailHint": "Wir verwenden sie nur, um Sie zu kontaktieren.",
+        "message": "Nachricht",
+        "messageHint": "Optional",
+        "notifications": "E-Mail-Benachrichtigungen",
+        "notificationsHint": "Sie können dies später ändern.",
+        "showErrors": "Fehler anzeigen",
+        "terms": "Ich akzeptiere die Bedingungen",
+        "termsError": "Akzeptieren Sie die Bedingungen, um fortzufahren.",
+        "time": "Uhrzeit",
+        "variant": "Variante",
+        "variants": "Varianten",
+        "variantsError": "Wählen Sie mindestens eine Variante."
+      },
+      "inputs": {
+        "amount": "Betrag",
+        "password": "Passwort",
+        "text": "Texteingabe",
+        "textarea": "Textbereich",
+        "textareaPlaceholder": "Längere Nachricht schreiben…",
+        "textPlaceholder": "Hier eingeben…",
+        "unitKg": "kg",
+        "weight": "Gewicht"
+      },
+      "layout": {
+        "accordionBody": "Inhalt, der angezeigt wird, wenn der Abschnitt geöffnet ist.",
+        "cardBody": "Karten fassen zusammengehörige Inhalte auf einer erhöhten Fläche zusammen.",
+        "cardTitle": "Kartentitel",
+        "menu": {
+          "delete": "Löschen",
+          "duplicate": "Duplizieren",
+          "edit": "Bearbeiten",
+          "label": "Optionen"
+        },
+        "tabBody": "Das ist der Bereich „{{tab}}“."
+      },
+      "loading": {
+        "save": "Speichern (2 Sekunden)"
+      },
+      "mode": "Modus",
+      "nav": {
+        "actions": "Aktionen",
+        "data": "Daten",
+        "feedback": "Rückmeldung",
+        "forms": "Formulare",
+        "label": "Bereiche des Designsystems",
+        "layout": "Layout",
+        "tokens": "Tokens"
+      },
+      "pangram": "Zwölf große Boxkämpfer",
+      "sections": {
+        "accordion": "Akkordeon",
+        "avatars": "Avatare",
+        "banners": "Banner",
+        "breadcrumbs": "Brotkrümel",
+        "buttonGroup": "Schaltflächengruppe",
+        "buttons": "Schaltflächen",
+        "card": "Karte",
+        "chips": "Chips",
+        "colour": "Farbe",
+        "dates": "Datum / Uhrzeit",
+        "dialogs": "Dialoge",
+        "formFields": "Formularfelder",
+        "inputs": "Eingabe",
+        "loading": "Laden",
+        "menu": "Dropdown-Menü",
+        "select": "Auswahl / Mehrfachauswahl",
+        "shape": "Form",
+        "spacing": "Abstände",
+        "table": "Tabelle",
+        "tabs": "Tabs",
+        "textarea": "Textbereich",
+        "toasts": "Toasts",
+        "toggles": "Kontrollkästchen / Optionsfeld / Schalter",
+        "tooltips": "Tooltips",
+        "typography": "Typografie"
+      },
+      "select": {
+        "multi": "Mehrfachauswahl",
+        "single": "Einfachauswahl"
+      },
+      "splitLightDark": "Hell / Dunkel geteilt",
+      "theme": "Design",
+      "title": "Designsystem",
+      "toasts": {
+        "error": "Fehler",
+        "info": "Info",
+        "success": "Erfolg",
+        "warning": "Warnung"
+      },
+      "toggles": {
+        "checkbox": "Kontrollkästchen",
+        "radio": "Optionsfeld",
+        "radioOptions": {
+          "one": "Option eins",
+          "three": "Option drei",
+          "two": "Option zwei"
+        },
+        "switch": "Schalter"
+      },
+      "tooltips": {
+        "dark": "Dunkler Modus",
+        "info": "Weitere Informationen",
+        "light": "Heller Modus",
+        "textButton": "Hover oder Fokus",
+        "textTip": "Tooltips funktionieren auf jedem fokussierbaren Element."
+      }
+    },
+    "notFound": {
+      "message": "Diese Seite wurde leider nicht gefunden. Zurück zur Basis?",
+      "returnToBase": "Zurück zur Basis",
+      "title": "Seite nicht gefunden"
+    }
+  }
+}

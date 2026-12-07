@@ -1,0 +1,22 @@
+@for (toast of notifications.toasts(); track toast.id) {
+  <div
+    class="toast"
+    [attr.data-type]="toast.type"
+    [attr.role]="toast.type === 'error' ? 'alert' : null"
+  >
+    <app-icon [name]="icons[toast.type]" />
+    <p class="message">
+      {{ toast.messageKey | translate: { entity: (toast.entityKey | translate) } }}
+    </p>
+    <button
+      appButton
+      variant="ghost"
+      type="button"
+      class="close"
+      [attr.aria-label]="'layout.toast.close' | translate"
+      (click)="notifications.dismiss(toast.id)"
+    >
+      <app-icon name="x" />
+    </button>
+  </div>
+}

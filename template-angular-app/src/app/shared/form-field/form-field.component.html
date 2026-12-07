@@ -1,0 +1,16 @@
+<label class="label" [id]="labelId" [for]="controlId">
+  {{ label() }}
+  @if (required()) {
+    <span class="required" aria-hidden="true">*</span>
+  }
+</label>
+@if (hint(); as hint) {
+  <p class="message hint" [id]="hintId">{{ hint }}</p>
+}
+<ng-content />
+@if (error(); as error) {
+  <p class="message error" [id]="errorId">
+    <app-icon name="circle-x" />
+    {{ error }}
+  </p>
+}

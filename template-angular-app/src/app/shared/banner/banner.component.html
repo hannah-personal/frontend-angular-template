@@ -1,0 +1,14 @@
+<app-icon class="icon" [name]="icon()" />
+<div class="content"><ng-content /></div>
+@if (dismissible()) {
+  <button
+    appButton
+    variant="ghost"
+    type="button"
+    class="close"
+    [attr.aria-label]="'layout.banner.close' | translate"
+    (click)="dismissed.emit()"
+  >
+    <app-icon name="x" />
+  </button>
+}

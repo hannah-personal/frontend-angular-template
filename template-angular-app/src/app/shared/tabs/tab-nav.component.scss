@@ -1,0 +1,5 @@
+@use 'tab' as *;
+
+:host {
+  @include tab-list;
+}

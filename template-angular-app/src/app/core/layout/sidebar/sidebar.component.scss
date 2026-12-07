@@ -1,8 +1,117 @@
 :host {
   background-color: var(--color-surface);
   border-right: 1px solid var(--color-border);
-  display: block;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  padding: var(--space-2);
   white-space: nowrap;
+}
+
+.brand {
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  display: flex;
+  flex: none;
+  height: calc(var(--control-height) + var(--space-2));
+  padding: 0 var(--space-4);
+  text-decoration: none;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.children {
+  margin-top: var(--space-1);
+}
+
+.item {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  text-align: start;
+  text-decoration: none;
+  width: 100%;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  &.active {
+    background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}
+
+.icon {
+  font-size: var(--font-size-lg);
+}
+
+.child {
+  padding-inline-start: calc(var(--space-3) * 2 + var(--font-size-lg));
+}
+
+.text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  transition: rotate 150ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+[aria-expanded='true'] .chevron {
+  rotate: 180deg;
+}
+
+:host(.collapsed) {
+  .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    justify-content: center;
+  }
+
+  .item {
+    justify-content: center;
+    padding: 0;
+    width: var(--control-height);
+  }
+
+  .text {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
 }

@@ -1,0 +1,20 @@
+<select
+  #select
+  [attr.aria-label]="field ? null : label()"
+  [disabled]="disabled()"
+  (change)="onChange($any($event.target).value)"
+>
+  @if (placeholder(); as placeholder) {
+    <option value="" disabled [selected]="value() === null">{{ placeholder }}</option>
+  }
+  @for (option of options(); track $index) {
+    <option [value]="$index" [selected]="option.value === value()">
+      @if (labelKey(option); as key) {
+        {{ key | translate }}
+      } @else {
+        {{ text(option) }}
+      }
+    </option>
+  }
+</select>
+<app-icon class="chevron" name="chevron-down" />

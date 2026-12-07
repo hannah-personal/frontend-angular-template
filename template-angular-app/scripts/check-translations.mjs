@@ -2,7 +2,7 @@ import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const SOURCE_LANG = 'en';
-const I18N_DIR = 'public/i18n';
+const I18N_DIR = 'src/i18n';
 const SRC_DIR = 'src';
 const KEY = String.raw`([\w.-]+)`;
 
