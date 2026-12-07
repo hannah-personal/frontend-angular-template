@@ -4,6 +4,7 @@ import {
   computed,
   DestroyRef,
   DOCUMENT,
+  effect,
   ElementRef,
   inject,
   signal,
@@ -14,9 +15,13 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 
+import { readStored, writeStored } from '../../storage/local-storage';
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
 import { SidebarComponent } from '../sidebar/sidebar.component';
+
+const SIDEBAR_STORAGE_KEY = 'app.sidebarStyle';
+const SIDEBAR_STYLES = ['collapsed', 'expanded'] as const;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,13 +36,17 @@ export class ShellComponent {
   private readonly desktopQuery = matchBreakpoint('md');
 
   protected readonly isDesktop = signal(this.desktopQuery?.matches ?? true);
-  protected readonly collapsed = signal(false);
+  protected readonly collapsed = signal(
+    readStored(SIDEBAR_STORAGE_KEY, SIDEBAR_STYLES) === 'collapsed',
+  );
   protected readonly drawerOpen = signal(false);
   protected readonly menuExpanded = computed(() =>
     this.isDesktop() ? !this.collapsed() : this.drawerOpen(),
   );
 
   constructor() {
+    effect(() => writeStored(SIDEBAR_STORAGE_KEY, this.collapsed() ? 'collapsed' : undefined));
+
     inject(Router)
       .events.pipe(
         filter((event) => event instanceof NavigationEnd),
