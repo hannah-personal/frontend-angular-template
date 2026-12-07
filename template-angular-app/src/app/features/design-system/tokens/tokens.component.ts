@@ -5,7 +5,7 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'app-style-demo-tokens',
+  selector: 'app-design-system-tokens',
   imports: [DemoPanelsComponent, TranslatePipe],
   styleUrl: 'tokens.component.scss',
   templateUrl: 'tokens.component.html',

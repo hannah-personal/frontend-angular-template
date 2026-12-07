@@ -1,6 +1,6 @@
 # Tables
 
-`<app-table>` shows a list of objects as a native `<table>`. Sorting, searching and paging all happen in the browser on the rows you pass, so it suits lists that load in one go. There's a working example at `/styledemo/data`.
+`<app-table>` shows a list of objects as a native `<table>`. Sorting, searching and paging all happen in the browser on the rows you pass, so it suits lists that load in one go. There's a working example at `/design-system/data`.
 
 ## Showing data
 

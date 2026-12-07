@@ -8,6 +8,16 @@ export type Theme = (typeof THEMES)[number];
 export const MODES = ['system', 'light', 'dark'] as const;
 export type Mode = (typeof MODES)[number];
 
+export const THEME_LABELS: Record<Theme, string> = {
+  default: 'layout.theme.themes.default',
+};
+
+export const MODE_LABELS: Record<Mode, string> = {
+  system: 'layout.theme.modes.system',
+  light: 'layout.theme.modes.light',
+  dark: 'layout.theme.modes.dark',
+};
+
 const STORAGE_KEY = { theme: 'app.theme', mode: 'app.mode' } as const;
 
 @Injectable({ providedIn: 'root' })

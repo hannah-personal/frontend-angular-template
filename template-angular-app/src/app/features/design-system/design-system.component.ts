@@ -2,17 +2,24 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { Mode, MODES, Theme, THEMES, ThemeService } from '../../core/themes/theme.service';
+import {
+  MODE_LABELS,
+  MODES,
+  Theme,
+  THEME_LABELS,
+  THEMES,
+  ThemeService,
+} from '../../core/themes/theme.service';
 import { ButtonComponent } from '../../shared/button/button.component';
 import { ButtonGroupComponent } from '../../shared/button-group/button-group.component';
 import { CheckboxComponent } from '../../shared/checkbox/checkbox.component';
 import { SelectComponent, SelectOption } from '../../shared/select/select.component';
 import { TabLinkComponent, TabNavComponent } from '../../shared/tabs/tab-nav.component';
-import { StyleDemoState } from './style-demo-state';
+import { DesignSystemState } from './design-system-state';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'app-style-demo',
+  selector: 'app-design-system',
   imports: [
     RouterLink,
     RouterOutlet,
@@ -24,35 +31,28 @@ import { StyleDemoState } from './style-demo-state';
     TabLinkComponent,
     TabNavComponent,
   ],
-  providers: [StyleDemoState],
-  styleUrl: 'style-demo.component.scss',
-  templateUrl: 'style-demo.component.html',
+  providers: [DesignSystemState],
+  styleUrl: 'design-system.component.scss',
+  templateUrl: 'design-system.component.html',
 })
-export class StyleDemoComponent {
+export class DesignSystemComponent {
   protected readonly themeService = inject(ThemeService);
-  protected readonly state = inject(StyleDemoState);
+  protected readonly state = inject(DesignSystemState);
   protected readonly modes = MODES;
   protected readonly themes = THEMES;
-  protected readonly modeLabels: Record<Mode, string> = {
-    system: 'pages.styleDemo.modes.system',
-    light: 'pages.styleDemo.modes.light',
-    dark: 'pages.styleDemo.modes.dark',
-  };
-  protected readonly themeLabels: Record<Theme, string> = {
-    default: 'pages.styleDemo.themes.default',
-  };
+  protected readonly modeLabels = MODE_LABELS;
   protected readonly pages = [
-    { path: 'tokens', labelKey: 'pages.styleDemo.nav.tokens' },
-    { path: 'layout', labelKey: 'pages.styleDemo.nav.layout' },
-    { path: 'actions', labelKey: 'pages.styleDemo.nav.actions' },
-    { path: 'forms', labelKey: 'pages.styleDemo.nav.forms' },
-    { path: 'feedback', labelKey: 'pages.styleDemo.nav.feedback' },
-    { path: 'data', labelKey: 'pages.styleDemo.nav.data' },
+    { path: 'tokens', labelKey: 'pages.designSystem.nav.tokens' },
+    { path: 'layout', labelKey: 'pages.designSystem.nav.layout' },
+    { path: 'actions', labelKey: 'pages.designSystem.nav.actions' },
+    { path: 'forms', labelKey: 'pages.designSystem.nav.forms' },
+    { path: 'feedback', labelKey: 'pages.designSystem.nav.feedback' },
+    { path: 'data', labelKey: 'pages.designSystem.nav.data' },
   ];
 
   protected readonly themeOptions: SelectOption<Theme>[] = THEMES.map((theme) => ({
     value: theme,
-    labelKey: this.themeLabels[theme],
+    labelKey: THEME_LABELS[theme],
   }));
 
   protected setTheme(theme: Theme | null): void {

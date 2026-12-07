@@ -1,3 +1,74 @@
-@if (!collapsed()) {
-  <span>{{ 'layout.sidebar' | translate }}</span>
-}
+<a class="brand" routerLink="/" [attr.aria-label]="appName">
+  <app-logo [compact]="collapsed()" />
+</a>
+
+<nav class="nav" [attr.aria-label]="'layout.navigation' | translate">
+  <ul class="list">
+    @for (item of items; track item.labelKey; let index = $index) {
+      @let label = item.labelKey | translate;
+      <li>
+        @if (item.children; as children) {
+          @if (collapsed()) {
+            <app-menu
+              side="end"
+              [variant]="holdsCurrentPage(item) ? 'secondary' : 'ghost'"
+              [icon]="item.icon"
+              [label]="label"
+              [tooltip]="label"
+            >
+              @for (child of children; track child.link) {
+                <a
+                  appMenuItem
+                  [routerLink]="child.link"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                >
+                  {{ child.labelKey | translate }}
+                </a>
+              }
+            </app-menu>
+          } @else {
+            <button
+              type="button"
+              class="item"
+              [attr.aria-expanded]="isOpen(item)"
+              [attr.aria-controls]="'nav-group-' + index"
+              (click)="toggle(item)"
+            >
+              <app-icon class="icon" [name]="item.icon" />
+              <span class="text">{{ label }}</span>
+              <app-icon class="chevron" name="chevron-down" />
+            </button>
+            @if (isOpen(item)) {
+              <ul class="list children" [id]="'nav-group-' + index">
+                @for (child of children; track child.link) {
+                  <li>
+                    <a
+                      class="item child"
+                      [routerLink]="child.link"
+                      routerLinkActive="active"
+                      ariaCurrentWhenActive="page"
+                    >
+                      <span class="text">{{ child.labelKey | translate }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          }
+        } @else if (item.link) {
+          <a
+            class="item"
+            [routerLink]="item.link"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [appTooltip]="collapsed() ? label : ''"
+          >
+            <app-icon class="icon" [name]="item.icon" />
+            <span class="text">{{ label }}</span>
+          </a>
+        }
+      </li>
+    }
+  </ul>
+</nav>

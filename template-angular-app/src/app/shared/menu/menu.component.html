@@ -1,21 +1,42 @@
-<button
-  #trigger
-  appButton
-  type="button"
-  aria-haspopup="menu"
-  [class.icon-only]="!!icon()"
-  [variant]="variant()"
-  [attr.aria-expanded]="open()"
-  [attr.aria-label]="icon() ? label() : null"
-  [attr.popovertarget]="id"
->
-  @if (icon(); as icon) {
-    <app-icon [name]="icon" />
-  } @else {
-    {{ label() }}
-    <app-icon name="chevron-down" />
-  }
-</button>
+@if (submenu()) {
+  <button
+    #trigger
+    type="button"
+    class="submenu-trigger"
+    role="menuitem"
+    tabindex="-1"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="open()"
+    [attr.popovertarget]="id"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    <span class="submenu-label">{{ label() }}</span>
+    <app-icon name="chevron-right" />
+  </button>
+} @else {
+  <button
+    #trigger
+    appButton
+    type="button"
+    aria-haspopup="menu"
+    [class.icon-only]="!!icon()"
+    [class.custom-trigger]="!!customTrigger()"
+    [variant]="variant()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="icon() || customTrigger() ? label() : null"
+    [attr.popovertarget]="id"
+    [appTooltip]="tooltip() ?? ''"
+  >
+    @if (customTrigger()) {
+      <ng-content select="[appMenuTrigger]" />
+    } @else if (icon(); as icon) {
+      <app-icon [name]="icon" />
+    } @else {
+      {{ label() }}
+      <app-icon name="chevron-down" />
+    }
+  </button>
+}
 
 <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
 <div

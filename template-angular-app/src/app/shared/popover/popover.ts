@@ -1,7 +1,7 @@
 const OFFSET = 4;
 
 export interface PlacementOptions {
-  side?: 'below' | 'above';
+  side?: 'below' | 'above' | 'start' | 'end';
   align?: 'start' | 'center' | 'end';
   matchWidth?: boolean;
 }
@@ -13,6 +13,21 @@ export function placePopover(
 ): void {
   const rect = trigger.getBoundingClientRect();
   if (matchWidth) panel.style.minWidth = `${rect.width}px`;
+  panel.style.right = '';
+
+  if (side === 'start' || side === 'end') {
+    const flyoutTop = Math.min(rect.top, window.innerHeight - panel.offsetHeight - OFFSET);
+    panel.style.top = `${Math.max(OFFSET, flyoutTop)}px`;
+    if (side === 'start') {
+      panel.style.left = 'auto';
+      panel.style.right = `${document.documentElement.clientWidth - rect.left + OFFSET}px`;
+      return;
+    }
+    const roomOnRight = rect.right + OFFSET + panel.offsetWidth <= window.innerWidth - OFFSET;
+    const flyoutLeft = roomOnRight ? rect.right + OFFSET : rect.left - OFFSET - panel.offsetWidth;
+    panel.style.left = `${Math.max(OFFSET, flyoutLeft)}px`;
+    return;
+  }
 
   const height = panel.offsetHeight + OFFSET;
   const spaceBelow = window.innerHeight - rect.bottom;

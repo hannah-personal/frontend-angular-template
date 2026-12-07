@@ -3,6 +3,9 @@
     "item": "Item"
   },
   "layout": {
+    "account": {
+      "label": "Account"
+    },
     "avatar": {
       "anonymous": "Anonymous"
     },
@@ -10,6 +13,7 @@
       "close": "Dismiss message"
     },
     "breadcrumbs": "Breadcrumb",
+    "buildInfo": "v{{version}} · {{commit}} · {{builtAt}}",
     "calendar": {
       "nextMonth": "Next month",
       "previousMonth": "Previous month"
@@ -20,7 +24,6 @@
       "message": "This action can't be undone. Please confirm you want to proceed.",
       "title": "Are you sure?"
     },
-    "darkMode": "Dark mode",
     "datePicker": {
       "placeholder": "Select a date",
       "rangePlaceholder": "Select a date range"
@@ -28,8 +31,6 @@
     "dialog": {
       "close": "Close dialog"
     },
-    "footer": "Footer Text",
-    "header": "Header Text",
     "language": "Language",
     "loading": "Loading",
     "multiSelect": {
@@ -40,7 +41,6 @@
       "hide": "Hide password",
       "show": "Show password"
     },
-    "sidebar": "Sidebar Text",
     "table": {
       "columns": "Columns",
       "empty": "No results",
@@ -56,6 +56,18 @@
       "range": "{{from}}–{{to}} of {{total}}",
       "rowAction": "{{action}} {{row}}"
     },
+    "theme": {
+      "mode": "Mode",
+      "modes": {
+        "dark": "Dark",
+        "light": "Light",
+        "system": "System"
+      },
+      "theme": "Theme",
+      "themes": {
+        "default": "Default"
+      }
+    },
     "timePicker": {
       "hours": "Hours",
       "minutes": "Minutes",
@@ -68,8 +80,8 @@
   },
   "notifications": {
     "created": "{{entity}} created",
-    "deleteFailed": "{{entity}} could not be deleted",
     "deleted": "{{entity}} deleted",
+    "deleteFailed": "{{entity}} could not be deleted",
     "loadFailed": "{{entity}} could not be loaded",
     "saveFailed": "{{entity}} could not be saved",
     "updated": "{{entity}} updated"
@@ -77,20 +89,13 @@
   "pages": {
     "base": {
       "heading": "BASE",
-      "see404": "See 404",
-      "seeStyles": "See Styles",
+      "subtitle": "Template",
       "title": "Base"
     },
-    "notFound": {
-      "message": "Sorry we couldn't find this page. Return back to base?",
-      "returnToBase": "Return to Base",
-      "title": "Page not found"
-    },
-    "styleDemo": {
+    "designSystem": {
       "avatars": {
         "view": "View {{name}}"
       },
-      "backToBase": "Back to Base",
       "banners": {
         "danger": "Your session has expired. Please sign in again.",
         "info": "A new version is available. Refresh to update.",
@@ -182,9 +187,9 @@
         "amount": "Amount",
         "password": "Password",
         "text": "Text input",
-        "textPlaceholder": "Type here…",
         "textarea": "Textarea",
         "textareaPlaceholder": "Write a longer message…",
+        "textPlaceholder": "Type here…",
         "unitKg": "kg",
         "weight": "Weight"
       },
@@ -204,17 +209,12 @@
         "save": "Save (2 seconds)"
       },
       "mode": "Mode",
-      "modes": {
-        "dark": "Dark",
-        "light": "Light",
-        "system": "System"
-      },
       "nav": {
         "actions": "Actions",
         "data": "Data",
         "feedback": "Feedback",
         "forms": "Forms",
-        "label": "Style demo sections",
+        "label": "Design system sections",
         "layout": "Layout",
         "tokens": "Tokens"
       },
@@ -252,10 +252,7 @@
       },
       "splitLightDark": "Split light / dark",
       "theme": "Theme",
-      "themes": {
-        "default": "Default"
-      },
-      "title": "Styles",
+      "title": "Design system",
       "toasts": {
         "error": "Error",
         "info": "Info",
@@ -279,6 +276,11 @@
         "textButton": "Hover or focus me",
         "textTip": "Tooltips work on any focusable element."
       }
+    },
+    "notFound": {
+      "message": "Sorry we couldn't find this page. Return back to base?",
+      "returnToBase": "Return to Base",
+      "title": "Page not found"
     }
   }
 }

@@ -62,16 +62,16 @@ const MEMBERS: Member[] = [
 ];
 
 const STATUS_CHIPS: Record<MemberStatus, TableChip> = {
-  active: { labelKey: 'pages.styleDemo.data.status.active', variant: 'success' },
-  invited: { labelKey: 'pages.styleDemo.data.status.invited', variant: 'info' },
-  suspended: { labelKey: 'pages.styleDemo.data.status.suspended', variant: 'warning' },
+  active: { labelKey: 'pages.designSystem.data.status.active', variant: 'success' },
+  invited: { labelKey: 'pages.designSystem.data.status.invited', variant: 'info' },
+  suspended: { labelKey: 'pages.designSystem.data.status.suspended', variant: 'warning' },
 };
 
 const LOAD_DELAY = 1000;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'app-style-demo-data',
+  selector: 'app-design-system-data',
   imports: [
     BannerComponent,
     DemoPanelsComponent,
@@ -99,48 +99,53 @@ export class DataComponent {
 
   protected readonly trackMember = (member: Member) => member.id;
   protected readonly memberName = (member: Member) => member.name;
-  protected readonly memberLink = (member: Member) => `/styledemo/data?member=${member.id}`;
+  protected readonly memberLink = (member: Member) => `/design-system/data?member=${member.id}`;
   protected readonly columns: TableColumn<Member>[] = [
-    { key: 'id', headerKey: 'pages.styleDemo.data.columns.id', hidden: true },
+    { key: 'id', headerKey: 'pages.designSystem.data.columns.id', hidden: true },
     {
       key: 'name',
       type: 'avatar',
-      headerKey: 'pages.styleDemo.data.columns.name',
+      headerKey: 'pages.designSystem.data.columns.name',
       sortable: true,
       width: '14rem',
     },
-    { key: 'email', headerKey: 'pages.styleDemo.data.columns.email' },
-    { key: 'city', headerKey: 'pages.styleDemo.data.columns.city', sortable: true, width: '8rem' },
+    { key: 'email', headerKey: 'pages.designSystem.data.columns.email' },
+    {
+      key: 'city',
+      headerKey: 'pages.designSystem.data.columns.city',
+      sortable: true,
+      width: '8rem',
+    },
     {
       key: 'status',
       type: 'chip',
-      headerKey: 'pages.styleDemo.data.columns.status',
+      headerKey: 'pages.designSystem.data.columns.status',
       sortable: true,
       chip: (member) => STATUS_CHIPS[member.status],
     },
     {
       key: 'joined',
       type: 'date',
-      headerKey: 'pages.styleDemo.data.columns.joined',
+      headerKey: 'pages.designSystem.data.columns.joined',
       sortable: true,
     },
     {
       key: 'commits',
       type: 'number',
-      headerKey: 'pages.styleDemo.data.columns.commits',
+      headerKey: 'pages.designSystem.data.columns.commits',
       sortable: true,
     },
     {
       key: 'verified',
       type: 'icon',
-      headerKey: 'pages.styleDemo.data.columns.verified',
+      headerKey: 'pages.designSystem.data.columns.verified',
       align: 'center',
       sortable: true,
       icon: (member) =>
         member.verified
           ? {
               name: 'check',
-              labelKey: 'pages.styleDemo.data.verified',
+              labelKey: 'pages.designSystem.data.verified',
               variant: 'success',
               filled: true,
             }
@@ -149,29 +154,29 @@ export class DataComponent {
     {
       key: 'view',
       type: 'actions',
-      headerKey: 'pages.styleDemo.data.columns.view',
+      headerKey: 'pages.designSystem.data.columns.view',
       align: 'center',
-      actions: [{ id: 'view', labelKey: 'pages.styleDemo.data.view', icon: 'eye' }],
+      actions: [{ id: 'view', labelKey: 'pages.designSystem.data.view', icon: 'eye' }],
     },
     {
       key: 'actions',
       type: 'menu',
-      headerKey: 'pages.styleDemo.data.columns.actions',
+      headerKey: 'pages.designSystem.data.columns.actions',
       align: 'end',
       actions: [
         {
           id: 'suspend',
-          labelKey: 'pages.styleDemo.data.suspend',
+          labelKey: 'pages.designSystem.data.suspend',
           icon: 'ban',
           hidden: (member) => member.status === 'suspended',
         },
         {
           id: 'reactivate',
-          labelKey: 'pages.styleDemo.data.reactivate',
+          labelKey: 'pages.designSystem.data.reactivate',
           icon: 'rotate-ccw',
           hidden: (member) => member.status !== 'suspended',
         },
-        { id: 'delete', labelKey: 'pages.styleDemo.data.delete', icon: 'trash' },
+        { id: 'delete', labelKey: 'pages.designSystem.data.delete', icon: 'trash' },
       ],
     },
   ];

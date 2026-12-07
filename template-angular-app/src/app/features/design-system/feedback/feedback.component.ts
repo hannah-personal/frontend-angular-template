@@ -10,7 +10,7 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'app-style-demo-feedback',
+  selector: 'app-design-system-feedback',
   imports: [
     BannerComponent,
     ButtonComponent,

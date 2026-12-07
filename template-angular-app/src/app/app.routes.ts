@@ -14,10 +14,12 @@ export const routes: Routes = [
         title: 'pages.base.title',
       },
       {
-        path: 'styledemo',
+        path: 'design-system',
         loadChildren: () =>
-          import('./features/style-demo/style-demo.routes').then((m) => m.STYLE_DEMO_ROUTES),
-        title: 'pages.styleDemo.title',
+          import('./features/design-system/design-system.routes').then(
+            (m) => m.DESIGN_SYSTEM_ROUTES,
+          ),
+        title: 'pages.designSystem.title',
       },
     ],
   },

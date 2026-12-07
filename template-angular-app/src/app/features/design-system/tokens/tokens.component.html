@@ -3,7 +3,7 @@
     <div class="sections">
       <div class="column">
         <section>
-          <h2>{{ 'pages.styleDemo.sections.colour' | translate }}</h2>
+          <h2>{{ 'pages.designSystem.sections.colour' | translate }}</h2>
           <ul class="swatches">
             @for (token of colors; track token) {
               <li class="swatch">
@@ -15,7 +15,7 @@
         </section>
 
         <section>
-          <h2>{{ 'pages.styleDemo.sections.spacing' | translate }}</h2>
+          <h2>{{ 'pages.designSystem.sections.spacing' | translate }}</h2>
           <ul>
             @for (token of spaces; track token) {
               <li class="row">
@@ -29,7 +29,7 @@
 
       <div class="column">
         <section>
-          <h2>{{ 'pages.styleDemo.sections.shape' | translate }}</h2>
+          <h2>{{ 'pages.designSystem.sections.shape' | translate }}</h2>
           <div class="row">
             <span class="box radius"></span><code>{{ radiusToken }}</code>
             <span class="box shadow"></span><code>{{ shadowToken }}</code>
@@ -38,7 +38,7 @@
         </section>
 
         <section>
-          <h2>{{ 'pages.styleDemo.sections.typography' | translate }}</h2>
+          <h2>{{ 'pages.designSystem.sections.typography' | translate }}</h2>
           <ul>
             @for (size of fontSizes; track size.token) {
               <li class="type-row">
@@ -47,7 +47,7 @@
                   [class.sample--display]="size.display"
                   [style.font-size]="cssVar(size.token)"
                   >{{
-                    size.display ? displaySample : ('pages.styleDemo.pangram' | translate)
+                    size.display ? displaySample : ('pages.designSystem.pangram' | translate)
                   }}</span
                 >
                 <code>{{ size.token }}</code>

@@ -12,7 +12,7 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'app-style-demo-actions',
+  selector: 'app-design-system-actions',
   imports: [
     AvatarComponent,
     ButtonComponent,
@@ -28,14 +28,14 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 })
 export class ActionsComponent {
   protected readonly groupOptions = [
-    'pages.styleDemo.toggles.radioOptions.one',
-    'pages.styleDemo.toggles.radioOptions.two',
-    'pages.styleDemo.toggles.radioOptions.three',
+    'pages.designSystem.toggles.radioOptions.one',
+    'pages.designSystem.toggles.radioOptions.two',
+    'pages.designSystem.toggles.radioOptions.three',
   ];
   protected readonly iconTooltips: { icon: IconName; labelKey: string }[] = [
-    { icon: 'info', labelKey: 'pages.styleDemo.tooltips.info' },
-    { icon: 'sun', labelKey: 'pages.styleDemo.tooltips.light' },
-    { icon: 'moon', labelKey: 'pages.styleDemo.tooltips.dark' },
+    { icon: 'info', labelKey: 'pages.designSystem.tooltips.info' },
+    { icon: 'sun', labelKey: 'pages.designSystem.tooltips.light' },
+    { icon: 'moon', labelKey: 'pages.designSystem.tooltips.dark' },
   ];
   protected readonly selectedOption = signal(this.groupOptions[0]);
   protected readonly staticName = 'Ada Lovelace';

@@ -7,7 +7,7 @@ import {
   TemplateRef,
 } from '@angular/core';
 
-import { StyleDemoState } from '../style-demo-state';
+import { DesignSystemState } from '../design-system-state';
 
 type Scheme = 'light' | 'dark';
 
@@ -19,7 +19,7 @@ type Scheme = 'light' | 'dark';
   styleUrl: 'demo-panels.component.scss',
 })
 export class DemoPanelsComponent {
-  protected readonly state = inject(StyleDemoState);
+  protected readonly state = inject(DesignSystemState);
   protected readonly content = contentChild.required(TemplateRef);
   protected readonly schemes: Scheme[] = ['light', 'dark'];
 }

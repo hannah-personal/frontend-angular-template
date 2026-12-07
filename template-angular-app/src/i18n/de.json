@@ -3,6 +3,9 @@
     "item": "Eintrag"
   },
   "layout": {
+    "account": {
+      "label": "Konto"
+    },
     "avatar": {
       "anonymous": "Anonym"
     },
@@ -10,6 +13,7 @@
       "close": "Meldung schließen"
     },
     "breadcrumbs": "Brotkrümelnavigation",
+    "buildInfo": "v{{version}} · {{commit}} · {{builtAt}}",
     "calendar": {
       "nextMonth": "Nächster Monat",
       "previousMonth": "Vorheriger Monat"
@@ -20,7 +24,6 @@
       "message": "Diese Aktion kann nicht rückgängig gemacht werden. Bitte bestätigen Sie, dass Sie fortfahren möchten.",
       "title": "Sind Sie sicher?"
     },
-    "darkMode": "Dunkelmodus",
     "datePicker": {
       "placeholder": "Datum auswählen",
       "rangePlaceholder": "Zeitraum auswählen"
@@ -28,8 +31,6 @@
     "dialog": {
       "close": "Dialog schließen"
     },
-    "footer": "Fußzeilentext",
-    "header": "Kopfzeilentext",
     "language": "Sprache",
     "loading": "Wird geladen",
     "multiSelect": {
@@ -40,7 +41,6 @@
       "hide": "Passwort verbergen",
       "show": "Passwort anzeigen"
     },
-    "sidebar": "Seitenleistentext",
     "table": {
       "columns": "Spalten",
       "empty": "Keine Ergebnisse",
@@ -56,6 +56,18 @@
       "range": "{{from}}–{{to}} von {{total}}",
       "rowAction": "{{action}}: {{row}}"
     },
+    "theme": {
+      "mode": "Modus",
+      "modes": {
+        "dark": "Dunkel",
+        "light": "Hell",
+        "system": "System"
+      },
+      "theme": "Theme",
+      "themes": {
+        "default": "Standard"
+      }
+    },
     "timePicker": {
       "hours": "Stunden",
       "minutes": "Minuten",
@@ -68,8 +80,8 @@
   },
   "notifications": {
     "created": "{{entity}} erstellt",
-    "deleteFailed": "{{entity}} konnte nicht gelöscht werden",
     "deleted": "{{entity}} gelöscht",
+    "deleteFailed": "{{entity}} konnte nicht gelöscht werden",
     "loadFailed": "{{entity}} konnte nicht geladen werden",
     "saveFailed": "{{entity}} konnte nicht gespeichert werden",
     "updated": "{{entity}} aktualisiert"
@@ -77,20 +89,13 @@
   "pages": {
     "base": {
       "heading": "BASIS",
-      "see404": "404 ansehen",
-      "seeStyles": "Stile ansehen",
+      "subtitle": "Vorlage",
       "title": "Basis"
     },
-    "notFound": {
-      "message": "Diese Seite wurde leider nicht gefunden. Zurück zur Basis?",
-      "returnToBase": "Zurück zur Basis",
-      "title": "Seite nicht gefunden"
-    },
-    "styleDemo": {
+    "designSystem": {
       "avatars": {
         "view": "{{name}} ansehen"
       },
-      "backToBase": "Zurück zur Basis",
       "banners": {
         "danger": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
         "info": "Eine neue Version ist verfügbar. Zum Aktualisieren neu laden.",
@@ -182,9 +187,9 @@
         "amount": "Betrag",
         "password": "Passwort",
         "text": "Texteingabe",
-        "textPlaceholder": "Hier eingeben…",
         "textarea": "Textbereich",
         "textareaPlaceholder": "Längere Nachricht schreiben…",
+        "textPlaceholder": "Hier eingeben…",
         "unitKg": "kg",
         "weight": "Gewicht"
       },
@@ -204,17 +209,12 @@
         "save": "Speichern (2 Sekunden)"
       },
       "mode": "Modus",
-      "modes": {
-        "dark": "Dunkel",
-        "light": "Hell",
-        "system": "System"
-      },
       "nav": {
         "actions": "Aktionen",
         "data": "Daten",
         "feedback": "Rückmeldung",
         "forms": "Formulare",
-        "label": "Bereiche der Stil-Demo",
+        "label": "Bereiche des Designsystems",
         "layout": "Layout",
         "tokens": "Tokens"
       },
@@ -252,10 +252,7 @@
       },
       "splitLightDark": "Hell / Dunkel geteilt",
       "theme": "Design",
-      "themes": {
-        "default": "Standard"
-      },
-      "title": "Stile",
+      "title": "Designsystem",
       "toasts": {
         "error": "Fehler",
         "info": "Info",
@@ -279,6 +276,11 @@
         "textButton": "Hover oder Fokus",
         "textTip": "Tooltips funktionieren auf jedem fokussierbaren Element."
       }
+    },
+    "notFound": {
+      "message": "Diese Seite wurde leider nicht gefunden. Zurück zur Basis?",
+      "returnToBase": "Zurück zur Basis",
+      "title": "Seite nicht gefunden"
     }
   }
 }

@@ -20,7 +20,7 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'app-style-demo-layout',
+  selector: 'app-design-system-layout',
   imports: [
     AccordionItemComponent,
     BreadcrumbsComponent,
@@ -40,18 +40,18 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 })
 export class LayoutComponent {
   protected readonly breadcrumbs: Breadcrumb[] = [
-    { labelKey: 'pages.base.title', link: '/styledemo/layout' },
-    { labelKey: 'pages.styleDemo.title', link: '/styledemo/layout' },
-    { labelKey: 'pages.styleDemo.nav.layout' },
+    { labelKey: 'pages.base.title', link: '/design-system/layout' },
+    { labelKey: 'pages.designSystem.title', link: '/design-system/layout' },
+    { labelKey: 'pages.designSystem.nav.layout' },
   ];
   protected readonly accordionHeadings = [
-    'pages.styleDemo.toggles.radioOptions.one',
-    'pages.styleDemo.toggles.radioOptions.two',
-    'pages.styleDemo.toggles.radioOptions.three',
+    'pages.designSystem.toggles.radioOptions.one',
+    'pages.designSystem.toggles.radioOptions.two',
+    'pages.designSystem.toggles.radioOptions.three',
   ];
 
   protected accordionName(scheme?: string): string {
-    return `style-demo-accordion-${scheme ?? 'default'}`;
+    return `design-system-accordion-${scheme ?? 'default'}`;
   }
 
   private readonly dialogs = inject(DialogService);
@@ -60,14 +60,14 @@ export class LayoutComponent {
   private readonly sampleDialog = viewChild.required<TemplateRef<unknown>>('sampleDialog');
   protected readonly dialogSizes: DialogSize[] = ['sm', 'md', 'lg', 'xl'];
   protected readonly dialogSizeLabels: Record<DialogSize, string> = {
-    sm: 'pages.styleDemo.dialogs.sizes.sm',
-    md: 'pages.styleDemo.dialogs.sizes.md',
-    lg: 'pages.styleDemo.dialogs.sizes.lg',
-    xl: 'pages.styleDemo.dialogs.sizes.xl',
+    sm: 'pages.designSystem.dialogs.sizes.sm',
+    md: 'pages.designSystem.dialogs.sizes.md',
+    lg: 'pages.designSystem.dialogs.sizes.lg',
+    xl: 'pages.designSystem.dialogs.sizes.xl',
   };
 
   protected openDialog(size: DialogSize): void {
-    this.dialogs.open(this.sampleDialog(), { titleKey: 'pages.styleDemo.dialogs.title', size });
+    this.dialogs.open(this.sampleDialog(), { titleKey: 'pages.designSystem.dialogs.title', size });
   }
 
   protected async confirmDelete(): Promise<void> {

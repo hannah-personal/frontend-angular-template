@@ -1,5 +1,5 @@
 <header class="controls">
-  <app-button-group joined [label]="'pages.styleDemo.mode' | translate">
+  <app-button-group joined [label]="'pages.designSystem.mode' | translate">
     @for (mode of modes; track mode) {
       <button
         appButton
@@ -15,9 +15,9 @@
   </app-button-group>
 
   <div class="theme">
-    <span aria-hidden="true">{{ 'pages.styleDemo.theme' | translate }}</span>
+    <span aria-hidden="true">{{ 'pages.designSystem.theme' | translate }}</span>
     <app-select
-      [label]="'pages.styleDemo.theme' | translate"
+      [label]="'pages.designSystem.theme' | translate"
       [options]="themeOptions"
       [value]="themeService.theme()"
       (valueChange)="setTheme($event)"
@@ -31,15 +31,11 @@
       [checked]="state.split()"
       (change)="state.split.set(!state.split())"
     />
-    {{ 'pages.styleDemo.splitLightDark' | translate }}
+    {{ 'pages.designSystem.splitLightDark' | translate }}
   </label>
-
-  <a appButton variant="secondary" routerLink="/base" class="back">
-    {{ 'pages.styleDemo.backToBase' | translate }}
-  </a>
 </header>
 
-<nav appTabNav class="section-nav" [attr.aria-label]="'pages.styleDemo.nav.label' | translate">
+<nav appTabNav class="section-nav" [attr.aria-label]="'pages.designSystem.nav.label' | translate">
   @for (page of pages; track page.path) {
     <a appTabLink [routerLink]="page.path">{{ page.labelKey | translate }}</a>
   }

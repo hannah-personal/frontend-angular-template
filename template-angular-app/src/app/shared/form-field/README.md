@@ -1,6 +1,6 @@
 # Forms
 
-Form controls are native elements (`<input>`, `<textarea>`, `<select>`, checkboxes, radios) or small components built on them. Wrap each one in `app-form-field`, or a set of radios or checkboxes in `app-form-group`, for its label, hint and error. There's a working example of every control at `/styledemo/forms`.
+Form controls are native elements (`<input>`, `<textarea>`, `<select>`, checkboxes, radios) or small components built on them. Wrap each one in `app-form-field`, or a set of radios or checkboxes in `app-form-group`, for its label, hint and error. There's a working example of every control at `/design-system/forms`.
 
 ## A field
 
@@ -116,4 +116,4 @@ export class MultiSelectComponent {
 }
 ```
 
-Then add the control to the forms page of the style demo, inside a field and on its own.
+Then add the control to the forms page of the design system, inside a field and on its own.

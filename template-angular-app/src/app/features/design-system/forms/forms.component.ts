@@ -23,7 +23,7 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'app-style-demo-forms',
+  selector: 'app-design-system-forms',
   imports: [
     CheckboxComponent,
     DatePickerComponent,
@@ -46,12 +46,12 @@ import { DemoPanelsComponent } from '../demo-panels/demo-panels.component';
 })
 export class FormsComponent {
   protected readonly selectOptions: MultiSelectOption<ButtonVariant>[] = [
-    { value: 'primary', labelKey: 'pages.styleDemo.buttons.primary' },
-    { value: 'secondary', labelKey: 'pages.styleDemo.buttons.secondary' },
-    { value: 'danger', labelKey: 'pages.styleDemo.buttons.danger' },
-    { value: 'success', labelKey: 'pages.styleDemo.buttons.success' },
-    { value: 'info', labelKey: 'pages.styleDemo.buttons.info' },
-    { value: 'warning', labelKey: 'pages.styleDemo.buttons.warning' },
+    { value: 'primary', labelKey: 'pages.designSystem.buttons.primary' },
+    { value: 'secondary', labelKey: 'pages.designSystem.buttons.secondary' },
+    { value: 'danger', labelKey: 'pages.designSystem.buttons.danger' },
+    { value: 'success', labelKey: 'pages.designSystem.buttons.success' },
+    { value: 'info', labelKey: 'pages.designSystem.buttons.info' },
+    { value: 'warning', labelKey: 'pages.designSystem.buttons.warning' },
   ];
   protected readonly singleVariant = signal<ButtonVariant | null>('primary');
   protected readonly fieldVariant = signal<ButtonVariant | null>(null);
@@ -65,17 +65,17 @@ export class FormsComponent {
   protected readonly time = signal<string | null>(null);
   protected readonly fieldTime = signal<string | null>(null);
   protected readonly deliveryOptions = [
-    'pages.styleDemo.formField.deliveryOptions.standard',
-    'pages.styleDemo.formField.deliveryOptions.express',
-    'pages.styleDemo.formField.deliveryOptions.collect',
+    'pages.designSystem.formField.deliveryOptions.standard',
+    'pages.designSystem.formField.deliveryOptions.express',
+    'pages.designSystem.formField.deliveryOptions.collect',
   ];
   protected readonly radioOptions = [
-    'pages.styleDemo.toggles.radioOptions.one',
-    'pages.styleDemo.toggles.radioOptions.two',
-    'pages.styleDemo.toggles.radioOptions.three',
+    'pages.designSystem.toggles.radioOptions.one',
+    'pages.designSystem.toggles.radioOptions.two',
+    'pages.designSystem.toggles.radioOptions.three',
   ];
 
   protected radioName(scheme?: string): string {
-    return `style-demo-radio-${scheme ?? 'default'}`;
+    return `design-system-radio-${scheme ?? 'default'}`;
   }
 }

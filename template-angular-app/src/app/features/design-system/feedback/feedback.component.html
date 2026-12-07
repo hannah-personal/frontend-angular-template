@@ -2,18 +2,18 @@
   <ng-template>
     <div class="sections">
       <section>
-        <h2>{{ 'pages.styleDemo.sections.banners' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.banners' | translate }}</h2>
         <div class="banners">
-          <app-banner>{{ 'pages.styleDemo.banners.info' | translate }}</app-banner>
+          <app-banner>{{ 'pages.designSystem.banners.info' | translate }}</app-banner>
           <app-banner variant="success">
-            {{ 'pages.styleDemo.banners.success' | translate }}
+            {{ 'pages.designSystem.banners.success' | translate }}
           </app-banner>
           <app-banner variant="warning">
-            {{ 'pages.styleDemo.banners.warning' | translate }}
+            {{ 'pages.designSystem.banners.warning' | translate }}
           </app-banner>
           @if (showDismissible()) {
             <app-banner variant="danger" dismissible (dismissed)="showDismissible.set(false)">
-              {{ 'pages.styleDemo.banners.danger' | translate }}
+              {{ 'pages.designSystem.banners.danger' | translate }}
             </app-banner>
           } @else {
             <div>
@@ -23,7 +23,7 @@
                 type="button"
                 (click)="showDismissible.set(true)"
               >
-                {{ 'pages.styleDemo.banners.showAgain' | translate }}
+                {{ 'pages.designSystem.banners.showAgain' | translate }}
               </button>
             </div>
           }
@@ -31,7 +31,7 @@
       </section>
 
       <section>
-        <h2>{{ 'pages.styleDemo.sections.toasts' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.toasts' | translate }}</h2>
         <app-button-group>
           <button
             appButton
@@ -39,7 +39,7 @@
             type="button"
             (click)="notifications.success('created', 'item')"
           >
-            {{ 'pages.styleDemo.toasts.success' | translate }}
+            {{ 'pages.designSystem.toasts.success' | translate }}
           </button>
           <button
             appButton
@@ -47,7 +47,7 @@
             type="button"
             (click)="notifications.info('updated', 'item')"
           >
-            {{ 'pages.styleDemo.toasts.info' | translate }}
+            {{ 'pages.designSystem.toasts.info' | translate }}
           </button>
           <button
             appButton
@@ -55,7 +55,7 @@
             type="button"
             (click)="notifications.warning('loadFailed', 'item')"
           >
-            {{ 'pages.styleDemo.toasts.warning' | translate }}
+            {{ 'pages.designSystem.toasts.warning' | translate }}
           </button>
           <button
             appButton
@@ -63,13 +63,13 @@
             type="button"
             (click)="notifications.error('saveFailed', 'item')"
           >
-            {{ 'pages.styleDemo.toasts.error' | translate }}
+            {{ 'pages.designSystem.toasts.error' | translate }}
           </button>
         </app-button-group>
       </section>
 
       <section>
-        <h2>{{ 'pages.styleDemo.sections.loading' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.loading' | translate }}</h2>
         <div class="row">
           <app-spinner class="spinner-sample" />
           <button
@@ -79,7 +79,7 @@
             [loading]="saving()"
             (click)="simulateSave()"
           >
-            {{ 'pages.styleDemo.loading.save' | translate }}
+            {{ 'pages.designSystem.loading.save' | translate }}
           </button>
         </div>
       </section>

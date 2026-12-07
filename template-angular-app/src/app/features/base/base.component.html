@@ -1,9 +1,14 @@
 <app-card>
-  <h1 class="title">{{ 'pages.base.heading' | translate }}</h1>
-  <app-button-group>
-    <a appButton variant="success" routerLink="/styledemo">{{
-      'pages.base.seeStyles' | translate
-    }}</a>
-    <a appButton variant="danger" routerLink="/404">{{ 'pages.base.see404' | translate }}</a>
-  </app-button-group>
+  <div class="heading">
+    <h1 class="title">{{ 'pages.base.heading' | translate }}</h1>
+    @let subtitle = 'pages.base.subtitle' | translate;
+    <p class="subtitle">
+      <span class="visually-hidden">{{ subtitle }}</span>
+      <span class="letters" aria-hidden="true">
+        @for (letter of lettersOf(subtitle); track $index) {
+          <span>{{ letter }}</span>
+        }
+      </span>
+    </p>
+  </div>
 </app-card>

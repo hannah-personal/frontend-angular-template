@@ -2,15 +2,15 @@
   <ng-template>
     <div class="sections">
       <section>
-        <h2>{{ 'pages.styleDemo.sections.table' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.table' | translate }}</h2>
         @if (openedMember(); as member) {
           <app-banner class="opened" dismissible (dismissed)="closeMember()">
-            {{ 'pages.styleDemo.data.opened' | translate: { name: member.name } }}
+            {{ 'pages.designSystem.data.opened' | translate: { name: member.name } }}
           </app-banner>
         }
         <app-table
           maxHeight="30rem"
-          [label]="'pages.styleDemo.data.label' | translate"
+          [label]="'pages.designSystem.data.label' | translate"
           [rows]="members()"
           [columns]="columns"
           [loading]="loading()"

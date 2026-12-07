@@ -29,7 +29,7 @@ template-angular-app/
         ├── app.routes.ts     Routes (inside and outside the shell)
         ├── core/             App-wide singletons: layout shell, theme service
         ├── shared/           Reusable components: accordion, avatar, banner, breadcrumbs, button, button group, calendar, card, checkbox, chip, date pickers, dialog, form field, icon, input, input group, menu, multi-select, popover helpers, radio, select, spinner, switch, table, tabs, textarea, time picker, tooltip
-        └── features/         Pages: base, style demo, 404
+        └── features/         Pages: base, design system, 404
 ```
 
 - **`core/`** holds things that exist once (the shell, header, sidebar, footer, themeService).
@@ -52,7 +52,7 @@ All design values are CSS custom properties in **`src/styles/_theming_tokens.scs
 - Components only use **semantic** tokens (`--color-surface`, `--color-primary`, …), never raw colours. Change a value here and it updates everywhere.
 - Every `--color-x` used as a background has a matching `--color-on-x` for text on top of it. Keep the pair readable in both modes.
 
-**Rule:** when you add or change a token, add it to the style demo's Tokens page (`src/app/features/style-demo/tokens`), check it at `/styledemo/tokens` in light, dark and split view, then use it in the app.
+**Rule:** when you add or change a token, add it to the design system's Tokens page (`src/app/features/design-system/tokens`), check it at `/design-system/tokens` in light, dark and split view, then use it in the app.
 
 ### Adding a theme
 
@@ -61,11 +61,11 @@ All design values are CSS custom properties in **`src/styles/_theming_tokens.scs
 3. `@use 'themes/<name>';` in `src/styles.scss`.
 4. Add `'<name>'` to `THEMES` in `src/app/core/themes/theme.service.ts`.
 
-It then appears in the theme picker on `/styledemo`. Each theme gets light and dark mode automatically.
+It then appears in the theme picker on `/design-system`. Each theme gets light and dark mode automatically.
 
 ### Light / dark mode
 
-- Default follows the OS. Users can override it, and the choice is saved in `localStorage`.
+- Default follows the OS. Users can override it from the account menu in the header, and the choice is saved in `localStorage`.
 - The keys are defined in **both** `ThemeService` and `public/theme-init.js`. Change them in both places.
 
 ### Breakpoints
@@ -92,6 +92,10 @@ The same values are exposed as `--breakpoint-sm` … `--breakpoint-xl` custom pr
 - Header and footer height: `grid-template-rows`.
 
 Each part's own look (background, borders, padding) lives in its component under `core/layout/`.
+
+- **Sidebar:** the logo, then the links from `core/layout/navigation.ts`. Add a page there to put it in the sidebar; a group with `children` opens to show its links, or opens as a flyout menu when the sidebar is collapsed. The logo is a placeholder in `core/layout/logo/`; replace its SVG with your own.
+- **Header:** the menu button, breadcrumbs and the account menu, with Language, Mode (light, dark or system) and Theme flyouts. Breadcrumbs come from the routes: each route's `data.breadcrumb` translation key, or its `title`.
+- **Footer:** the version, commit and build time, so it's clear which build is running. `scripts/build-info.mjs` writes them to a git-ignored file before `start`, `build`, `watch`, `lint` and `test`.
 
 ### Text and translations
 

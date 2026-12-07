@@ -2,45 +2,45 @@
   <ng-template>
     <div class="sections">
       <section>
-        <h2>{{ 'pages.styleDemo.sections.buttons' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.buttons' | translate }}</h2>
         <div class="actions">
           <app-button-group>
             <button appButton type="button">
-              {{ 'pages.styleDemo.buttons.primary' | translate }}
+              {{ 'pages.designSystem.buttons.primary' | translate }}
             </button>
             <button appButton variant="secondary" type="button">
-              {{ 'pages.styleDemo.buttons.secondary' | translate }}
+              {{ 'pages.designSystem.buttons.secondary' | translate }}
             </button>
             <button appButton variant="danger" type="button">
-              {{ 'pages.styleDemo.buttons.danger' | translate }}
+              {{ 'pages.designSystem.buttons.danger' | translate }}
             </button>
             <button appButton variant="success" type="button">
-              {{ 'pages.styleDemo.buttons.success' | translate }}
+              {{ 'pages.designSystem.buttons.success' | translate }}
             </button>
             <button appButton variant="info" type="button">
-              {{ 'pages.styleDemo.buttons.info' | translate }}
+              {{ 'pages.designSystem.buttons.info' | translate }}
             </button>
             <button appButton variant="warning" type="button">
-              {{ 'pages.styleDemo.buttons.warning' | translate }}
+              {{ 'pages.designSystem.buttons.warning' | translate }}
             </button>
             <button appButton variant="ghost" type="button">
-              {{ 'pages.styleDemo.buttons.ghost' | translate }}
+              {{ 'pages.designSystem.buttons.ghost' | translate }}
             </button>
           </app-button-group>
           <app-button-group>
             <button appButton variant="secondary" type="button" class="focused">
-              {{ 'pages.styleDemo.buttons.focused' | translate }}
+              {{ 'pages.designSystem.buttons.focused' | translate }}
             </button>
             <button appButton type="button" disabled>
-              {{ 'pages.styleDemo.buttons.disabled' | translate }}
+              {{ 'pages.designSystem.buttons.disabled' | translate }}
             </button>
           </app-button-group>
         </div>
       </section>
 
       <section>
-        <h2>{{ 'pages.styleDemo.sections.buttonGroup' | translate }}</h2>
-        <app-button-group joined [label]="'pages.styleDemo.sections.buttonGroup' | translate">
+        <h2>{{ 'pages.designSystem.sections.buttonGroup' | translate }}</h2>
+        <app-button-group joined [label]="'pages.designSystem.sections.buttonGroup' | translate">
           @for (option of groupOptions; track option) {
             <button
               appButton
@@ -56,7 +56,7 @@
       </section>
 
       <section>
-        <h2>{{ 'pages.styleDemo.sections.tooltips' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.tooltips' | translate }}</h2>
         <div class="row">
           @for (tip of iconTooltips; track tip.icon) {
             <button
@@ -74,37 +74,37 @@
             appButton
             variant="secondary"
             type="button"
-            [appTooltip]="'pages.styleDemo.tooltips.textTip' | translate"
+            [appTooltip]="'pages.designSystem.tooltips.textTip' | translate"
           >
-            {{ 'pages.styleDemo.tooltips.textButton' | translate }}
+            {{ 'pages.designSystem.tooltips.textButton' | translate }}
           </button>
         </div>
       </section>
 
       <section>
-        <h2>{{ 'pages.styleDemo.sections.chips' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.chips' | translate }}</h2>
         <div class="row">
-          <app-chip>{{ 'pages.styleDemo.chips.neutral' | translate }}</app-chip>
+          <app-chip>{{ 'pages.designSystem.chips.neutral' | translate }}</app-chip>
           <app-chip variant="primary">
-            {{ 'pages.styleDemo.buttons.primary' | translate }}
+            {{ 'pages.designSystem.buttons.primary' | translate }}
           </app-chip>
           <app-chip variant="success" iconStart="circle-check">
-            {{ 'pages.styleDemo.buttons.success' | translate }}
+            {{ 'pages.designSystem.buttons.success' | translate }}
           </app-chip>
           <app-chip variant="info" iconStart="info">
-            {{ 'pages.styleDemo.buttons.info' | translate }}
+            {{ 'pages.designSystem.buttons.info' | translate }}
           </app-chip>
           <app-chip variant="warning" iconStart="triangle-alert">
-            {{ 'pages.styleDemo.buttons.warning' | translate }}
+            {{ 'pages.designSystem.buttons.warning' | translate }}
           </app-chip>
           <app-chip variant="danger" iconStart="circle-x">
-            {{ 'pages.styleDemo.buttons.danger' | translate }}
+            {{ 'pages.designSystem.buttons.danger' | translate }}
           </app-chip>
         </div>
       </section>
 
       <section>
-        <h2>{{ 'pages.styleDemo.sections.avatars' | translate }}</h2>
+        <h2>{{ 'pages.designSystem.sections.avatars' | translate }}</h2>
         <div class="row">
           <app-avatar size="sm" [name]="staticName" />
           <button
@@ -113,7 +113,9 @@
             size="md"
             showName
             [name]="clickableName"
-            [attr.aria-label]="'pages.styleDemo.avatars.view' | translate: { name: clickableName }"
+            [attr.aria-label]="
+              'pages.designSystem.avatars.view' | translate: { name: clickableName }
+            "
           ></button>
           <app-avatar size="lg" />
         </div>

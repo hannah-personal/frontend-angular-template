@@ -31,7 +31,7 @@ Write the templates so they don't depend on the entity's grammar: start with the
 
 ## Adding a language
 
-Copy `en.json` to a new file named after the language code, for example `fr.json`, and translate the values without changing the keys. Then add the code to the language list in `language.service.ts`. It shows up in the header's language switcher automatically.
+Copy `en.json` to a new file named after the language code, for example `fr.json`, and translate the values without changing the keys. Then add the code to the language list in `language.service.ts`. It shows up in the header's account menu automatically.
 
 German is included for testing.
 
