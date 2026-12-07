@@ -1,3 +1,5 @@
+@use 'typography' as *;
+
 :host {
   align-items: center;
   display: flex;
@@ -16,9 +18,7 @@ app-card {
 }
 
 .title {
-  font-size: var(--font-size-display);
-  font-weight: 700;
-  line-height: 1;
-  margin: 0;
+  @include display-text;
+  // Pulls the first letter's side bearing back so it lines up with the text below.
   margin-inline-start: -0.07em;
 }

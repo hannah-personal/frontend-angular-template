@@ -1,4 +1,5 @@
 @use '../demo' as *;
+@use 'typography' as *;
 
 @include demo-page;
 
@@ -92,11 +93,5 @@
   line-height: 1;
   overflow: visible;
 
-  @supports (text-box: trim-both cap alphabetic) {
-    text-box: trim-both cap alphabetic;
-  }
-
-  @supports not (text-box: trim-both cap alphabetic) {
-    margin-block: -0.1em;
-  }
+  @include text-trim;
 }

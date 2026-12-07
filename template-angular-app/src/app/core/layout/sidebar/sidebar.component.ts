@@ -8,6 +8,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: 'sidebar.component.scss',
   templateUrl: 'sidebar.component.html',
 })
-export class SideBarComponent {
+export class SidebarComponent {
   readonly collapsed = input(false);
 }

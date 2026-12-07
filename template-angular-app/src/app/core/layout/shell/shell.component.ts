@@ -16,12 +16,12 @@ import { filter } from 'rxjs';
 
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
-import { SideBarComponent } from '../sidebar/sidebar.component';
+import { SidebarComponent } from '../sidebar/sidebar.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-shell',
-  imports: [RouterOutlet, HeaderComponent, SideBarComponent, FooterComponent, TranslatePipe],
+  imports: [RouterOutlet, HeaderComponent, SidebarComponent, FooterComponent, TranslatePipe],
   styleUrl: 'shell.component.scss',
   templateUrl: 'shell.component.html',
   host: { '[class.collapsed]': 'collapsed()' },
