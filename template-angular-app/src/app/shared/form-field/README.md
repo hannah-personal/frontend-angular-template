@@ -1,6 +1,6 @@
 # Forms
 
-Form controls are native elements (`<input>`, `<textarea>`, `<select>`, checkboxes, radios) or small components built on them. Wrap each one in `app-form-field`, or a set of radios or checkboxes in `app-form-group`, for its label, hint and error. There's a working example of every control at `/design-system/forms`.
+Form controls are native elements (`<input>`, `<textarea>`, checkboxes, radios) or small components built on them. `app-select` is the exception: it is a button that opens a listbox panel, because a native `<select>` list can't be styled in every browser. Wrap each one in `app-form-field`, or a set of radios or checkboxes in `app-form-group`, for its label, hint and error. There's a working example of every control at `/design-system/forms`.
 
 ## A field
 
@@ -98,7 +98,7 @@ constructor() {
 }
 ```
 
-For a component whose focusable element is inside its own template, pass that element, as `app-select` does with its `<select>`. Inside a field it gets the `in-form-field` class, so it can fill the field's width. To tell whether it's in a field, for example to drop its own `label`, inject `FORM_FIELD` with `{ optional: true }`.
+For a component whose focusable element is inside its own template, pass that element, as `app-select` does with its trigger button. Inside a field it gets the `in-form-field` class, so it can fill the field's width. To tell whether it's in a field, for example to drop its own `label`, inject `FORM_FIELD` with `{ optional: true }`.
 
 A control that contains other controls, like the multi-select's checkboxes or a picker's inputs, has to stop those from connecting to the outer field too. Copy the pattern from `app-multi-select`:
 
