@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+  TemplateRef,
+  viewChild,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { ConfirmService } from '../../../core/confirm/confirm.service';
@@ -49,6 +56,26 @@ export class LayoutComponent {
     'pages.designSystem.toggles.radioOptions.two',
     'pages.designSystem.toggles.radioOptions.three',
   ];
+
+  protected readonly checkMenuOptions = [
+    'pages.designSystem.layout.checkMenu.name',
+    'pages.designSystem.layout.checkMenu.email',
+    'pages.designSystem.layout.checkMenu.city',
+  ];
+  protected readonly checkMenuSelected = signal(
+    new Set([
+      'pages.designSystem.layout.checkMenu.name',
+      'pages.designSystem.layout.checkMenu.email',
+    ]),
+  );
+
+  protected toggleCheckMenu(option: string): void {
+    this.checkMenuSelected.update((selected) => {
+      const next = new Set(selected);
+      if (!next.delete(option)) next.add(option);
+      return next;
+    });
+  }
 
   protected accordionName(scheme?: string): string {
     return `design-system-accordion-${scheme ?? 'default'}`;

@@ -41,6 +41,9 @@
       "hide": "Passwort verbergen",
       "show": "Passwort anzeigen"
     },
+    "select": {
+      "placeholder": "Auswählen…"
+    },
     "table": {
       "columns": "Spalten",
       "empty": "Keine Ergebnisse",
@@ -197,6 +200,12 @@
         "accordionBody": "Inhalt, der angezeigt wird, wenn der Abschnitt geöffnet ist.",
         "cardBody": "Karten fassen zusammengehörige Inhalte auf einer erhöhten Fläche zusammen.",
         "cardTitle": "Kartentitel",
+        "checkMenu": {
+          "city": "Stadt",
+          "email": "E-Mail",
+          "label": "Mehrfachauswahl",
+          "name": "Name"
+        },
         "menu": {
           "delete": "Löschen",
           "duplicate": "Duplizieren",

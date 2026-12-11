@@ -60,11 +60,26 @@
 
       <section>
         <h2>{{ 'pages.designSystem.sections.menu' | translate }}</h2>
-        <app-menu [label]="'pages.designSystem.layout.menu.label' | translate">
-          <button appMenuItem>{{ 'pages.designSystem.layout.menu.edit' | translate }}</button>
-          <button appMenuItem>{{ 'pages.designSystem.layout.menu.duplicate' | translate }}</button>
-          <button appMenuItem>{{ 'pages.designSystem.layout.menu.delete' | translate }}</button>
-        </app-menu>
+        <app-button-group>
+          <app-menu [label]="'pages.designSystem.layout.menu.label' | translate">
+            <button appMenuItem>{{ 'pages.designSystem.layout.menu.edit' | translate }}</button>
+            <button appMenuItem>
+              {{ 'pages.designSystem.layout.menu.duplicate' | translate }}
+            </button>
+            <button appMenuItem>{{ 'pages.designSystem.layout.menu.delete' | translate }}</button>
+          </app-menu>
+          <app-menu [label]="'pages.designSystem.layout.checkMenu.label' | translate">
+            @for (option of checkMenuOptions; track option) {
+              <button
+                appMenuItem
+                [checked]="checkMenuSelected().has(option)"
+                (click)="toggleCheckMenu(option)"
+              >
+                {{ option | translate }}
+              </button>
+            }
+          </app-menu>
+        </app-button-group>
       </section>
     </div>
   </ng-template>

@@ -41,6 +41,9 @@
       "hide": "Hide password",
       "show": "Show password"
     },
+    "select": {
+      "placeholder": "Select…"
+    },
     "table": {
       "columns": "Columns",
       "empty": "No results",
@@ -197,6 +200,12 @@
         "accordionBody": "Content shown when the section is open.",
         "cardBody": "Cards group related content on a raised surface.",
         "cardTitle": "Card title",
+        "checkMenu": {
+          "city": "City",
+          "email": "Email",
+          "label": "Multi-select",
+          "name": "Name"
+        },
         "menu": {
           "delete": "Delete",
           "duplicate": "Duplicate",

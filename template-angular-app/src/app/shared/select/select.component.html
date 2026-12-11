@@ -1,20 +1,58 @@
-<select
-  #select
-  [attr.aria-label]="field ? null : label()"
+@if (!field) {
+  <span class="label" [id]="id + '-label'">{{ label() }}</span>
+}
+
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  aria-haspopup="listbox"
+  [attr.popovertarget]="id + '-panel'"
+  [attr.aria-labelledby]="labelledBy()"
   [disabled]="disabled()"
-  (change)="onChange($any($event.target).value)"
+  (keydown)="onTriggerKeydown($event)"
 >
-  @if (placeholder(); as placeholder) {
-    <option value="" disabled [selected]="value() === null">{{ placeholder }}</option>
-  }
-  @for (option of options(); track $index) {
-    <option [value]="$index" [selected]="option.value === value()">
+  <span class="summary" [id]="id + '-summary'" [class.placeholder]="!selected()">
+    @if (selected(); as option) {
       @if (labelKey(option); as key) {
         {{ key | translate }}
       } @else {
         {{ text(option) }}
       }
-    </option>
+    } @else {
+      {{ placeholder() ?? ('layout.select.placeholder' | translate) }}
+    }
+  </span>
+  <app-icon name="chevron-down" />
+</button>
+
+<div
+  #panel
+  popover="auto"
+  class="panel"
+  role="listbox"
+  tabindex="-1"
+  [id]="id + '-panel'"
+  [attr.aria-labelledby]="field?.labelId ?? id + '-label'"
+  (beforetoggle)="onBeforeToggle($event)"
+  (toggle)="onToggle($event)"
+  (keydown)="onKeydown($event)"
+>
+  @for (option of options(); track $index) {
+    <button
+      type="button"
+      role="option"
+      class="option"
+      tabindex="-1"
+      [attr.aria-selected]="option === selected()"
+      (click)="choose(option)"
+    >
+      <app-icon class="check" name="check" />
+      @if (labelKey(option); as key) {
+        {{ key | translate }}
+      } @else {
+        {{ text(option) }}
+      }
+    </button>
   }
-</select>
-<app-icon class="chevron" name="chevron-down" />
+</div>
